@@ -2925,6 +2925,68 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
   }
 }
 </style>
+
+<style id="helo-phone-banner-short-final">
+@media screen and (max-width: 1000px){
+  html body main.container{
+    display:flex!important; flex-direction:column!important;
+    align-items:stretch!important; gap:5px!important;
+  }
+  html body main.container > .helo-black-friday{
+    display:flex!important; flex-direction:row!important;
+    align-items:center!important; justify-content:space-between!important;
+    gap:7px!important; padding:7px 9px!important;
+    height:112px!important; min-height:112px!important; max-height:112px!important;
+    overflow:hidden!important; box-sizing:border-box!important;
+    margin:0 0 4px!important;
+  }
+  html body .helo-bf-yarn{display:none!important}
+  html body .helo-bf-copy{flex:1 1 auto!important; min-width:0!important; text-align:right!important}
+  html body .helo-bf-tag{font-size:8px!important; padding:2px 6px!important}
+  html body .helo-bf-copy h2{font-size:12px!important; line-height:1.25!important; margin:2px 0!important}
+  html body .helo-bf-copy p{font-size:9px!important; line-height:1.25!important; margin:2px 0!important}
+  html body .helo-bf-count{font-size:8px!important; line-height:1.2!important; margin:2px 0!important}
+  html body .helo-bf-cta{font-size:8px!important; padding:4px 7px!important; line-height:1.2!important}
+  html body .helo-bf-burst{flex:0 0 42px!important; width:42px!important; height:42px!important; min-width:42px!important; font-size:8px!important}
+  html body .helo-bf-burst strong{font-size:15px!important}
+  html body .helo-bf-burst small{font-size:7px!important}
+  html body main.container > .helo-bf-mini-grid{
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:4px!important; height:48px!important; min-height:48px!important;
+    margin:0 0 4px!important; overflow:hidden!important;
+  }
+  html body .helo-bf-mini{
+    min-height:0!important; height:48px!important; padding:3px!important;
+    gap:1px!important; border-radius:7px!important; overflow:hidden!important;
+  }
+  html body .helo-bf-mini span{font-size:12px!important}
+  html body .helo-bf-mini strong{font-size:8px!important; line-height:1.15!important}
+  html body .helo-bf-mini small{font-size:7px!important; line-height:1.1!important}
+  html body main.container > .hero{
+    display:flex!important; flex-direction:row!important; align-items:center!important;
+    height:112px!important; min-height:112px!important; max-height:112px!important;
+    padding:8px 10px!important; margin:0 0 4px!important;
+    overflow:hidden!important; box-sizing:border-box!important;
+  }
+  html body main.container > .hero > div{width:100%!important; min-width:0!important}
+  html body main.container > .hero h2{font-size:12px!important; line-height:1.25!important; margin:2px 0!important}
+  html body main.container > .hero p{font-size:9px!important; line-height:1.25!important; margin:2px 0!important}
+  html body main.container > .hero .pill{font-size:8px!important; padding:2px 6px!important}
+  html body main.container > .hero div[style*="margin-top"]{margin-top:3px!important}
+  html body main.container > .hero .btn{font-size:8px!important; padding:4px 8px!important}
+  html body main.container > .helo-feature-banner{
+    display:flex!important; flex-direction:row!important; align-items:center!important;
+    height:104px!important; min-height:104px!important; max-height:104px!important;
+    padding:7px!important; margin:4px 0!important; overflow:hidden!important;
+  }
+  html body main.container > .helo-feature-banner .helo-banner-visual{
+    width:55px!important; height:50px!important; flex:0 0 55px!important;
+  }
+  html body main.container > .helo-feature-banner .helo-banner-copy h2{font-size:11px!important; line-height:1.2!important; margin:2px 0!important}
+  html body main.container > .helo-feature-banner .helo-banner-copy p{font-size:8px!important; line-height:1.2!important; margin:2px 0!important}
+  html body main.container > .helo-feature-banner .helo-banner-copy button{font-size:8px!important; padding:3px 6px!important}
+}
+</style>
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
