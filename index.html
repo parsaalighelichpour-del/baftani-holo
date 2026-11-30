@@ -2881,6 +2881,50 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
   main.container>.helo-feature-banner .helo-banner-copy button{font-size:9px!important;padding:4px 7px!important}
 }
 </style>
+
+<style id="helo-phone-one-column-force">
+/* Phone layout: stack every top banner and remove tall empty columns */
+@media screen and (max-width: 1000px){
+  html body main.container{
+    display:flex!important;
+    flex-flow:column nowrap!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:7px!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+  html body main.container>.helo-black-friday,
+  html body main.container>.hero,
+  html body main.container>.helo-feature-banner{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    float:none!important;
+    position:relative!important;
+    inset:auto!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    margin:0 0 7px!important;
+  }
+  html body main.container>.helo-black-friday{
+    padding:8px!important;
+    gap:6px!important;
+  }
+  html body main.container>.hero{
+    padding:9px!important;
+  }
+  html body main.container>.helo-feature-banner{
+    padding:8px!important;
+  }
+}
+</style>
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
