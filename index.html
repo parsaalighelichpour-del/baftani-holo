@@ -2987,6 +2987,51 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
   html body main.container > .helo-feature-banner .helo-banner-copy button{font-size:8px!important; padding:3px 6px!important}
 }
 </style>
+
+<style id="helo-ultra-tiny-banners-v2">
+@media screen and (max-width:1000px){
+  html body main.container>.helo-black-friday{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    height:40px!important;min-height:40px!important;max-height:40px!important;
+    padding:3px 8px!important;margin:0 0 3px!important;gap:5px!important;
+    overflow:hidden!important;box-sizing:border-box!important;border-radius:7px!important;
+  }
+  html body .helo-bf-yarn,html body .helo-bf-burst,
+  html body .helo-bf-copy p,html body .helo-bf-cta{display:none!important}
+  html body .helo-bf-copy{flex:1 1 auto!important;min-width:0!important;text-align:center!important}
+  html body .helo-bf-tag{font-size:7px!important;padding:1px 4px!important;line-height:1!important;margin:0 3px!important}
+  html body .helo-bf-copy h2{font-size:10px!important;line-height:1.15!important;margin:0!important;display:inline!important}
+  html body .helo-bf-count{display:inline!important;font-size:7px!important;line-height:1!important;margin:0 4px!important}
+  html body main.container>.helo-bf-mini-grid{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+    gap:3px!important;margin:0 0 3px!important;overflow:hidden!important;
+  }
+  html body .helo-bf-mini{
+    min-height:0!important;height:34px!important;max-height:34px!important;
+    padding:2px!important;gap:1px!important;border-radius:5px!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    overflow:hidden!important;text-align:center!important;
+  }
+  html body .helo-bf-mini span{font-size:9px!important;line-height:1!important}
+  html body .helo-bf-mini strong{font-size:7px!important;line-height:1.05!important}
+  html body .helo-bf-mini small{display:none!important}
+  html body main.container>.helo-feature-banner{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    height:40px!important;min-height:40px!important;max-height:40px!important;
+    padding:3px 7px!important;margin:3px 0!important;gap:5px!important;
+    overflow:hidden!important;box-sizing:border-box!important;border-radius:7px!important;
+  }
+  html body .helo-feature-banner .helo-banner-visual{width:28px!important;height:28px!important;flex:0 0 28px!important;max-width:28px!important}
+  html body .helo-feature-banner .helo-banner-copy{flex:1 1 auto!important;min-width:0!important;text-align:center!important}
+  html body .helo-feature-banner .helo-banner-copy>span,
+  html body .helo-feature-banner .helo-banner-copy p,
+  html body .helo-feature-banner .helo-banner-copy button,
+  html body .helo-feature-banner .helo-banner-sparkle{display:none!important}
+  html body .helo-feature-banner .helo-banner-copy h2{font-size:10px!important;line-height:1.15!important;margin:0!important}
+}
+</style>
+
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
