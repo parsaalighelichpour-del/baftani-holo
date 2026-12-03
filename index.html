@@ -2328,7 +2328,7 @@ function updateUserUI(){
  if(user){
   box.innerHTML=(isFounder?'<div class="vip-welcome-banner" style="display:flex;margin:8px 0 14px"><span class="vip-welcome-crown">👑 FOUNDER VIP</span><strong>پارسا قلیچ‌پور</strong><span class="vip-role-chip admin">مدیر کل</span><span class="vip-role-chip creator">سازنده فروشگاه</span></div>':'')+'<h3>سلام '+esc(user.full_name||'دوست هلو')+' 👋</h3><p>📧 '+esc(window.HeloServer.customerEmail||'')+'</p><label class="field-label" for="customerNameUpdate">نام و نام خانوادگی</label><input id="customerNameUpdate" class="field" value="'+esc(user.full_name||'')+'" placeholder="نام و نام خانوادگی" autocomplete="name"><label class="field-label" for="customerPhoneUpdate">شماره موبایل</label><input id="customerPhoneUpdate" class="field" value="'+esc(user.phone||'')+'" placeholder="مثلاً 09123456789" inputmode="tel" autocomplete="tel"><button class="btn" onclick="saveCustomerPhone()">ذخیره نام و شماره برای خرید</button><p class="muted">سفارش‌ها و اطلاعاتت به همین حساب متصل می‌شوند.</p><button class="btn secondary" onclick="renderMyOrders()">🧾 مشاهده سفارش‌های من</button><div id="myOrdersList"></div><button class="btn danger" onclick="logout()">🚪 خروج از حساب</button>';
  }else{
-  box.innerHTML='<p class="notice">برای ثبت سفارش، ساخت حساب یا ورود الزامی است. اطلاعات سفارش‌ها به حساب تو متصل می‌شود.</p><h3>ساخت حساب جدید</h3><label class="field-label" for="customerName">نام و نام خانوادگی</label><input id="customerName" class="field" placeholder="نام شما" autocomplete="name"><label class="field-label" for="customerPhone">شماره موبایل</label><input id="customerPhone" class="field" placeholder="شماره موبایل" inputmode="tel" autocomplete="tel"><label class="field-label" for="customerEmail">ایمیل (اختیاری)</label><input id="customerEmail" class="field" type="text" placeholder="ایمیل یا برای ورود بدون ایمیل: شماره موبایل" autocomplete="username" dir="ltr"><small class="muted">اگر ایمیل نداری، خالی بگذار؛ با شماره موبایل و رمز وارد می‌شوی.</small><label class="field-label" for="customerPassword">رمز عبور</label><input id="customerPassword" class="field" type="password" placeholder="حداقل ۸ کاراکتر" autocomplete="new-password" dir="ltr"><div class="tools-row"><button class="btn" onclick="customerSignUp()">ساخت حساب</button><button class="btn secondary" onclick="customerSignIn()">ورود به حساب</button></div><p id="customerAuthMessage" class="muted" aria-live="polite"></p>';
+  box.innerHTML='<p class="notice">برای ساخت حساب فقط نام، شماره موبایل و رمز عبور لازم است.</p><h3>ساخت حساب جدید</h3><label class="field-label" for="customerName">نام و نام خانوادگی</label><input id="customerName" class="field" placeholder="نام شما" autocomplete="name"><label class="field-label" for="customerPhone">شماره موبایل</label><input id="customerPhone" class="field" placeholder="مثلاً 09123456789" inputmode="tel" autocomplete="tel" dir="ltr"><label class="field-label" for="customerPassword">رمز عبور</label><input id="customerPassword" class="field" type="password" placeholder="حداقل ۸ کاراکتر" autocomplete="new-password" dir="ltr"><div class="tools-row"><button class="btn" onclick="customerSignUp()">ساخت حساب</button><button class="btn secondary" onclick="customerSignIn()">ورود به حساب</button></div><p id="customerAuthMessage" class="muted" aria-live="polite"></p>';
  }
 }
 async function saveCustomerPhone(){
@@ -2345,17 +2345,16 @@ async function saveCustomerPhone(){
  updateUserUI();alert('نام و شماره موبایل ذخیره شد. حالا می‌توانی سفارش بدهی.');
 }
 async function customerSignUp(){
- const name=$('customerName').value.trim(),phone=$('customerPhone').value.trim(),email=$('customerEmail').value.trim(),password=$('customerPassword').value,msg=$('customerAuthMessage');
- if(!name||phone.replace(/[^0-9۰-۹٠-٩]/g,'').length<10||password.length<8){msg.textContent='نام، شماره موبایل معتبر و رمز حداقل ۸ کاراکتری را وارد کن. ایمیل اختیاری است.';return}
- try{msg.textContent='در حال ساخت حساب…';const r=await window.HeloServer.signUpCustomer(email,password,name,phone);
-  if(r.needsEmailConfirmation){msg.textContent='برای ثبت‌نام با ایمیل، تأیید ایمیل Supabase هنوز روشن است.';return}
-  if(r.needsPhoneConfirmation){msg.textContent='تأیید شماره موبایل در Supabase فعال است؛ برای ادامه باید کد پیامکی تأیید شود.';return}
+ const name=$('customerName').value.trim(),phone=$('customerPhone').value.trim(),password=$('customerPassword').value,msg=$('customerAuthMessage');
+ if(!name||phone.replace(/[^0-9۰-۹٠-٩]/g,'').length<10||password.length<8){msg.textContent='نام، شماره موبایل معتبر و رمز حداقل ۸ کاراکتری را وارد کن.';return}
+ try{msg.textContent='در حال ساخت حساب…';const r=await window.HeloServer.signUpCustomer('',password,name,phone);
+  if(r.needsPhoneConfirmation){msg.textContent='حساب درخواست شد؛ تأیید پیامکی شماره در تنظیمات Supabase فعال است. ارسال پیامک باید پیکربندی شود.';return}
   updateUserUI();updateVipWelcome(!!adminUnlocked);msg.textContent='حساب ساخته شد و همگام‌سازی فعال است.';
  }catch(e){msg.textContent=e.message||'ثبت‌نام انجام نشد.'}
 }
 async function customerSignIn(){
- const identifier=$('customerEmail').value.trim(),password=$('customerPassword').value,msg=$('customerAuthMessage');
- if(!identifier||!password){msg.textContent='ایمیل یا شماره موبایل و رمز عبور را وارد کن.';return}
+ const identifier=$('customerPhone').value.trim(),password=$('customerPassword').value,msg=$('customerAuthMessage');
+ if(!identifier||!password){msg.textContent='شماره موبایل و رمز عبور را وارد کن.';return}
  try{msg.textContent='در حال ورود…';await window.HeloServer.signInCustomer(identifier,password);updateUserUI();updateVipWelcome(!!adminUnlocked);msg.textContent='وارد شدی؛ اطلاعاتت همگام شد.'}
  catch(e){msg.textContent=e.message||'ورود انجام نشد.'}
 }
