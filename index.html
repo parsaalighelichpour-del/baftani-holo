@@ -3084,8 +3084,7 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
  async function renderPaymentRows(){
    const box=document.getElementById("heloPaymentRows");if(!box)return;box.textContent="در حال دریافت…";
    try{
-    const rows=await window.HeloServer.getOrders();
-    const relevant=rows.filter(o=>o.payment_status&&o.payment_status!=="pending");
+    const relevant=await window.HeloServer.getPaymentReceipts();
     box.innerHTML=relevant.length?relevant.map(o=>'<div class="admin-product"><strong>'+safe(o.order_code||o.id)+'</strong><p>'+safe(o.customer_name||o.name||"")+' · '+safe(o.phone||"")+'</p><p>شماره پیگیری رسید: <strong>'+safe(o.payment_reference||"ثبت نشده")+'</strong></p><p>وضعیت: '+safe(statusNames[o.payment_status]||o.payment_status)+'</p><select class="field" data-payment-order="'+safe(o.id)+'">'+Object.entries(statusNames).map(([v,n])=>'<option value="'+v+'" '+(o.payment_status===v?'selected':'')+'>'+n+'</option>').join("")+'</select><button class="btn small" data-payment-save="'+safe(o.id)+'">ذخیره وضعیت پرداخت</button></div>').join(""):'<p class="muted">هنوز رسیدی ارسال نشده است.</p>';
     box.querySelectorAll("[data-payment-save]").forEach(btn=>btn.addEventListener("click",async()=>{const id=btn.dataset.paymentSave,status=box.querySelector('[data-payment-order="'+CSS.escape(id)+'"]').value;try{await window.HeloServer.setPaymentStatus(id,status);alert("وضعیت پرداخت ذخیره شد.");renderPaymentRows();}catch(e){alert(e.message||"ذخیره ناموفق بود.");}}));
    }catch(e){box.textContent="دریافت رسیدها انجام نشد: "+(e.message||"خطا");}
@@ -3721,6 +3720,11 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
     if(error)throw error;
     return data;
   }
+  async function getPaymentReceipts(){
+    if(!adminUnlocked)throw new Error("دسترسی مدیر لازم است.");
+    const {data,error}=await db.rpc("admin_list_payment_receipts");
+    if(error)throw error;return Array.isArray(data)?data:[];
+  }
   async function setPaymentStatus(orderId,status){
     if(!adminUnlocked)throw new Error("دسترسی مدیر لازم است.");
     if(!["pending","submitted","verified","rejected"].includes(status))return false;
@@ -3734,7 +3738,7 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
     get customerAuthenticated(){return !!customerProfile;},
     signUpCustomer, signInCustomer, saveCustomerData, saveCustomerPreference, claimCustomerMission, getClubWallet, applyReferralCode, redeemClubReward, saveBirthday, getAdminSalesSummary, initCustomerAuth, signOutCustomer,
     getProducts: getServerProducts, getAdminCustomers, saveProduct: saveServerProduct,
-    saveOrder: saveServerOrder, trackOrdersByPhone, getOrders, getMyOrders, getPaymentSettings, savePaymentSettings, submitPaymentReceipt, setPaymentStatus, getProductReviews, addProductReview, saveCustomOrder, getCustomOrders, updateCustomOrderStatus, updateOrderStatus, updateOrderEta, uploadImage: uploadProductImage,
+    saveOrder: saveServerOrder, trackOrdersByPhone, getOrders, getMyOrders, getPaymentSettings, savePaymentSettings, submitPaymentReceipt, getPaymentReceipts, setPaymentStatus, getProductReviews, addProductReview, saveCustomOrder, getCustomOrders, updateCustomOrderStatus, updateOrderStatus, updateOrderEta, uploadImage: uploadProductImage,
     signInAdminPassword, signOut: async function(){const {error}=await db.auth.signOut();if(error)console.error("خروج ناموفق بود:",error.message)}
   };
   initCustomerAuth().catch(e=>console.error("بازیابی حساب مشتری ناموفق بود:",e.message));
