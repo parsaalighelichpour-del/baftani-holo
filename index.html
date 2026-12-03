@@ -4186,5 +4186,75 @@ html body.dark-mode input::placeholder,html body.dark-mode textarea::placeholder
   };
 })();
 </script>
+<script id="helo-card-transfer-flow-live">
+(()=> {
+ const statusNames={pending:"در انتظار رسید",submitted:"رسید ارسال شده",verified:"پرداخت تأیید شد",rejected:"رسید رد شد"};
+ const safe=(v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function orderCode(){
+   const el=document.querySelector("#invoiceCustomer .invoice-line strong");
+   return el?.textContent?.trim()||"";
+ }
+ function addPaymentPanel(){
+   let panel=document.getElementById("heloCardPaymentPanel");
+   if(!panel){
+     panel=document.createElement("section");panel.id="heloCardPaymentPanel";panel.className="notice";
+     const eta=document.getElementById("orderEtaPanel");
+     (eta?.parentNode||document.getElementById("invoiceModal").querySelector(".modal-content")).insertBefore(panel,eta||null);
+   }
+   panel.innerHTML='<h3>💳 پرداخت کارت‌به‌کارت</h3><p>سفارش شما ثبت شد؛ برای تکمیل خرید، مبلغ فاکتور را به کارت زیر واریز کن و شماره پیگیری رسید را ثبت کن.</p><div id="heloCardDetails">در حال دریافت اطلاعات کارت…</div><label class="field-label" for="heloPaymentReference">شماره پیگیری رسید (در صورت وجود)</label><input id="heloPaymentReference" class="field" maxlength="80" placeholder="شماره پیگیری درج‌شده روی رسید"><label class="field-label" for="heloPaymentImage">تصویر رسید پرداخت</label><input id="heloPaymentImage" class="field" type="file" accept="image/png,image/jpeg,image/webp"><small class="muted">تصویر حداکثر ۱٫۵ مگابایت؛ شماره پیگیری یا تصویر رسید لازم است.</small><button type="button" class="btn" id="heloSubmitPaymentReceipt">ارسال رسید پرداخت</button><p id="heloPaymentMessage" aria-live="polite"></p>';
+   window.HeloServer.getPaymentSettings().then(settings=>{
+     const box=document.getElementById("heloCardDetails");if(!box)return;
+     if(!settings.card_number){box.innerHTML='<p>اطلاعات کارت هنوز توسط مدیر فروشگاه تنظیم نشده است.</p>';return;}
+     box.innerHTML='<div class="invoice-line"><span>شماره کارت</span><strong dir="ltr">'+safe(settings.card_number)+'</strong></div><div class="invoice-line"><span>به نام</span><strong>'+safe(settings.card_owner)+'</strong></div><button type="button" class="btn secondary small" id="heloCopyCard">📋 کپی شماره کارت</button>';
+     document.getElementById("heloCopyCard")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(settings.card_number);alert("شماره کارت کپی شد.");}catch(_){alert("کپی خودکار ممکن نیست؛ شماره کارت را دستی انتخاب کن.");}});
+   }).catch(()=>{const box=document.getElementById("heloCardDetails");if(box)box.textContent="دریافت اطلاعات کارت انجام نشد. صفحه را تازه کن.";});
+   document.getElementById("heloSubmitPaymentReceipt")?.addEventListener("click",async()=>{
+     const msg=document.getElementById("heloPaymentMessage"),btn=document.getElementById("heloSubmitPaymentReceipt");
+     const ref=document.getElementById("heloPaymentReference")?.value||"",phone=window.HeloServer.customerProfile?.phone||"",file=document.getElementById("heloPaymentImage")?.files?.[0]||null;
+     if(!phone){msg.textContent="برای ارسال رسید، وارد حسابی شو که سفارش را ثبت کرده‌ای.";return;}
+     if(file&&file.size>1500000){msg.textContent="حجم تصویر باید کمتر از ۱٫۵ مگابایت باشد.";return;}
+     btn.disabled=true;msg.textContent="در حال ارسال…";
+     try{
+       let imageData=null;
+       if(file){imageData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||""));reader.onerror=()=>reject(new Error("خواندن تصویر ناموفق بود."));reader.readAsDataURL(file);});if(!/^data:image\/(png|jpeg|webp);base64,/.test(imageData))throw new Error("فرمت تصویر باید JPG، PNG یا WEBP باشد.");}
+       await window.HeloServer.submitPaymentReceipt(orderCode(),phone,ref,imageData);
+       msg.textContent="رسید ثبت شد و پس از بررسی مدیر، وضعیت پرداخت به‌روزرسانی می‌شود.";btn.textContent="رسید ارسال شد";
+     }
+     catch(e){msg.textContent=e.message||"ارسال رسید ناموفق بود.";btn.disabled=false;}
+   });
+ }
+ const originalCreate=window.createInvoice;
+ if(typeof originalCreate==="function"){
+   window.createInvoice=async function(){await originalCreate();if(document.getElementById("invoiceModal")?.style.display==="block")addPaymentPanel();};
+ }
+ function addAdminPaymentTools(){
+   const tab=document.getElementById("adminOrdersTab");if(!tab||document.getElementById("heloPaymentAdminSettings"))return;
+   const settings=document.createElement("section");settings.id="heloPaymentAdminSettings";settings.className="admin-product";
+   settings.innerHTML='<h3>💳 تنظیم کارت‌به‌کارت</h3><p class="muted">شماره کارت و نام صاحب کارت برای همه مشتریان نمایش داده می‌شود. فقط شماره کارت ۱۶ رقمی و نام صاحب کارت را وارد کن؛ رمز و CVV لازم نیست.</p><label class="field-label">شماره کارت</label><input id="heloAdminCardNumber" class="field" inputmode="numeric" maxlength="19" placeholder="۱۶ رقم شماره کارت"><label class="field-label">نام صاحب کارت</label><input id="heloAdminCardOwner" class="field" placeholder="نام صاحب کارت"><button type="button" class="btn" id="heloSaveCardSettings">ذخیره اطلاعات کارت</button><p id="heloCardAdminMessage" class="muted"></p>';
+   tab.insertBefore(settings,tab.children[2]||null);
+   window.HeloServer.getPaymentSettings().then(v=>{document.getElementById("heloAdminCardNumber").value=v.card_number||"";document.getElementById("heloAdminCardOwner").value=v.card_owner||"";}).catch(()=>{});
+   document.getElementById("heloSaveCardSettings").addEventListener("click",async()=>{
+     const msg=document.getElementById("heloCardAdminMessage");
+     try{await window.HeloServer.savePaymentSettings(document.getElementById("heloAdminCardNumber").value,document.getElementById("heloAdminCardOwner").value);msg.textContent="اطلاعات کارت برای همه مشتریان ذخیره شد.";}
+     catch(e){msg.textContent=e.message||"ذخیره انجام نشد.";}
+   });
+   const list=document.createElement("div");list.id="heloPaymentReviewList";list.className="admin-product";list.innerHTML='<h3>🧾 بررسی رسیدهای پرداخت</h3><button type="button" class="btn secondary small" id="heloRefreshPaymentList">تازه‌سازی رسیدها</button><div id="heloPaymentRows"></div>';tab.insertBefore(list,document.getElementById("adminOrderList"));
+   document.getElementById("heloRefreshPaymentList").addEventListener("click",renderPaymentRows);
+ }
+ async function renderPaymentRows(){
+   const box=document.getElementById("heloPaymentRows");if(!box)return;box.textContent="در حال دریافت…";
+   try{
+    const relevant=await window.HeloServer.getPaymentReceipts();
+    box.innerHTML=relevant.length?relevant.map(o=>'<div class="admin-product"><strong>'+safe(o.order_code||o.id)+'</strong><p>'+safe(o.customer_name||o.name||"")+' · '+safe(o.phone||"")+'</p><p>شماره پیگیری رسید: <strong>'+safe(o.reference||"ثبت نشده")+'</strong></p>'+(o.receipt_image?'<img src="'+safe(o.receipt_image)+'" alt="تصویر رسید پرداخت" style="display:block;max-width:220px;max-height:220px;object-fit:contain;border:1px solid #ddd;border-radius:10px;margin:10px 0">':'')+'<p>وضعیت: '+safe(statusNames[o.payment_status||"submitted"]||"رسید ارسال شده")+'</p><select class="field" data-payment-order="'+safe(o.order_code)+'">'+Object.entries(statusNames).map(([v,n])=>'<option value="'+v+'" '+((o.payment_status||"submitted")===v?'selected':'')+'>'+n+'</option>').join("")+'</select><button class="btn small" data-payment-save="'+safe(o.order_code)+'">ذخیره وضعیت پرداخت</button></div>').join(""):'<p class="muted">هنوز رسیدی ارسال نشده است.</p>';
+    box.querySelectorAll("[data-payment-save]").forEach(btn=>btn.addEventListener("click",async()=>{const id=btn.dataset.paymentSave,status=box.querySelector('[data-payment-order="'+CSS.escape(id)+'"]').value;try{await window.HeloServer.setPaymentStatus(id,status);alert("وضعیت پرداخت ذخیره شد.");renderPaymentRows();}catch(e){alert(e.message||"ذخیره ناموفق بود.");}}));
+   }catch(e){box.textContent="دریافت رسیدها انجام نشد: "+(e.message||"خطا");}
+ }
+ const oldRender=window.renderAdminOrders;
+ if(typeof oldRender==="function")window.renderAdminOrders=async function(){await oldRender();await renderPaymentRows();};
+ const oldShow=window.showAdminTab;
+ if(typeof oldShow==="function")window.showAdminTab=async function(tab){await oldShow(tab);if(tab==="orders"){addAdminPaymentTools();await renderPaymentRows();}};
+ document.addEventListener("DOMContentLoaded",()=>{addAdminPaymentTools();});
+})();
+</script>
 </body>
 </html>
