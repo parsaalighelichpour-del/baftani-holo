@@ -51,7 +51,7 @@ begin
          payment_status = 'submitted',
          updated_at = now()
    where order_code = trim(p_order_code)
-     and regexp_replace(phone, '\\D', '', 'g') = regexp_replace(trim(p_phone), '\\D', '', 'g')
+     and regexp_replace(phone, '[^0-9]', '', 'g') = regexp_replace(trim(p_phone), '[^0-9]', '', 'g')
    returning id into updated_id;
   if updated_id is null then
     raise exception 'سفارش با این شماره و کد پیدا نشد.';
@@ -64,3 +64,29 @@ grant execute on function public.submit_store_payment_receipt(text,text,text) to
 
 -- admin_list_store_orders should return SETOF public.orders (or a row type
 -- containing these columns) so the new payment fields appear in the admin UI.
+
+create or replace function public.admin_list_payment_receipts()
+returns table (
+  id text, order_code text, customer_name text, name text, phone text,
+  payment_reference text, payment_status text, total numeric, created_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.is_store_admin() then
+    raise exception 'دسترسی مدیر لازم است.';
+  end if;
+  return query
+    select o.id::text, o.order_code::text, o.name::text, o.name::text,
+           o.phone::text, o.payment_reference::text, o.payment_status::text,
+           o.total::numeric, o.created_at
+      from public.orders o
+     where o.payment_status <> 'pending'
+     order by o.created_at desc
+     limit 200;
+end;
+$$;
+revoke all on function public.admin_list_payment_receipts() from public, anon;
+grant execute on function public.admin_list_payment_receipts() to authenticated;
