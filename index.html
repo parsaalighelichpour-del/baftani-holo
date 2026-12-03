@@ -4256,5 +4256,40 @@ html body.dark-mode input::placeholder,html body.dark-mode textarea::placeholder
  document.addEventListener("DOMContentLoaded",()=>{addAdminPaymentTools();});
 })();
 </script>
+
+<script id="helo-public-function-bridge-fix">
+<!-- HELO_PUBLIC_FUNCTION_BRIDGE_FIX -->
+(function(){
+  function connectHeloButtons(){
+    try {
+      if(typeof renderProducts==='function') window.renderProducts=renderProducts;
+      if(typeof setCategory==='function') window.setCategory=setCategory;
+      if(typeof toggleFavorite==='function') window.toggleFavorite=toggleFavorite;
+      if(typeof openProduct==='function') window.openProduct=openProduct;
+      if(typeof addToCart==='function') window.addToCart=addToCart;
+      if(typeof openCart==='function') window.openCart=openCart;
+      if(typeof renderCart==='function') window.renderCart=renderCart;
+      if(typeof changeQty==='function') window.changeQty=changeQty;
+      if(typeof removeFromCart==='function') window.removeFromCart=removeFromCart;
+      if(typeof applyDiscount==='function') window.applyDiscount=applyDiscount;
+      if(typeof openAccount==='function') window.openAccount=openAccount;
+      if(typeof openTracking==='function') window.openTracking=openTracking;
+      if(typeof closeModal==='function') window.closeModal=closeModal;
+      if(typeof openAdminLogin==='function') window.openAdminLogin=openAdminLogin;
+      if(typeof showAdminTab==='function') window.showAdminTab=showAdminTab;
+      if(typeof toggleDarkMode==='function') window.toggleDarkMode=toggleDarkMode;
+      if(typeof renderProducts==='function') renderProducts();
+      if(typeof updateCartCount==='function') updateCartCount();
+      if(typeof updateUserUI==='function') updateUserUI();
+    } catch(error) {
+      console.error('راه‌اندازی دکمه‌های فروشگاه ناموفق بود:',error);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',connectHeloButtons,{once:true});
+  else connectHeloButtons();
+  window.addEventListener('pageshow',connectHeloButtons);
+})();
+</script>
+
 </body>
 </html>
