@@ -3091,7 +3091,7 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
    const box=document.getElementById("heloPaymentRows");if(!box)return;box.textContent="در حال دریافت…";
    try{
     const relevant=await window.HeloServer.getPaymentReceipts();
-    box.innerHTML=relevant.length?relevant.map(o=>'<div class="admin-product"><strong>'+safe(o.order_code||o.id)+'</strong><p>'+safe(o.customer_name||o.name||"")+' · '+safe(o.phone||"")+'</p><p>شماره پیگیری رسید: <strong>'+safe(o.reference||"ثبت نشده")+'</strong></p>'+(o.receipt_image?'<img src="'+safe(o.receipt_image)+'" alt="تصویر رسید پرداخت" style="display:block;max-width:220px;max-height:220px;object-fit:contain;border:1px solid #ddd;border-radius:10px;margin:10px 0">':'')+'<p>وضعیت: '+"رسید ارسال شده؛ منتظر بررسی مدیر"+'</p><select class="field" data-payment-order="'+safe(o.order_code)+'">'+Object.entries(statusNames).map(([v,n])=>'<option value="'+v+'" '+(v==="submitted"?'selected':'')+'>'+n+'</option>').join("")+'</select><button class="btn small" data-payment-save="'+safe(o.order_code)+'">ذخیره وضعیت پرداخت</button></div>').join(""):'<p class="muted">هنوز رسیدی ارسال نشده است.</p>';
+    box.innerHTML=relevant.length?relevant.map(o=>'<div class="admin-product"><strong>'+safe(o.order_code||o.id)+'</strong><p>'+safe(o.customer_name||o.name||"")+' · '+safe(o.phone||"")+'</p><p>شماره پیگیری رسید: <strong>'+safe(o.reference||"ثبت نشده")+'</strong></p>'+(o.receipt_image?'<img src="'+safe(o.receipt_image)+'" alt="تصویر رسید پرداخت" style="display:block;max-width:220px;max-height:220px;object-fit:contain;border:1px solid #ddd;border-radius:10px;margin:10px 0">':'')+'<p>وضعیت: '+safe(statusNames[o.payment_status||"submitted"]||"رسید ارسال شده")+'</p><select class="field" data-payment-order="'+safe(o.order_code)+'">'+Object.entries(statusNames).map(([v,n])=>'<option value="'+v+'" '+((o.payment_status||"submitted")===v?'selected':'')+'>'+n+'</option>').join("")+'</select><button class="btn small" data-payment-save="'+safe(o.order_code)+'">ذخیره وضعیت پرداخت</button></div>').join(""):'<p class="muted">هنوز رسیدی ارسال نشده است.</p>';
     box.querySelectorAll("[data-payment-save]").forEach(btn=>btn.addEventListener("click",async()=>{const id=btn.dataset.paymentSave,status=box.querySelector('[data-payment-order="'+CSS.escape(id)+'"]').value;try{await window.HeloServer.setPaymentStatus(id,status);alert("وضعیت پرداخت ذخیره شد.");renderPaymentRows();}catch(e){alert(e.message||"ذخیره ناموفق بود.");}}));
    }catch(e){box.textContent="دریافت رسیدها انجام نشد: "+(e.message||"خطا");}
  }
@@ -3728,7 +3728,7 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
   }
   async function getPaymentReceipts(){
     if(!adminUnlocked)throw new Error("دسترسی مدیر لازم است.");
-    const {data,error}=await db.from("payment_receipts").select("id,order_code,phone,reference,receipt_image,created_at").order("created_at",{ascending:false}).limit(200);
+    const {data,error}=await db.from("payment_receipts").select("id,order_code,phone,reference,receipt_image,payment_status,created_at").order("created_at",{ascending:false}).limit(200);
     if(error)throw error;return Array.isArray(data)?data:[];
   }
   async function setPaymentStatus(orderId,status){
@@ -3736,6 +3736,8 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
     if(!["pending","submitted","verified","rejected"].includes(status))return false;
     const {data,error}=await db.from("orders").update({payment_status:status,updated_at:new Date().toISOString()}).eq("order_code",orderId).select("id").maybeSingle();
     if(error||!data)throw error||new Error("سفارش پیدا نشد یا اجازه تغییر نداری.");
+    const receiptUpdate=await db.from("payment_receipts").update({payment_status:status}).eq("order_code",orderId);
+    if(receiptUpdate.error)throw receiptUpdate.error;
     return true;
   }
   window.HeloServer = {
