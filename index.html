@@ -3707,9 +3707,9 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
   }
   async function savePaymentSettings(cardNumber,cardOwner){
     if(!adminUnlocked)throw new Error("دسترسی مدیر لازم است.");
-    const card=String(cardNumber||"").replace(/\\s+/g,"");
+    const card=String(cardNumber||"").replace(/\s+/g,"");
     const owner=String(cardOwner||"").trim().slice(0,100);
-    if(!/^\\d{16}$/.test(card)||!owner)throw new Error("شماره کارت ۱۶ رقمی و نام صاحب کارت را وارد کن.");
+    if(!/^\d{16}$/.test(card)||!owner)throw new Error("شماره کارت ۱۶ رقمی و نام صاحب کارت را وارد کن.");
     const {error}=await db.from("store_payment_settings").upsert({id:true,card_number:card,card_owner:owner,updated_at:new Date().toISOString()},{onConflict:"id"});
     if(error)throw error;return true;
   }
