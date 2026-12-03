@@ -1,0 +1,28 @@
+name: Check inline JavaScript
+on:
+  push:
+    paths:
+      - 'index.html'
+      - '.github/workflows/check-inline-js.yml'
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check inline JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+          let failed = false;
+          scripts.forEach((m, i) => {
+            if (/application\\/ld\\+json/i.test(m[1])) return;
+            try { new Function(m[2]); console.log(`Script ${i}: OK`); }
+            catch (e) { failed = true; console.error(`Script ${i}: ${e.message}`); }
+          });
+          if (failed) process.exit(1);
+          NODE
