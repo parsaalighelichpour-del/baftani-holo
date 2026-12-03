@@ -3354,11 +3354,13 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
   }
   async function saveServerOrder(order) {
     try {
-      if (!customerSession?.user || !customerProfile) throw new Error("برای ثبت سفارش باید وارد حساب مشتری شوی.");
-      const orderClient = customerDb;
+      // Customer accounts are local (phone + password), not Supabase Auth accounts.
+      // The order RPC is intentionally callable by anon; do not require customerSession.
+      if (!customerProfile) throw new Error("برای ثبت سفارش ابتدا با شماره موبایل و رمز خود وارد حساب شو.");
+      const orderClient = db;
       const { data, error } = await orderClient.rpc("place_store_order", {
-        p_customer_name: String(order.name || '').slice(0,100),
-        p_phone: String(order.phone || '').slice(0,30),
+        p_customer_name: String(order.name || customerProfile.full_name || '').slice(0,100),
+        p_phone: String(order.phone || customerProfile.phone || '').slice(0,30),
         p_items: order.items || [],
         p_discount_code: String(order.discountCode || '').trim().toUpperCase()
       });
