@@ -1,6 +1,5 @@
 -- Baftani Holo: card-to-card payment flow
 -- Run once in Supabase Dashboard > SQL Editor.
--- Payment status on each order is changed only by the authenticated store admin.
 alter table public.orders
   add column if not exists payment_status text not null default 'pending';
 
@@ -38,11 +37,17 @@ create table if not exists public.payment_receipts (
   id uuid primary key default gen_random_uuid(),
   order_code text not null,
   phone text not null,
-  reference text not null,
+  reference text not null default '',
+  receipt_image text,
   created_at timestamptz not null default now(),
   constraint payment_receipt_order_code_length check (length(trim(order_code)) between 4 and 80),
   constraint payment_receipt_phone_length check (length(trim(phone)) between 7 and 30),
-  constraint payment_receipt_reference_length check (length(trim(reference)) between 4 and 80)
+  constraint payment_receipt_reference_or_image check (
+    length(trim(reference)) between 4 and 80 or receipt_image is not null
+  ),
+  constraint payment_receipt_image_size check (
+    receipt_image is null or length(receipt_image) <= 2100000
+  )
 );
 alter table public.payment_receipts enable row level security;
 grant insert on public.payment_receipts to anon, authenticated;
@@ -53,11 +58,10 @@ on public.payment_receipts for insert to anon, authenticated
 with check (
   length(trim(order_code)) between 4 and 80
   and length(trim(phone)) between 7 and 30
-  and length(trim(reference)) between 4 and 80
+  and (length(trim(reference)) between 4 and 80 or receipt_image is not null)
+  and (receipt_image is null or length(receipt_image) <= 2100000)
 );
 drop policy if exists "Admins can review payment receipts" on public.payment_receipts;
 create policy "Admins can review payment receipts"
 on public.payment_receipts for select to authenticated
 using (public.is_store_admin());
-
--- The new public tables are explicitly granted to the Data API roles.
