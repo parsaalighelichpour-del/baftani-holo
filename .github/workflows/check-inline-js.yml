@@ -12,24 +12,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check inline JavaScript syntax with line numbers
+      - name: Check actual inline JavaScript blocks
         run: |
           node <<'NODE'
           const fs = require('fs');
           const { spawnSync } = require('child_process');
           const html = fs.readFileSync('index.html', 'utf8');
-          const tags = [...html.matchAll(/<script[^>]*>/gi)];
-          let failed = false;
-          tags.forEach((tag, i) => {
-            if (/application\/ld\+json/i.test(tag[0]) || /\bsrc=/i.test(tag[0])) return;
-            const start = tag.index + tag[0].length;
-            const end = html.indexOf('</script>', start);
-            const code = html.slice(start, end);
-            const file = `/tmp/inline-${i}.js`;
-            fs.writeFileSync(file, code);
-            const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
-            if (result.status !== 0) { failed = true; console.error(`Script ${i}:\\n${result.stderr}`); }
-            else console.log(`Script ${i}: OK`);
-          });
+          let pos = 0, index = 0, failed = false;
+          while ((pos = html.indexOf('<script', pos)) !== -1) {
+            const tagEnd = html.indexOf('>', pos);
+            if (tagEnd < 0) break;
+            const tag = html.slice(pos, tagEnd + 1);
+            const end = html.indexOf('</script>', tagEnd + 1);
+            if (end < 0) { console.error('Unclosed script tag'); failed = true; break; }
+            const code = html.slice(tagEnd + 1, end);
+            if (!/application\/ld\+json/i.test(tag) && !/\bsrc=/i.test(tag)) {
+              const file = `/tmp/inline-${index}.js`;
+              fs.writeFileSync(file, code);
+              const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+              if (result.status !== 0) { failed = true; console.error(`Inline script ${index}:\\n${result.stderr}`); }
+              else console.log(`Inline script ${index}: OK`);
+              index++;
+            }
+            pos = end + '</script>'.length;
+          }
           if (failed) process.exit(1);
           NODE
