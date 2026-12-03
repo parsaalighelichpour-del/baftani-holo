@@ -39,6 +39,7 @@ create table if not exists public.payment_receipts (
   phone text not null,
   reference text not null default '',
   receipt_image text,
+  payment_status text not null default 'submitted' check (payment_status in ('pending','submitted','verified','rejected')),
   created_at timestamptz not null default now(),
   constraint payment_receipt_order_code_length check (length(trim(order_code)) between 4 and 80),
   constraint payment_receipt_phone_length check (length(trim(phone)) between 7 and 30),
@@ -51,7 +52,7 @@ create table if not exists public.payment_receipts (
 );
 alter table public.payment_receipts enable row level security;
 grant insert on public.payment_receipts to anon, authenticated;
-grant select on public.payment_receipts to authenticated;
+grant select, update on public.payment_receipts to authenticated;
 drop policy if exists "Customers can submit payment receipts" on public.payment_receipts;
 create policy "Customers can submit payment receipts"
 on public.payment_receipts for insert to anon, authenticated
@@ -65,3 +66,9 @@ drop policy if exists "Admins can review payment receipts" on public.payment_rec
 create policy "Admins can review payment receipts"
 on public.payment_receipts for select to authenticated
 using (public.is_store_admin());
+
+drop policy if exists "Admins can update payment receipt status" on public.payment_receipts;
+create policy "Admins can update payment receipt status"
+on public.payment_receipts for update to authenticated
+using (public.is_store_admin())
+with check (public.is_store_admin());
