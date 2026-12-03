@@ -1,8 +1,8 @@
 -- Baftani Holo: card-to-card payment flow
 -- Run once in Supabase Dashboard > SQL Editor.
+-- Payment status on each order is changed only by the authenticated store admin.
 alter table public.orders
-  add column if not exists payment_status text not null default 'pending',
-  add column if not exists payment_reference text;
+  add column if not exists payment_status text not null default 'pending';
 
 do $$
 begin
@@ -34,59 +34,30 @@ insert into public.store_payment_settings(id,card_number,card_owner)
 values(true,'','')
 on conflict(id) do nothing;
 
-create or replace function public.submit_store_payment_receipt(
-  p_order_code text, p_phone text, p_reference text
-) returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare updated_id text;
-begin
-  if length(trim(coalesce(p_reference,''))) < 4 or length(trim(p_reference)) > 80 then
-    raise exception 'شماره پیگیری رسید معتبر نیست.';
-  end if;
-  update public.orders
-     set payment_reference = trim(p_reference),
-         payment_status = 'submitted',
-         updated_at = now()
-   where order_code = trim(p_order_code)
-     and regexp_replace(phone, '[^0-9]', '', 'g') = regexp_replace(trim(p_phone), '[^0-9]', '', 'g')
-   returning id into updated_id;
-  if updated_id is null then
-    raise exception 'سفارش با این شماره و کد پیدا نشد.';
-  end if;
-  return jsonb_build_object('submitted', true);
-end;
-$$;
-revoke all on function public.submit_store_payment_receipt(text,text,text) from public, authenticated;
-grant execute on function public.submit_store_payment_receipt(text,text,text) to anon;
+create table if not exists public.payment_receipts (
+  id uuid primary key default gen_random_uuid(),
+  order_code text not null,
+  phone text not null,
+  reference text not null,
+  created_at timestamptz not null default now(),
+  constraint payment_receipt_order_code_length check (length(trim(order_code)) between 4 and 80),
+  constraint payment_receipt_phone_length check (length(trim(phone)) between 7 and 30),
+  constraint payment_receipt_reference_length check (length(trim(reference)) between 4 and 80)
+);
+alter table public.payment_receipts enable row level security;
+grant insert on public.payment_receipts to anon, authenticated;
+grant select on public.payment_receipts to authenticated;
+drop policy if exists "Customers can submit payment receipts" on public.payment_receipts;
+create policy "Customers can submit payment receipts"
+on public.payment_receipts for insert to anon, authenticated
+with check (
+  length(trim(order_code)) between 4 and 80
+  and length(trim(phone)) between 7 and 30
+  and length(trim(reference)) between 4 and 80
+);
+drop policy if exists "Admins can review payment receipts" on public.payment_receipts;
+create policy "Admins can review payment receipts"
+on public.payment_receipts for select to authenticated
+using (public.is_store_admin());
 
--- admin_list_store_orders should return SETOF public.orders (or a row type
--- containing these columns) so the new payment fields appear in the admin UI.
-
-create or replace function public.admin_list_payment_receipts()
-returns table (
-  id text, order_code text, customer_name text, name text, phone text,
-  payment_reference text, payment_status text, total numeric, created_at timestamptz
-)
-language plpgsql
-security definer
-set search_path = public
-as $$
-begin
-  if not public.is_store_admin() then
-    raise exception 'دسترسی مدیر لازم است.';
-  end if;
-  return query
-    select o.id::text, o.order_code::text, o.name::text, o.name::text,
-           o.phone::text, o.payment_reference::text, o.payment_status::text,
-           o.total::numeric, o.created_at
-      from public.orders o
-     where o.payment_status <> 'pending'
-     order by o.created_at desc
-     limit 200;
-end;
-$$;
-revoke all on function public.admin_list_payment_receipts() from public, anon;
-grant execute on function public.admin_list_payment_receipts() to authenticated;
+-- The new public tables are explicitly granted to the Data API roles.
