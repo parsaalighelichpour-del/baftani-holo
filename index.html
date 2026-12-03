@@ -2349,13 +2349,13 @@ async function customerSignUp(){
  if(!name||phone.replace(/[^0-9۰-۹٠-٩]/g,'').length<10||password.length<8){msg.textContent='نام، شماره موبایل معتبر و رمز حداقل ۸ کاراکتری را وارد کن.';return}
  try{msg.textContent='در حال ساخت حساب…';const r=await window.HeloServer.signUpCustomer('',password,name,phone);
   if(r.needsPhoneConfirmation){msg.textContent='حساب درخواست شد؛ تأیید پیامکی شماره در تنظیمات Supabase فعال است. ارسال پیامک باید پیکربندی شود.';return}
-  updateUserUI();updateVipWelcome(!!adminUnlocked);msg.textContent='حساب ساخته شد و همگام‌سازی فعال است.';
+  updateUserUI();updateVipWelcome(!!adminUnlocked);msg.textContent='حساب روی همین دستگاه ساخته شد؛ بدون Supabase و پیامک.';
  }catch(e){msg.textContent=e.message||'ثبت‌نام انجام نشد.'}
 }
 async function customerSignIn(){
  const identifier=$('customerPhone').value.trim(),password=$('customerPassword').value,msg=$('customerAuthMessage');
  if(!identifier||!password){msg.textContent='شماره موبایل و رمز عبور را وارد کن.';return}
- try{msg.textContent='در حال ورود…';await window.HeloServer.signInCustomer(identifier,password);updateUserUI();updateVipWelcome(!!adminUnlocked);msg.textContent='وارد شدی؛ اطلاعاتت همگام شد.'}
+ try{msg.textContent='در حال ورود…';await window.HeloServer.signInCustomer(identifier,password);updateUserUI();updateVipWelcome(!!adminUnlocked);msg.textContent='با موفقیت وارد حساب محلی شدی.'}
  catch(e){msg.textContent=e.message||'ورود انجام نشد.'}
 }
 async function logout(){try{await window.HeloServer.signOutCustomer()}catch(e){console.error(e)}updateUserUI();updateVipWelcome(!!adminUnlocked);alert('از حساب خارج شدی.')}
@@ -3642,7 +3642,7 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
     signInAdminPassword, signOut: async function(){const {error}=await db.auth.signOut();if(error)console.error("خروج ناموفق بود:",error.message)}
   };
   initCustomerAuth().catch(e=>console.error("بازیابی حساب مشتری ناموفق بود:",e.message));
-  customerDb.auth.onAuthStateChange((_event,session)=>{customerSession=session;if(!session){customerProfile=null;customerEmail="";updateUserUI()}});
+  customerDb.auth.onAuthStateChange((_event,session)=>{customerSession=session;if(!session&&!localStorage.getItem('heloLocalSession')){customerProfile=null;customerEmail="";updateUserUI()}});
   db.auth.getSession().then(({data}) => checkAdminSession(data.session));
   db.auth.onAuthStateChange((_event, session) => { if (session) checkAdminSession(session); else adminUnlocked = false; });
   async function refreshVisibleProducts() {
