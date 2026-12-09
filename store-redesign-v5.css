@@ -1,0 +1,92 @@
+/* Baftani Holo 5.0 — complete storefront visual refresh */
+:root{
+ --blue:#8b6aa8;--deep:#49345e;--navy:#33253f;--pale:#f7eff8;--ink:#392f3d;
+ --paper:#fffdf9;--muted:#827786;--line:#eadfea;--shadow:0 12px 34px rgba(65,42,73,.09);
+ --holo-plum:#49345e;--holo-lilac:#d9c4e6;--holo-peach:#f5d6c9;--holo-cream:#fbf7f0;
+}
+html{scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 10% 0%,#f2e5f3 0,transparent 34%),
+            radial-gradient(ellipse at 95% 15%,#f9e6db 0,transparent 30%),#fbf7f0!important;
+ color:#392f3d!important;font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ position:relative;overflow:hidden;text-align:right!important;
+ padding:30px max(20px,calc((100vw - 1180px)/2)) 24px!important;
+ background:linear-gradient(115deg,#49345e 0%,#70547f 58%,#a77e9e 100%)!important;
+ box-shadow:0 10px 35px rgba(55,35,67,.18)!important;
+}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;left:-70px;top:-145px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+header h1{font-size:clamp(25px,4vw,38px)!important;letter-spacing:-.7px}
+header p{color:#f3eaf5;line-height:1.9}
+.nav{justify-content:flex-start!important;gap:8px!important;margin-top:22px!important;position:relative;z-index:1}
+.nav-btn{background:#ffffff18!important;border:1px solid #ffffff42!important;border-radius:999px!important;padding:10px 16px!important;box-shadow:none!important;backdrop-filter:blur(8px)}
+.nav-btn:hover{background:#ffffff30!important;transform:translateY(-2px)}
+.container{max-width:1180px!important;margin:28px auto!important;padding:0 18px!important}
+.hero{
+ position:relative;overflow:hidden;min-height:220px;
+ background:linear-gradient(115deg,#f4e8f4 0%,#fff5ed 62%,#f6e8df 100%)!important;
+ border:1px solid #ead9e9;border-radius:28px!important;padding:clamp(23px,4vw,42px)!important;
+ box-shadow:0 16px 42px rgba(76,49,82,.08)!important;
+}
+.hero:after{content:"🧶";position:absolute;left:5%;bottom:-35px;font-size:clamp(90px,16vw,170px);opacity:.11;transform:rotate(-18deg);pointer-events:none}
+.hero h2{color:#49345e!important;font-size:clamp(25px,4.2vw,39px)!important;line-height:1.5}
+.hero p{color:#716477!important;max-width:620px;line-height:2!important}
+.hero-art{filter:drop-shadow(0 10px 12px #7e5d8030)}
+.pill{background:#e8d9ed!important;color:#654a75!important;border:1px solid #ddc9e5}
+.tools{background:#fffdfa!important;border:1px solid #eee4eb;border-radius:22px!important;padding:17px!important;box-shadow:0 8px 26px rgba(70,48,74,.06)!important}
+.search{border:1.5px solid #e1d2e5!important;border-radius:15px!important;background:#fff!important;padding:15px 17px!important;color:#392f3d}
+.search:focus,.field:focus{border-color:#9c7eaa!important;box-shadow:0 0 0 3px #d9c4e640;outline:0}
+.tools-row{gap:9px!important}
+.cat{background:#f3edf4!important;color:#674e70!important;border:1px solid #eadfeb!important;border-radius:999px!important;padding:9px 15px!important;transition:.18s}
+.cat.active,.cat:hover{background:#5b426c!important;color:white!important;border-color:#5b426c!important}
+.section-head{color:#49345e!important;margin:30px 2px 15px!important}
+.section-head h2{font-size:clamp(20px,3vw,26px)!important}
+.section-head span{color:#8d7b91!important}
+.products{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:19px!important}
+.card{
+ background:#fffdfa!important;border:1px solid #eee4eb!important;border-radius:23px!important;
+ padding:13px!important;box-shadow:0 8px 25px rgba(70,48,74,.07)!important;
+ transition:transform .22s,box-shadow .22s!important;
+}
+.card:hover{transform:translateY(-5px)!important;box-shadow:0 16px 34px rgba(70,48,74,.13)!important}
+.product-image{height:225px!important;border-radius:17px!important;background:#f4edf3!important}
+.badge{background:#b97873!important;border-radius:999px!important;padding:7px 11px!important}
+.heart{box-shadow:0 3px 12px #392f3d18;border:1px solid #f0e7ed}
+.card h3{color:#49345e!important;font-size:17px}
+.muted{color:#897e8c!important}
+.price{color:#8b5e91!important;font-size:19px!important}
+.btn{background:linear-gradient(135deg,#70547f,#49345e)!important;border-radius:13px!important;box-shadow:0 5px 13px #49345e20!important}
+.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.btn.secondary{background:#f0e7f2!important;color:#5d456c!important;box-shadow:none!important}
+.btn.green{background:linear-gradient(135deg,#76977c,#55745b)!important}
+.btn.danger{background:#b96f72!important}
+.empty{background:#fffdfa!important;border:1px dashed #ddcde0;border-radius:20px!important;color:#84778a}
+.modal-content{border:1px solid #eee1ed!important;border-radius:25px!important;box-shadow:0 22px 65px #24172d35!important}
+.modal-content h2,.modal-content h3{color:#5b426c!important}
+.close{color:#70547f!important}
+.field{border:1px solid #e5d9e7!important;border-radius:13px!important;background:#fffdfa}
+footer{background:#49345e!important;color:#f8eff8!important}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero{grid-template-columns:1.2fr .8fr!important}}
+@media(max-width:560px){
+ header{padding:22px 16px 18px!important;text-align:center!important}
+ .nav{justify-content:center!important;gap:7px!important}
+ .nav-btn{font-size:12px;padding:9px 12px!important}
+ .container{margin:17px auto!important;padding:0 11px!important}
+ .hero{grid-template-columns:1fr!important;text-align:center;padding:23px 18px!important;min-height:0;border-radius:22px!important}
+ .hero-art{font-size:65px!important}
+ .hero:after{font-size:100px;left:-10px;bottom:-28px}
+ .tools{padding:12px!important;border-radius:18px!important}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .card{padding:9px!important;border-radius:18px!important}
+ .product-image{height:clamp(125px,39vw,185px)!important;border-radius:13px!important}
+ .card h3{font-size:14px!important;line-height:1.7}
+ .price{font-size:16px!important}
+ .card-actions{gap:6px!important}
+ .card-actions .btn{font-size:11px!important;padding:9px 7px!important;min-width:0}
+ .section-head{margin:23px 2px 11px!important}
+ .section-head h2{font-size:19px!important}
+ .modal{padding:8px!important}
+ .modal-content{margin:12px auto!important;padding:18px 14px!important;border-radius:20px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
