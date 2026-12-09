@@ -62,3 +62,11 @@
 .helo-v5-customer-order>div{display:grid;gap:5px}.helo-v5-customer-order small{font-size:11px;color:#77758e;grid-column:1/-1}
 #heloAdminV5CustomerCRM .helo-v5-card h4{margin:18px 0 8px}
 @media(max-width:560px){.helo-v5-customer-row{align-items:flex-start}.helo-v5-customer-row span:last-child{text-align:left}.helo-v5-customer-metrics{grid-template-columns:1fr}.helo-v5-customer-detail-head{align-items:flex-start}}
+
+/* Stabilize admin modal scrolling on mobile */
+@media(max-width:680px){
+  #adminModal{overscroll-behavior:contain}
+  #adminModal .modal-content{height:94dvh!important;max-height:94dvh!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;}
+  #adminModal .modal-content>.tools-row{position:sticky;top:0;z-index:10;}
+  #adminModal .modal-content>*{min-height:0;}
+}
