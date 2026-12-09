@@ -7,7 +7,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b66d6">
-<title>فروشگاه بافتنی هلو ۳.۰ | خرید محصولات بافتنی دست‌ساز</title>
+<link rel="stylesheet" href="./admin-v5.css?v=5.0.6">
+<link rel="stylesheet" href="./helo-v5-hub.css?v=5.0.1">
+<link rel="stylesheet" href="./store-redesign-v5.css?v=1.0">
+<title>فروشگاه بافتنی هلو ۵.۰ | خرید محصولات بافتنی دست‌ساز</title>
 <meta name="description" content="فروشگاه بافتنی هلو؛ محصولات بافتنی دست‌ساز، عروسک‌های بافتنی، جاکلیدی، گل و هدیه‌های خاص. محصولات را ببین، سفارش ثبت کن و وضعیت سفارشت را آنلاین پیگیری کن.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://parsaalighelichpour-del.github.io/baftani-holo/">
@@ -1996,7 +1999,7 @@ main.container>.helo-feature-banner{position:relative!important;isolation:isolat
 </head>
 <body>
 <header>
-<h1>🍑 فروشگاه بافتنی هلو</h1>
+<h1>🍑 فروشگاه بافتنی هلو <span class="helo-v5-version">۵.۰</span></h1>
 <p>محصولات بافتنی دست‌ساز و دوست‌داشتنی</p>
 <nav class="nav">
 <button type="button" class="nav-btn" onclick="window.openCart()">🛒 سبد خرید (<span id="cartCount">۰</span>)</button>
@@ -2006,6 +2009,7 @@ main.container>.helo-feature-banner{position:relative!important;isolation:isolat
 <button type="button" class="nav-btn" onclick="window.openAccount()">👤 حساب من</button>
 <button type="button" class="nav-btn" onclick="window.openAdminLogin()">🔐 مدیریت</button>
 <button type="button" class="nav-btn" onclick="window.openHeloWorld()">🌍 دنیای هلو</button>
+<button type="button" class="nav-btn" onclick="window.openHeloV5Hub()">✨ امکانات ۵.۰</button>
 <a href="https://ble.ir/Parsa_Gh93" target="_blank" rel="noopener" class="nav-btn">📢 کانال بله</a>
 </nav>
 </header>
@@ -2191,7 +2195,7 @@ main.container>.helo-feature-banner{position:relative!important;isolation:isolat
 
 <div class="modal" id="adminModal"><div class="modal-content">
 <button class="close" onclick="adminLogout()">×</button><h2>پنل مدیریت هلو</h2><p>مدیریت محصولات و سفارش‌ها</p>
-<div class="tools-row"><button class="btn" onclick="showAdminTab('products')">مدیریت محصولات</button><button class="btn secondary" onclick="showAdminTab('photos')">📸 عکس محصولات</button><button class="btn secondary" onclick="showAdminTab('orders')">سفارش‌ها</button><button class="btn secondary" onclick="showAdminTab('custom')">🧶 درخواست اختصاصی</button><button class="btn secondary" onclick="showAdminTab('users')">👥 کاربران</button><button class="btn danger" onclick="adminLogout()">خروج</button></div>
+<div class="tools-row"><button class="btn" type="button" onclick="window.ensureHeloAdminV5&&window.ensureHeloAdminV5();window.showAdminTab('dashboard')">✨ مرکز مدیریت ۵.۰</button><button class="btn" onclick="showAdminTab('products')">مدیریت محصولات</button><button class="btn secondary" onclick="showAdminTab('photos')">📸 عکس محصولات</button><button class="btn secondary" onclick="showAdminTab('orders')">سفارش‌ها</button><button class="btn secondary" onclick="showAdminTab('custom')">🧶 درخواست اختصاصی</button><button class="btn secondary" onclick="showAdminTab('users')">👥 کاربران</button><button class="btn danger" onclick="adminLogout()">خروج</button></div>
 <section id="adminProductsTab">
 <h3>➕ افزودن محصول</h3>
 <div class="admin-grid">
@@ -4548,6 +4552,9 @@ window.enableHeloNotifications = function () {
 })(window, document);
 </script>
 
+
+<script src="./helo-v5-hub.js?v=5.0.2" defer></script>
+<script src="./admin-v5.js?v=5.0.6"></script>
 </body>
 </html>
 
