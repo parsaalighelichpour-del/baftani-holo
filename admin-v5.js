@@ -17,7 +17,7 @@ function inject(){
  nav.parentNode.insertBefore(dash,content.querySelector('#adminProductsTab'));
   /* Keep legacy admin pages separate from the 5.0 workspace. */
   ['adminProductsTab','adminPhotosTab','adminOrdersTab','adminCustomTab','adminCustomersTab'].forEach(id=>$(id)?.classList.add('hide'));
-  dash.classList.remove('hide');
+  dash.classList.add('hide');
  const pay=document.createElement('section');pay.id='heloAdminV5Payments';pay.className='helo-v5-panel hide';pay.innerHTML='<div class="helo-v5-welcome"><div><span class="helo-v5-kicker">PAYMENT CONTROL</span><h2>مرکز بررسی پرداخت‌ها 💳</h2><p>رسیدهای ثبت‌شده را بررسی و وضعیت پرداخت را ذخیره کن.</p></div><button class="helo-v5-refresh" id="heloV5RefreshPayments">↻ تازه‌سازی</button></div><div id="heloV5PaymentList" class="helo-v5-payment-list"><div class="helo-v5-loading">در حال دریافت رسیدها…</div></div>';
  dash.parentNode.insertBefore(pay,dash.nextSibling);
  const makePanel=(id,title,sub,body)=>{const el=document.createElement('section');el.id=id;el.className='helo-v5-panel hide';el.innerHTML='<div class="helo-v5-welcome"><div><span class="helo-v5-kicker">BAFTANI HOLO · ADMIN 5.0</span><h2>'+title+'</h2><p>'+sub+'</p></div><button class="helo-v5-refresh" data-refresh="'+id+'">↻ تازه‌سازی</button></div>'+body;pay.parentNode.insertBefore(el,pay.nextSibling);return el};
@@ -158,23 +158,23 @@ async function copyText(value){try{await navigator.clipboard.writeText(value);al
 function route(){
  const original=window.showAdminTab;if(typeof original!=='function'||original.__heloV5Wrapped)return;
  const panels={dashboard:'heloAdminV5Dashboard',payments:'heloAdminV5Payments',reports:'heloAdminV5Reports',inventory:'heloAdminV5Inventory',reviews:'heloAdminV5Reviews',settings:'heloAdminV5Settings',campaigns:'heloAdminV5Campaigns','customers-crm':'heloAdminV5CustomerCRM',products:'adminProductsTab',photos:'adminPhotosTab',orders:'adminOrdersTab',custom:'adminCustomTab',users:'adminCustomersTab'};
- const nav=()=>$('adminModal')?.querySelector('.modal-content>.tools-row');
- const allIds=Object.values(panels);
+ const content=()=>$('adminModal')?.querySelector('.modal-content');
  function setView(tab){
-  allIds.forEach(id=>$(id)?.classList.toggle('hide',id!==panels[tab]));
-  const n=nav(),home=tab==='dashboard';
-  if(n)n.classList.toggle('hide',!home);
-  const content=$('adminModal')?.querySelector('.modal-content');
-  content?.querySelectorAll(':scope>h2,:scope>p').forEach(el=>el.classList.toggle('hide',!home));
-  let active=panels[tab]&&$(panels[tab]);
-  if(active&&!home){
-   let back=active.querySelector(':scope>.helo-admin-back');
-   if(!back){back=document.createElement('button');back.type='button';back.className='btn secondary helo-admin-back';back.textContent='← بازگشت به مرکز مدیریت';back.addEventListener('click',()=>window.showAdminTab('dashboard'));active.insertBefore(back,active.firstChild)}
+  const target=panels[tab],box=content(),menu=box?.querySelector(':scope > .tools-row');
+  Object.values(panels).forEach(id=>$(id)?.classList.add('hide'));
+  if(target)$(target)?.classList.remove('hide');
+  if(menu)menu.classList.toggle('hide',tab!=='dashboard');
+  box?.querySelectorAll(':scope > h2,:scope > p').forEach(el=>el.classList.toggle('hide',tab!=='dashboard'));
+  box?.querySelectorAll(':scope > section').forEach(el=>el.classList.toggle('hide',el.id!==target));
+  const active=target&&$(target);
+  if(active&&tab!=='dashboard'){
+   let back=active.querySelector(':scope > .helo-admin-back');
+   if(!back){back=document.createElement('button');back.type='button';back.className='btn secondary helo-admin-back';back.textContent='← بازگشت به مرکز مدیریت';back.onclick=()=>window.showAdminTab('dashboard');active.insertBefore(back,active.firstChild)}
   }
  }
  const wrapped=async function(tab){
   if(!Object.prototype.hasOwnProperty.call(panels,tab))return original.apply(this,[tab]);
-  if(tab==='dashboard'||tab==='payments'||tab==='reports'||tab==='inventory'||tab==='reviews'||tab==='settings'||tab==='customers-crm'){
+  if(tab==='dashboard'||tab==='payments'||tab==='reports'||tab==='inventory'||tab==='reviews'||tab==='settings'||tab==='campaigns'||tab==='customers-crm'){
    setView(tab);
    if(tab==='dashboard')await renderDashboard();else if(tab==='payments')await renderPayments();else if(tab==='reports')await renderReports();else if(tab==='inventory')await renderInventory();else if(tab==='reviews')await renderReviews();else if(tab==='settings')await renderSettings();else if(tab==='customers-crm')await renderCustomerDirectory();
    return;
