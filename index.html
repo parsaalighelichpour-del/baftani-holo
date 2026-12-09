@@ -4492,36 +4492,45 @@ html body.dark-mode input::placeholder,html body.dark-mode textarea::placeholder
 <script id="helo-pushengage-permission-button">
 window.enableHeloNotifications = function () {
   var button = document.getElementById('enablePushNotifications');
-  if (button) { button.disabled = true; button.textContent = 'در حال آماده‌سازی…'; }
-  function resetButton() {
-    if (button) { button.disabled = false; button.textContent = '🔔 فعال‌سازی اعلان‌ها'; }
+  function setButton(label, disabled) {
+    if (button) { button.disabled = !!disabled; button.textContent = label; }
   }
-  if (!window.PushEngage || typeof window.PushEngage.push !== 'function') {
-    resetButton();
-    alert('سامانه اعلان هنوز بارگذاری نشده است. چند لحظه صبر کن و دوباره بزن.');
-    return;
-  }
-  window.PushEngage.push(function () {
-    if (typeof window.PushEngage.showNativePermissionPrompt !== 'function') {
-      resetButton();
-      alert('درخواست اعلان فعلاً در دسترس نیست. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+  setButton('در حال فعال‌سازی…', true);
+  try {
+    // Call directly during the user's click so the browser keeps the user gesture.
+    if (!window.PushEngage || typeof window.PushEngage.showNativePermissionPrompt !== 'function') {
+      setButton('🔔 فعال‌سازی اعلان‌ها', false);
+      alert('سامانه اعلان هنوز آماده نشده است. صفحه را یک‌بار تازه‌سازی کن و دوباره بزن.');
       return;
     }
-    window.PushEngage.showNativePermissionPrompt().then(function (result) {
-      if (button) { button.disabled = false; button.textContent = '🔔 تنظیم اعلان‌ها'; }
+    var request = window.PushEngage.showNativePermissionPrompt();
+    if (!request || typeof request.then !== 'function') {
+      setButton('🔔 فعال‌سازی اعلان‌ها', false);
+      alert('سامانه اعلان پاسخ معتبری نداد. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+      return;
+    }
+    request.then(function (result) {
       if (result && result.permission === 'granted') {
-        alert('اعلان‌های بافتنی هلو برای این دستگاه فعال شد. ممنون از همراهی‌ات!');
+        setButton('🔔 اعلان‌ها فعال است', false);
+        alert('عالیه! اعلان‌های بافتنی هلو برای این دستگاه فعال شد. 🧶');
       } else if (result && result.permission === 'denied') {
-        alert('اجازه اعلان در مرورگر رد شده است. از تنظیمات مرورگر اجازه اعلان این سایت را فعال کن.');
+        setButton('🔔 تنظیم اجازه اعلان', false);
+        alert('اجازه اعلان برای این سایت در مرورگر بسته است. از تنظیمات سایت در Chrome، اعلان‌ها را روی «اجازه دادن» بگذار.');
       } else {
-        alert('برای دریافت اعلان، گزینه «اجازه دادن» را انتخاب کن.');
+        setButton('🔔 فعال‌سازی اعلان‌ها', false);
+        alert('درخواست اعلان کامل نشد. اگر پنجره اجازه نمایش داده شد، «اجازه دادن» را انتخاب کن.');
       }
     }).catch(function (error) {
-      resetButton();
+      setButton('🔔 فعال‌سازی اعلان‌ها', false);
       console.error('PushEngage permission error:', error);
-      alert('نمایش درخواست اعلان انجام نشد. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+      var detail = error && error.message ? '\n\nجزئیات: ' + error.message : '';
+      alert('فعال‌سازی اعلان انجام نشد. مطمئن شو سایت را با Chrome و اینترنت باز کرده‌ای و دوباره امتحان کن.' + detail);
     });
-  });
+  } catch (error) {
+    setButton('🔔 فعال‌سازی اعلان‌ها', false);
+    console.error('PushEngage permission error:', error);
+    alert('خطا در شروع درخواست اعلان: ' + (error && error.message ? error.message : 'خطای ناشناخته'));
+  }
 };
 </script>
 <script id="helo-pushengage-sdk">
