@@ -1,0 +1,36 @@
+/* Baftani Holo Admin 5.0 */
+#adminModal .modal-content{max-width:1180px!important;width:min(96vw,1180px)!important;background:#f6f5fb!important;color:#20233a!important;border:1px solid #e5e1f2!important;border-radius:24px!important}
+#adminModal .modal-content>h2{font-size:25px;color:#262044;margin:4px 0}
+#adminModal .modal-content>.tools-row{position:sticky;top:0;z-index:5;background:#f6f5fb;padding:10px 0;border-bottom:1px solid #e6e1f0;gap:8px}
+#adminModal .helo-v5-nav{white-space:nowrap}.helo-v5-panel{color:#292642}
+.helo-v5-welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px;margin:16px 0;background:linear-gradient(120deg,#211b43,#483276 65%,#8053a9);color:#fff;border-radius:22px;box-shadow:0 16px 36px #33215b2a}
+.helo-v5-welcome h2{margin:7px 0;font-size:clamp(22px,4vw,31px);color:#fff}.helo-v5-welcome p{margin:0;color:#e3d9f7;font-size:13px}
+.helo-v5-kicker{font-size:10px;letter-spacing:1.5px;color:#9d79d1;font-weight:800}.helo-v5-welcome .helo-v5-kicker{color:#d5b8ff}
+.helo-v5-refresh{border:1px solid #ffffff55;background:#ffffff18;color:#fff;border-radius:12px;padding:11px 14px;font-weight:700;white-space:nowrap}
+.helo-v5-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.helo-v5-stat{background:#fff;border:1px solid #ece8f4;border-radius:17px;padding:16px;box-shadow:0 5px 18px #2c1c4c0a;min-width:0}
+.helo-v5-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.helo-v5-stat-top>span{font-size:23px}.helo-v5-stat-top small,.helo-v5-stat>span{color:#77738b;font-size:11px}
+.helo-v5-stat>strong{display:block;font-size:clamp(17px,2.5vw,24px);margin:10px 0 4px;color:#32264e;overflow-wrap:anywhere}
+.helo-v5-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:14px 0}.helo-v5-bottom{grid-template-columns:1fr 1fr}
+.helo-v5-card{background:#fff;border:1px solid #ece8f4;border-radius:19px;padding:17px;box-shadow:0 6px 20px #2c1c4c0a;min-width:0}
+.helo-v5-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.helo-v5-card-head h3{margin:5px 0 0;color:#30274a;font-size:16px}
+.helo-v5-chip{font-size:10px;background:#f0eafa;color:#684b91;border-radius:999px;padding:6px 9px;white-space:nowrap}
+.helo-v5-chart{height:190px;display:flex;align-items:stretch;gap:10px;padding-top:12px}.helo-v5-bar-wrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px}
+.helo-v5-bar-wrap>strong{font-size:9px;color:#77718a;white-space:nowrap}.helo-v5-bar-track{height:125px;width:100%;display:flex;align-items:flex-end;background:#f5f2fa;border-radius:9px 9px 4px 4px;overflow:hidden}
+.helo-v5-bar{width:100%;min-height:4px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#a77bdd,#5d438b)}.helo-v5-bar-wrap>span{font-size:10px;color:#77718a}
+.helo-v5-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.helo-v5-actions button{background:#f7f4fb;border:1px solid #eee7f6;border-radius:12px;padding:12px 9px;text-align:right;color:#40345c;font-weight:700;font-size:12px}
+.helo-v5-link{border:0;background:transparent;color:#7350a0;font-size:11px;font-weight:700}.helo-v5-list{display:flex;flex-direction:column;gap:2px}
+.helo-v5-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0edf5}.helo-v5-row:last-child{border-bottom:0}
+.helo-v5-row>div{display:flex;flex-direction:column;gap:5px;min-width:0}.helo-v5-row strong{font-size:12px;color:#39304e;overflow-wrap:anywhere}.helo-v5-row small{font-size:10px;color:#858095}
+.helo-v5-row>div:nth-child(2){text-align:left;flex-shrink:0}.helo-v5-low{font-size:11px;font-weight:800;color:#b45c35;background:#fff0e8;padding:6px 9px;border-radius:9px;white-space:nowrap}
+.helo-v5-empty,.helo-v5-loading{padding:22px;text-align:center;color:#827b91;background:#faf9fc;border:1px dashed #e7e1f0;border-radius:13px;font-size:12px}
+.helo-v5-footer-note{margin:12px 0;padding:12px;border-radius:12px;background:#f0ecf8;color:#76668f;font-size:11px;line-height:1.8}
+.helo-v5-payment{background:#fff;border:1px solid #ece8f4;border-radius:16px;padding:16px;margin:12px 0}.helo-v5-payment-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.helo-v5-payment-head>div{display:flex;flex-direction:column;gap:5px}.helo-v5-payment-head strong{color:#30274a}.helo-v5-payment-head small,.helo-v5-payment small{font-size:11px;color:#817b90}
+.helo-v5-payment p{font-size:12px;color:#625b74}.helo-v5-receipt-link{display:inline-block;margin:6px 0;color:#684b91;font-weight:700;font-size:12px}
+.helo-v5-payment-actions{display:flex;gap:8px;align-items:center;margin-top:12px}.helo-v5-payment-actions .field{flex:1;min-width:0;margin:0}.helo-v5-payment-actions .btn{white-space:nowrap}
+@media(max-width:680px){#adminModal .modal-content{width:100%!important;max-width:100%!important;margin:0!important;border-radius:18px 18px 0 0!important;padding:14px!important;max-height:94vh!important}
+#adminModal .modal-content>.tools-row{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;padding:8px 0}#adminModal .modal-content>.tools-row .btn{font-size:11px;padding:9px 10px}
+.helo-v5-welcome{align-items:flex-start;flex-direction:column;padding:19px}.helo-v5-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.helo-v5-stat{padding:12px}
+.helo-v5-stat-top small{font-size:9px}.helo-v5-grid,.helo-v5-bottom{grid-template-columns:1fr}.helo-v5-card{padding:14px}.helo-v5-chart{gap:5px}
+.helo-v5-bar-wrap>strong{font-size:8px}.helo-v5-actions button{font-size:11px;padding:11px 8px}.helo-v5-payment-actions{align-items:stretch;flex-direction:column}.helo-v5-payment-actions .btn{width:100%}}
