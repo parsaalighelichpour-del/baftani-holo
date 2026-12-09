@@ -10,6 +10,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#0b66d6">
+<link rel="stylesheet" href="./admin-v5.css?v=5.0.1">
 <title>فروشگاه بافتنی هلو ۳.۰ | خرید محصولات بافتنی دست‌ساز</title>
 <meta name="description" content="فروشگاه بافتنی هلو؛ محصولات بافتنی دست‌ساز، عروسک‌های بافتنی، جاکلیدی، گل و هدیه‌های خاص. محصولات را ببین، سفارش ثبت کن و وضعیت سفارشت را آنلاین پیگیری کن.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -3033,6 +3034,7 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
 </style>
 
 
+<script src="./admin-v5.js?v=5.0.1"></script>
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
@@ -3136,7 +3138,7 @@ async function adminLogin(){
         }else{
           const productButton=Array.from($('adminModal').querySelectorAll('.tools-row button')).find(b=>b.textContent.includes('مدیریت محصولات'));
           if(productButton)productButton.style.display='';
-          await showAdminTab('products');
+          await showAdminTab('dashboard');
         }
       } else {ordersAfterLogin=false;alert('حساب شما اجازه مدیریت ندارد.')}
     }
