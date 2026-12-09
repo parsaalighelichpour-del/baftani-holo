@@ -179,9 +179,9 @@ function route(){
    if(tab==='dashboard')await renderDashboard();else if(tab==='payments')await renderPayments();else if(tab==='reports')await renderReports();else if(tab==='inventory')await renderInventory();else if(tab==='reviews')await renderReviews();else if(tab==='settings')await renderSettings();else if(tab==='customers-crm')await renderCustomerDirectory();
    return;
   }
-  const result=await original.apply(this,[tab]);
+  const result=original.apply(this,[tab]);
   setView(tab);
-  return result;
+  return await result;
  };wrapped.__heloV5Wrapped=true;window.showAdminTab=wrapped;
 }
 function ensure(){inject();route();return !!$('heloAdminV5Dashboard')}
