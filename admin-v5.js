@@ -31,7 +31,7 @@ function inject(){
  $('heloV5InventorySearch').oninput=paintInventory;$('heloV5InventoryFilter').onchange=paintInventory;$('heloV5ReviewSearch').oninput=paintReviews;
  $('heloV5SavePaymentSettings').onclick=saveSettings;
  $('heloV5CopyCampaign').onclick=()=>copyText(($('heloV5CampaignTitle').value||'')+'\\n'+($('heloV5CampaignBody').value||''));
- $('heloV5CopyLink').onclick=()=>copyText('https://parsaalighelichpour-del.github.io/baftani-holo/');
+ $('heloV5CopyLink').onclick=()=>copyText('https://parsaalighelichpour-del.github.io/baftani-holo/');$('heloAdminV5Campaigns').querySelector('[data-refresh]').onclick=()=>{$('heloV5CampaignTitle').value='تخفیف‌های تازه بافتنی هلو 🍑';$('heloV5CampaignBody').value='محصولات دست‌ساز جدید و تخفیف‌های تازه بافتنی هلو را از دست ندهید. همین حالا به فروشگاه سر بزنید!'};
 
 }
 function exportRows(rows,name){
