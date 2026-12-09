@@ -60,12 +60,12 @@ async function renderDashboard(){
  const box=$('heloV5Stats');if(!box)return;box.innerHTML='<div class="helo-v5-loading">در حال دریافت اطلاعات امن فروشگاه…</div>';
  try{
   const api=window.HeloServer;if(!api)throw new Error('اتصال فروشگاه هنوز آماده نیست.');
-  const r=await Promise.allSettled([api.getOrders(),api.getProducts(),api.getAdminCustomers()]);
+  const r=await Promise.allSettled([api.getOrders(),api.getProducts(),api.getAdminCustomers(),api.getAdminSalesSummary()]);
   cache.orders=r[0].status==='fulfilled'&&Array.isArray(r[0].value)?r[0].value:[];
   cache.products=r[1].status==='fulfilled'&&Array.isArray(r[1].value)?r[1].value:[];
   cache.customers=r[2].status==='fulfilled'&&Array.isArray(r[2].value)?r[2].value:[];
   paintDashboard();
-  const errors=r.filter(x=>x.status==='rejected');if(errors.length){const n=document.createElement('div');n.className='helo-v5-footer-note';n.textContent='برخی آمارها دریافت نشدند؛ بقیه اطلاعات نمایش داده شده‌اند.';$('heloAdminV5Dashboard').appendChild(n)}
+  if(r[3].status==='fulfilled'){const summary=r[3].value;const revenue=$('heloV5Stats')?.querySelector('.helo-v5-stat strong');if(revenue)revenue.textContent=money(summary.revenue_completed||0);const firstLabel=$('heloV5Stats')?.querySelector('.helo-v5-stat>span:last-child');if(firstLabel)firstLabel.textContent='درآمد سفارش‌های تکمیل‌شده';}const errors=r.filter(x=>x.status==='rejected');if(errors.length){const n=document.createElement('div');n.className='helo-v5-footer-note';n.textContent='برخی آمارها دریافت نشدند؛ بقیه اطلاعات نمایش داده شده‌اند.';$('heloAdminV5Dashboard').appendChild(n)}
  }catch(e){box.innerHTML='<div class="helo-v5-empty">دریافت آمار انجام نشد: '+esc(e.message||'خطای نامشخص')+'</div>'}
 }
 async function renderPayments(){
@@ -118,7 +118,7 @@ function route(){
  const original=window.showAdminTab;if(typeof original!=='function'||original.__heloV5Wrapped)return;
  const wrapped=async function(tab){
   const panels={dashboard:'heloAdminV5Dashboard',payments:'heloAdminV5Payments',reports:'heloAdminV5Reports',inventory:'heloAdminV5Inventory',reviews:'heloAdminV5Reviews',settings:'heloAdminV5Settings',campaigns:'heloAdminV5Campaigns'};Object.entries(panels).forEach(([key,id])=>$(id)?.classList.toggle('hide',tab!==key));
-  if(Object.prototype.hasOwnProperty.call(panels,tab)){['adminProductsTab','adminPhotosTab','adminOrdersTab','adminCustomTab','adminCustomersTab'].forEach(id=>$(id)?.classList.add('hide'));if(tab==='dashboard')await renderDashboard();else if(tab==='payments')await renderPayments();else if(tab==='reports')await renderReports();else if(tab==='inventory')await renderInventory();else if(tab==='reviews')await renderReviews();else if(tab==='settings')await renderSettings();return}
+  if(Object.prototype.hasOwnProperty.call(panels,tab)){try{await window.HeloServer.getAdminSalesSummary()}catch(e){alert(e.message||'دسترسی مدیر تأیید نشد.');return}['adminProductsTab','adminPhotosTab','adminOrdersTab','adminCustomTab','adminCustomersTab'].forEach(id=>$(id)?.classList.add('hide'));if(tab==='dashboard')await renderDashboard();else if(tab==='payments')await renderPayments();else if(tab==='reports')await renderReports();else if(tab==='inventory')await renderInventory();else if(tab==='reviews')await renderReviews();else if(tab==='settings')await renderSettings();return}
   return original.apply(this,[tab]);
  };wrapped.__heloV5Wrapped=true;window.showAdminTab=wrapped;
 }
