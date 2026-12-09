@@ -47,3 +47,18 @@
 #heloAdminV5Settings .field{margin:6px 0 14px}#heloAdminV5Settings h3{margin:5px 0 16px}
 @media(max-width:760px){.helo-v5-inventory-row{grid-template-columns:1fr 1fr;gap:8px}.helo-v5-inventory-name{grid-column:1/-1}.helo-v5-inventory-row>[data-save-stock]{grid-column:1/-1;width:100%}}
 @media(max-width:480px){.helo-v5-inventory-tools{grid-template-columns:1fr}.helo-v5-review-head{flex-direction:column;gap:4px}}
+
+/* Customer CRM - Admin 5.0 */
+.helo-v5-customer-list{display:grid;gap:9px;margin-top:14px}
+.helo-v5-customer-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;padding:14px;border:1px solid #d9d8f0;border-radius:14px;background:#fff;color:#252344;cursor:pointer}
+.helo-v5-customer-row:hover{border-color:#8b72d8;box-shadow:0 5px 18px #51418b18}
+.helo-v5-customer-row span{display:grid;gap:5px;min-width:0}.helo-v5-customer-row small{color:#77758e;font-size:12px}
+.helo-v5-customer-detail-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.helo-v5-customer-detail-head h3{margin:5px 0}.helo-v5-customer-detail-head p{margin:4px 0;color:#77758e}
+.helo-v5-customer-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.helo-v5-customer-metrics>div{display:grid;gap:7px;padding:12px;border-radius:12px;background:#f5f3ff;min-width:0}
+.helo-v5-customer-metrics small{font-size:11px;color:#77758e}.helo-v5-customer-metrics strong{font-size:13px;overflow-wrap:anywhere}
+.helo-v5-customer-order{display:grid;grid-template-columns:1fr auto;gap:7px 12px;padding:13px 0;border-bottom:1px solid #eceaf4}
+.helo-v5-customer-order>div{display:grid;gap:5px}.helo-v5-customer-order small{font-size:11px;color:#77758e;grid-column:1/-1}
+#heloAdminV5CustomerCRM .helo-v5-card h4{margin:18px 0 8px}
+@media(max-width:560px){.helo-v5-customer-row{align-items:flex-start}.helo-v5-customer-row span:last-child{text-align:left}.helo-v5-customer-metrics{grid-template-columns:1fr}.helo-v5-customer-detail-head{align-items:flex-start}}
