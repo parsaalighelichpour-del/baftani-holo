@@ -30,7 +30,7 @@
 .helo-v5-payment p{font-size:12px;color:#625b74}.helo-v5-receipt-link{display:inline-block;margin:6px 0;color:#684b91;font-weight:700;font-size:12px}
 .helo-v5-payment-actions{display:flex;gap:8px;align-items:center;margin-top:12px}.helo-v5-payment-actions .field{flex:1;min-width:0;margin:0}.helo-v5-payment-actions .btn{white-space:nowrap}
 @media(max-width:680px){#adminModal .modal-content{width:100%!important;max-width:100%!important;margin:0!important;border-radius:18px 18px 0 0!important;padding:14px!important;max-height:94vh!important}
-#adminModal .modal-content>.tools-row{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;padding:8px 0}#adminModal .modal-content>.tools-row .btn{font-size:11px;padding:9px 10px}
+#adminModal .modal-content>.tools-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;justify-content:stretch;flex-wrap:wrap;padding:8px 0;gap:8px}#adminModal .modal-content>.tools-row .btn{width:100%;min-width:0;white-space:normal;font-size:11px;padding:10px 7px;line-height:1.5}
 .helo-v5-welcome{align-items:flex-start;flex-direction:column;padding:19px}.helo-v5-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.helo-v5-stat{padding:12px}
 .helo-v5-stat-top small{font-size:9px}.helo-v5-grid,.helo-v5-bottom{grid-template-columns:1fr}.helo-v5-card{padding:14px}.helo-v5-chart{gap:5px}
 .helo-v5-bar-wrap>strong{font-size:8px}.helo-v5-actions button{font-size:11px;padding:11px 8px}.helo-v5-payment-actions{align-items:stretch;flex-direction:column}.helo-v5-payment-actions .btn{width:100%}}
