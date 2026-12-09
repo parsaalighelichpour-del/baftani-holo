@@ -9,7 +9,6 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fa = n => Number(n||0).toLocaleString('fa-IR');
   const monthKey = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
-  const productList = () => Array.isArray(window.HeloServer?.getProducts) ? [] : [];
   let modal, activeSection='home';
 
   const tutorials = [
@@ -104,8 +103,8 @@
   function theme(){
     const themes=[['کلاسیک بنفش','#7a35b8'],['آبی آرام','#1976d2'],['سبز نعنایی','#34856c'],['صورتی ملایم','#bd5b85']];
     show('🎨 رنگ‌بندی فروشگاه','<p>رنگ موردنظر فقط در همین مرورگر ذخیره می‌شود.</p>'+themes.map(x=>'<button type="button" class="helo-v5-hub-option" data-color="'+x[1]+'"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:'+x[1]+'"></span> '+x[0]+'</button>').join('')+btn('بازگشت به رنگ پیش‌فرض','window.heloV5ResetTheme()'));
-    modal.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.color;document.documentElement.style.setProperty('--helo-v5-accent',c);write('theme',c);}));
-    window.heloV5ResetTheme=()=>{document.documentElement.style.removeProperty('--helo-v5-accent');localStorage.removeItem(KEY+'theme');};
+    modal.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.color;document.documentElement.style.setProperty('--helo-v5-accent',c);document.body.dataset.heloV5Theme=c;write('theme',c);}));
+    window.heloV5ResetTheme=()=>{document.documentElement.style.removeProperty('--helo-v5-accent');delete document.body.dataset.heloV5Theme;localStorage.removeItem(KEY+'theme');};
   }
   async function prices(){
     show('📉 تاریخچه قیمت','<p>در حال دریافت قیمت محصولات…</p>');
@@ -135,6 +134,6 @@
 
   window.openHeloV5Hub=open;
   document.addEventListener('DOMContentLoaded',()=>{
-    const saved=read('theme',null);if(saved)document.documentElement.style.setProperty('--helo-v5-accent',saved);
+    const saved=read('theme',null);if(saved){document.documentElement.style.setProperty('--helo-v5-accent',saved);document.body.dataset.heloV5Theme=saved;}
   });
 })();
