@@ -2003,6 +2003,7 @@ main.container>.helo-feature-banner{position:relative!important;isolation:isolat
 <p>محصولات بافتنی دست‌ساز و دوست‌داشتنی</p>
 <nav class="nav">
 <button type="button" class="nav-btn" onclick="window.openCart()">🛒 سبد خرید (<span id="cartCount">۰</span>)</button>
+<button type="button" id="enablePushNotifications" class="nav-btn" onclick="window.enableHeloNotifications()">🔔 فعال‌سازی اعلان‌ها</button>
 <button type="button" class="nav-btn" onclick="window.openTracking()">📦 پیگیری سفارش</button>
 <button type="button" id="openOrdersNavButton" class="nav-btn" onclick="window.openOrdersSection()">🧾 سفارش‌ها</button>
 <button type="button" class="nav-btn" onclick="window.openAccount()">👤 حساب من</button>
@@ -3031,6 +3032,63 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
 }
 </style>
 
+<script id="helo-pushengage-permission-button">
+window.enableHeloNotifications = function () {
+  var button = document.getElementById('enablePushNotifications');
+  if (button) { button.disabled = true; button.textContent = 'در حال آماده‌سازی…'; }
+  function resetButton() {
+    if (button) { button.disabled = false; button.textContent = '🔔 فعال‌سازی اعلان‌ها'; }
+  }
+  try {
+    if (!window.PushEngage || typeof window.PushEngage.push !== 'function') {
+      resetButton();
+      alert('سامانه اعلان هنوز بارگذاری نشده است. چند لحظه صبر کن و دوباره بزن.');
+      return;
+    }
+    window.PushEngage.push(function () {
+      if (typeof window.PushEngage.showNativePermissionPrompt !== 'function') {
+        resetButton();
+        alert('درخواست اعلان فعلاً در دسترس نیست. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+        return;
+      }
+      window.PushEngage.showNativePermissionPrompt()
+        .then(function (result) {
+          if (button) { button.disabled = false; button.textContent = '🔔 تنظیم اعلان‌ها'; }
+          if (result && result.permission === 'granted') {
+            alert('اعلان‌های بافتنی هلو برای این دستگاه فعال شد. ممنون از همراهی‌ات!');
+          } else if (result && result.permission === 'denied') {
+            alert('اجازه اعلان در مرورگر رد شده است. برای فعال‌کردن، باید از تنظیمات مرورگر اجازه اعلان این سایت را تغییر بدهی.');
+          } else {
+            alert('درخواست اعلان نمایش داده شد. اگر می‌خواهی اعلان بگیری، گزینه «اجازه دادن» را انتخاب کن.');
+          }
+        })
+        .catch(function (error) {
+          resetButton();
+          console.error('PushEngage permission error:', error);
+          alert('نمایش درخواست اعلان انجام نشد. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+        });
+    });
+  } catch (error) {
+    resetButton();
+    console.error('PushEngage setup error:', error);
+    alert('فعالسازی اعلان با خطا روبه‌رو شد.');
+  }
+};
+</script>
+<script id="helo-pushengage-sdk">
+(function(w, d) {
+  w.PushEngage = w.PushEngage || [];
+  w._peq = w._peq || [];
+  w.PushEngage.push(['init', {
+    appId: '31899dce-4f52-42a6-945e-546f529c295f'
+  }]);
+  var e = d.createElement('script');
+  e.src = 'https://clientcdn.pushengage.com/sdks/pushengage-web-sdk.js';
+  e.async = true;
+  e.type = 'text/javascript';
+  d.head.appendChild(e);
+})(window, document);
+</script>
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
