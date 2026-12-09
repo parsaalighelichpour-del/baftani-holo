@@ -70,3 +70,88 @@
   #adminModal .modal-content>.tools-row{position:sticky;top:0;z-index:10;}
   #adminModal .modal-content>*{min-height:0;}
 }
+
+
+/* Mobile admin layout polish - 5.0 */
+@media (max-width:680px){
+  #adminModal .modal-content{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:94dvh!important;
+    max-height:94dvh!important;
+    margin:0!important;
+    padding:12px!important;
+    border-radius:18px 18px 0 0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  #adminModal .modal-content>h2{font-size:20px!important;margin:8px 34px 5px 0!important}
+  #adminModal .modal-content>p{font-size:12px!important;margin:0 0 10px!important}
+  #adminModal .modal-content>.tools-row{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:7px!important;
+    width:100%!important;
+    max-width:100%!important;
+    padding:9px 0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    position:sticky!important;
+    top:0!important;
+    z-index:20!important;
+  }
+  #adminModal .modal-content>.tools-row .btn{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:max-content!important;
+    max-width:none!important;
+    min-height:40px!important;
+    padding:9px 12px!important;
+    white-space:nowrap!important;
+    font-size:12px!important;
+    line-height:1.4!important;
+  }
+  #adminModal .helo-v5-welcome{padding:16px!important;margin:10px 0 12px!important;border-radius:16px!important;gap:10px!important}
+  #adminModal .helo-v5-welcome h2{font-size:20px!important;line-height:1.6!important}
+  #adminModal .helo-v5-welcome p{font-size:11px!important;line-height:1.8!important}
+  #adminModal .helo-v5-refresh{font-size:11px!important;padding:9px 11px!important}
+  #adminModal .helo-v5-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #adminModal .helo-v5-stat{padding:11px!important;border-radius:13px!important}
+  #adminModal .helo-v5-stat>strong{font-size:18px!important;overflow-wrap:anywhere}
+  #adminModal .helo-v5-grid,#adminModal .helo-v5-bottom{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #adminModal .helo-v5-card{padding:12px!important;border-radius:15px!important}
+  #adminModal .helo-v5-card-head{align-items:flex-start!important;flex-wrap:wrap!important;gap:7px!important;margin-bottom:10px!important}
+  #adminModal .helo-v5-card-head h3{font-size:14px!important}
+  #adminModal .helo-v5-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #adminModal .helo-v5-actions button{min-width:0!important;overflow-wrap:anywhere!important;padding:10px 7px!important;font-size:11px!important}
+  #adminModal .helo-v5-chart{height:165px!important;gap:5px!important}
+  #adminModal .helo-v5-payment{padding:12px!important}
+  #adminModal .helo-v5-payment-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  #adminModal .helo-v5-payment-actions .field,
+  #adminModal .helo-v5-payment-actions .btn{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+  #adminModal .helo-v5-inventory-tools{grid-template-columns:minmax(0,1fr)!important}
+  #adminModal .helo-v5-inventory-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #adminModal .helo-v5-inventory-name,
+  #adminModal .helo-v5-inventory-row>[data-save-stock]{grid-column:1/-1!important}
+  #adminModal .helo-v5-customer-row{padding:11px!important;gap:8px!important}
+  #adminModal .helo-v5-customer-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #adminModal .helo-v5-customer-metrics>div{padding:10px!important}
+  #adminModal .helo-v5-customer-detail-head{gap:8px!important}
+  #adminModal .helo-v5-customer-detail-head .helo-v5-actions{width:100%!important}
+  #adminModal .helo-v5-customer-detail-head .helo-v5-actions>*{min-width:0!important}
+  #adminModal .helo-v5-panel{min-width:0!important;width:100%!important;box-sizing:border-box!important}
+  #adminModal .helo-v5-panel *{max-width:100%;box-sizing:border-box}
+  #adminModal .helo-v5-panel input,
+  #adminModal .helo-v5-panel select,
+  #adminModal .helo-v5-panel textarea{min-width:0!important;width:100%;font-size:14px!important}
+  #adminModal .helo-v5-row{gap:7px!important;flex-wrap:wrap!important}
+  #adminModal .helo-v5-row>div:nth-child(2){text-align:right!important}
+}
