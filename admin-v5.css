@@ -157,23 +157,18 @@
 }
 
 
-/* Single-view guard: only the selected admin section may occupy the content area. */
-#adminModal .modal-content{display:block!important;min-width:0;box-sizing:border-box}
-#adminModal .modal-content>section{display:none!important;position:relative;width:100%;max-width:100%;min-width:0;clear:both;box-sizing:border-box}
-#adminModal .modal-content>section:not(.hide){display:block!important}
-#adminModal .modal-content>section>*{max-width:100%;box-sizing:border-box}
-@media(max-width:680px){
- #adminModal .modal-content{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
- #adminModal .modal-content>section{margin:0;overflow-wrap:anywhere}
-}
 
 
-/* Admin navigation and page content are mutually exclusive states. */
-#adminModal .modal-content [hidden],
+/* FIX: mutually exclusive admin views. Inactive sections must never be forced visible. */
+#adminModal .modal-content>section{display:none!important;position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;z-index:auto!important;float:none!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#adminModal .modal-content>section[data-admin-active="true"]{display:block!important}
 #adminModal .modal-content>.tools-row[hidden],
 #adminModal .modal-content>section[hidden],
 #adminModal .modal-content>h2[hidden],
 #adminModal .modal-content>p[hidden]{display:none!important}
 #adminModal .modal-content>.tools-row{position:static!important;inset:auto!important;transform:none!important;z-index:auto!important}
-#adminModal .modal-content>section:not([hidden]){display:block!important;position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;width:100%;max-width:100%;box-sizing:border-box}
 #adminModal .helo-admin-back{display:inline-flex;align-items:center;justify-content:center;margin:0 0 14px}
+@media(max-width:680px){
+ #adminModal .modal-content{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+ #adminModal .modal-content>section{margin:0;overflow-wrap:anywhere}
+}
