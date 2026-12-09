@@ -4488,8 +4488,22 @@ html body.dark-mode input::placeholder,html body.dark-mode textarea::placeholder
 })();
 </script>
 
-<!-- Webpushr: اعلان‌های فروشگاه بافتنی هلو -->
-<script>(function(w,d,s,id){if(typeof(w.webpushr)!=='undefined')return;w.webpushr=w.webpushr||function(){(w.webpushr.q=w.webpushr.q||[]).push(arguments)};var js,fjs=d.getElementsByTagName(s)[0];js=d.createElement(s);js.id=id;js.async=1;js.src="https://cdn.webpushr.com/app.min.js";fjs.parentNode.appendChild(js);}(window,document,'script','webpushr-jssdk'));webpushr('setup',{'key':'BBcdjZviNiByDs5V3VGaB4dfvOuGik4Y2hgNf6KtNpvqsnJy3ALHAD1DiCnzZfcTzjWtbIMGqcN_R-MJILByUqQ'});</script>
+<!-- PushEngage Web Push SDK -->
+<script>
+(function(w, d) {
+  w.PushEngage = w.PushEngage || [];
+  w._peq = w._peq || [];
+  PushEngage.push(['init', {
+      appId: '31899dce-4f52-42a6-945e-546f529c295f'
+  }]);
+
+  var e = d.createElement('script');
+  e.src = 'https://clientcdn.pushengage.com/sdks/pushengage-web-sdk.js';
+  e.async = true;
+  e.type = 'text/javascript';
+  d.head.appendChild(e);
+})(window, document);
+</script>
 </body>
 </html>
 
