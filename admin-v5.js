@@ -23,7 +23,7 @@ function inject(){
 function exportRows(rows,name){
  if(!rows.length){alert('اطلاعاتی برای خروجی وجود ندارد.');return}
  const keys=Array.from(new Set(rows.flatMap(r=>Object.keys(r))));
- const csv='\uFEFF'+[keys,...rows.map(r=>keys.map(k=>{const v=r[k];let t=v&&typeof v==='object'?JSON.stringify(v):String(v??'');if(/^[=+\\-@\\t\\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}))].map(r=>r.join(',')).join('\r\n');
+ const csv='\uFEFF'+[keys,...rows.map(r=>keys.map(k=>{const v=r[k];let t=v&&typeof v==='object'?JSON.stringify(v):String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}))].map(r=>r.join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function renderChart(orders){
