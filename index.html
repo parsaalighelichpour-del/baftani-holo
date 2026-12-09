@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b66d6">
-<link rel="stylesheet" href="./admin-v5.css?v=5.0.7">
+<link rel="stylesheet" href="./admin-v5.css?v=5.0.9">
 <link rel="stylesheet" href="./helo-v5-hub.css?v=5.0.1">
 <link rel="stylesheet" href="./store-redesign-v5.css?v=1.0">
 <title>فروشگاه بافتنی هلو ۵.۰ | خرید محصولات بافتنی دست‌ساز</title>
@@ -3079,7 +3079,7 @@ async function openAdminLogin(){
     $('adminModal').style.display='block';
     const productButton=Array.from($('adminModal').querySelectorAll('.tools-row button')).find(b=>b.textContent.includes('مدیریت محصولات'));
     if(productButton)productButton.style.display='';
-    await showAdminTab('dashboard');
+    await showAdminTab('menu');
     return;
   }
   $('adminEmail').value='parsaalighlichpour@gmail.com';
@@ -3136,7 +3136,7 @@ async function adminLogin(){
         }else{
           const productButton=Array.from($('adminModal').querySelectorAll('.tools-row button')).find(b=>b.textContent.includes('مدیریت محصولات'));
           if(productButton)productButton.style.display='';
-          await showAdminTab('dashboard');
+          await showAdminTab('menu');
         }
       } else {ordersAfterLogin=false;alert('حساب شما اجازه مدیریت ندارد.')}
     }
@@ -4286,7 +4286,7 @@ window.enableHeloNotifications = function () {
 
 
 <script src="./helo-v5-hub.js?v=5.0.2" defer></script>
-<script src="./admin-v5.js?v=5.0.8"></script>
+<script src="./admin-v5.js?v=5.0.9"></script>
 </body>
 </html>
 
