@@ -2003,6 +2003,7 @@ main.container>.helo-feature-banner{position:relative!important;isolation:isolat
 <p>محصولات بافتنی دست‌ساز و دوست‌داشتنی</p>
 <nav class="nav">
 <button type="button" class="nav-btn" onclick="window.openCart()">🛒 سبد خرید (<span id="cartCount">۰</span>)</button>
+<button type="button" id="enablePushNotifications" class="nav-btn" onclick="window.enableHeloNotifications()">🔔 فعال‌سازی اعلان‌ها</button>
 <button type="button" class="nav-btn" onclick="window.openTracking()">📦 پیگیری سفارش</button>
 <button type="button" id="openOrdersNavButton" class="nav-btn" onclick="window.openOrdersSection()">🧾 سفارش‌ها</button>
 <button type="button" class="nav-btn" onclick="window.openAccount()">👤 حساب من</button>
@@ -4486,6 +4487,46 @@ html body.dark-mode input::placeholder,html body.dark-mode textarea::placeholder
   else connectHeloButtons();
   window.addEventListener('pageshow',connectHeloButtons);
 })();
+</script>
+
+<script id="helo-pushengage-permission-button">
+window.enableHeloNotifications = function () {
+  var button = document.getElementById('enablePushNotifications');
+  if (button) { button.disabled = true; button.textContent = 'در حال آماده‌سازی…'; }
+  try {
+    if (!window.PushEngage || typeof window.PushEngage.push !== 'function') {
+      alert('سامانه اعلان هنوز بارگذاری نشده است. چند لحظه صبر کن و دوباره بزن.');
+      return;
+    }
+    window.PushEngage.push(function () {
+      if (typeof window.PushEngage.showNativePermissionPrompt !== 'function') {
+        if (button) { button.disabled = false; button.textContent = '🔔 فعال‌سازی اعلان‌ها'; }
+        alert('درخواست اعلان فعلاً در دسترس نیست. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+        return;
+      }
+      window.PushEngage.showNativePermissionPrompt()
+        .then(function (result) {
+          if (button) { button.disabled = false; button.textContent = '🔔 تنظیم اعلان‌ها'; }
+          if (result && result.permission === 'granted') {
+            alert('اعلان‌های بافتنی هلو برای این دستگاه فعال شد. ممنون از همراهی‌ات!');
+          } else if (result && result.permission === 'denied') {
+            alert('اجازه اعلان در مرورگر رد شده است. برای فعال‌کردن، باید از تنظیمات مرورگر اجازه اعلان این سایت را تغییر بدهی.');
+          } else {
+            alert('درخواست اعلان نمایش داده شد. اگر می‌خواهی اعلان بگیری، گزینه «اجازه دادن» را انتخاب کن.');
+          }
+        })
+        .catch(function (error) {
+          if (button) { button.disabled = false; button.textContent = '🔔 فعال‌سازی اعلان‌ها'; }
+          console.error('PushEngage permission error:', error);
+          alert('نمایش درخواست اعلان انجام نشد. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+        });
+    });
+  } catch (error) {
+    if (button) { button.disabled = false; button.textContent = '🔔 فعال‌سازی اعلان‌ها'; }
+    console.error('PushEngage setup error:', error);
+    alert('فعالسازی اعلان با خطا روبه‌رو شد.');
+  }
+};
 </script>
 
 <!-- PushEngage Web Push SDK -->
