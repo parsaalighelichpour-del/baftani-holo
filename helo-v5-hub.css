@@ -36,3 +36,13 @@
 body.dark-mode .helo-v5-hub-card,body.dark-mode .helo-v5-hub-article{background:#30203d;color:#f8edff;border-color:#67477b}
 body.dark-mode .helo-v5-hub-card small,body.dark-mode .helo-v5-hub-article p{color:#d6c2e7}
 body.dark-mode .helo-v5-hub-note,body.dark-mode .helo-v5-hub-option{background:#352044;color:#f6edff;border-color:#59416d}
+
+/* Optional local theme accents */
+body[data-helo-v5-theme="#1976d2"] header{background:linear-gradient(120deg,#0d47a1,#2196f3)!important}
+body[data-helo-v5-theme="#1976d2"] .btn,body[data-helo-v5-theme="#1976d2"] .nav-btn{background:#1565c0!important;border-color:#90caf9!important}
+body[data-helo-v5-theme="#34856c"] header{background:linear-gradient(120deg,#174d42,#34856c)!important}
+body[data-helo-v5-theme="#34856c"] .btn,body[data-helo-v5-theme="#34856c"] .nav-btn{background:#286b58!important;border-color:#8ac8b4!important}
+body[data-helo-v5-theme="#bd5b85"] header{background:linear-gradient(120deg,#6f2948,#bd5b85)!important}
+body[data-helo-v5-theme="#bd5b85"] .btn,body[data-helo-v5-theme="#bd5b85"] .nav-btn{background:#a34470!important;border-color:#e5a8c2!important}
+body[data-helo-v5-theme="#7a35b8"] header{background:linear-gradient(120deg,#3d175f,#7a35b8)!important}
+body[data-helo-v5-theme="#7a35b8"] .btn,body[data-helo-v5-theme="#7a35b8"] .nav-btn{background:#64249d!important;border-color:#c89be8!important}
