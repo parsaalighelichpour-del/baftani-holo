@@ -3079,7 +3079,7 @@ async function openAdminLogin(){
     $('adminModal').style.display='block';
     const productButton=Array.from($('adminModal').querySelectorAll('.tools-row button')).find(b=>b.textContent.includes('مدیریت محصولات'));
     if(productButton)productButton.style.display='';
-    await showAdminTab('products');
+    await showAdminTab('dashboard');
     return;
   }
   $('adminEmail').value='parsaalighlichpour@gmail.com';
@@ -3136,7 +3136,7 @@ async function adminLogin(){
         }else{
           const productButton=Array.from($('adminModal').querySelectorAll('.tools-row button')).find(b=>b.textContent.includes('مدیریت محصولات'));
           if(productButton)productButton.style.display='';
-          await showAdminTab('products');
+          await showAdminTab('dashboard');
         }
       } else {ordersAfterLogin=false;alert('حساب شما اجازه مدیریت ندارد.')}
     }
@@ -3299,7 +3299,7 @@ async function updateOrderStatus(id,status){if(!adminUnlocked)return;const label
   }, true);
 })();
 renderProducts();updateCartCount();updateUserUI();initTheme();
-</script>
+<\/script>
 
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
@@ -3347,7 +3347,7 @@ async function openAdminLogin(){
     $('adminModal').style.display='block';
     const productButton=Array.from($('adminModal').querySelectorAll('.tools-row button')).find(b=>b.textContent.includes('مدیریت محصولات'));
     if(productButton)productButton.style.display='';
-    await showAdminTab('products');
+    await showAdminTab('dashboard');
     return;
   }
   $('adminEmail').value='parsaalighlichpour@gmail.com';
@@ -3404,7 +3404,7 @@ async function adminLogin(){
         }else{
           const productButton=Array.from($('adminModal').querySelectorAll('.tools-row button')).find(b=>b.textContent.includes('مدیریت محصولات'));
           if(productButton)productButton.style.display='';
-          await showAdminTab('products');
+          await showAdminTab('dashboard');
         }
       } else {ordersAfterLogin=false;alert('حساب شما اجازه مدیریت ندارد.')}
     }
