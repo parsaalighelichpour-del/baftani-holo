@@ -23,7 +23,7 @@ function inject(){
 function exportRows(rows,name){
  if(!rows.length){alert('اطلاعاتی برای خروجی وجود ندارد.');return}
  const keys=Array.from(new Set(rows.flatMap(r=>Object.keys(r))));
- const csv='\uFEFF'+[keys,...rows.map(r=>keys.map(k=>{const v=r[k],t=v&&typeof v==='object'?JSON.stringify(v):String(v??'');return '"'+t.replace(/"/g,'""')+'"'}))].map(r=>r.join(',')).join('\r\n');
+ const csv='\uFEFF'+[keys,...rows.map(r=>keys.map(k=>{const v=r[k];let t=v&&typeof v==='object'?JSON.stringify(v):String(v??'');if(/^[=+\\-@\\t\\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}))].map(r=>r.join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function renderChart(orders){
@@ -35,7 +35,7 @@ function renderChart(orders){
 }
 function paintDashboard(){
  const orders=cache.orders,products=cache.products,customers=cache.customers,open=orders.filter(o=>!['cancelled','completed'].includes(o.status)),gross=orders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+Number(o.total||0),0),low=products.filter(p=>p.active!==false&&p.stock_enabled===true&&Number(p.stock||0)<=3);
- const stats=[['فروش ثبت‌شده',money(gross),'💰','از سفارش‌های لغونشده'],['کل سفارش‌ها',orders.length.toLocaleString('fa-IR'),'📦','تمام سفارش‌ها'],['در انتظار انجام',open.length.toLocaleString('fa-IR'),'⏳','سفارش‌های باز'],['مشتریان',customers.length.toLocaleString('fa-IR'),'👥','حساب‌های ثبت‌شده'],['محصولات فعال',products.filter(p=>p.active!==false).length.toLocaleString('fa-IR'),'🧶','قابل نمایش'],['موجودی کم',low.length.toLocaleString('fa-IR'),'⚠️','موجودی ۳ یا کمتر']];
+ const stats=[['فروش ثبت‌شده',money(gross),'💰','از سفارش‌های لغونشده'],['کل سفارش‌ها',orders.length.toLocaleString('fa-IR'),'📦','تمام سفارش‌ها'],['در انتظار انجام',open.length.toLocaleString('fa-IR'),'⏳','سفارش‌های باز'],['پروفایل‌های مشتری',customers.length.toLocaleString('fa-IR'),'👥','پروفایل‌های همگام‌شده'],['محصولات فعال',products.filter(p=>p.active!==false).length.toLocaleString('fa-IR'),'🧶','قابل نمایش'],['موجودی کم',low.length.toLocaleString('fa-IR'),'⚠️','موجودی ۳ یا کمتر']];
  $('heloV5Stats').innerHTML=stats.map(s=>'<div class="helo-v5-stat"><div class="helo-v5-stat-top"><span>'+s[2]+'</span><small>'+s[3]+'</small></div><strong>'+s[1]+'</strong><span>'+s[0]+'</span></div>').join('');
  renderChart(orders);
  const recent=orders.slice().sort((a,b)=>new Date(b.created_at||b.date||0)-new Date(a.created_at||a.date||0)).slice(0,5);
@@ -59,7 +59,7 @@ async function renderPayments(){
  try{
   const rows=await window.HeloServer.getPaymentReceipts(),states={pending:'در انتظار',submitted:'رسید ارسال شده',verified:'تأیید شده',rejected:'رد شده'};
   box.innerHTML=rows.length?rows.map(r=>'<article class="helo-v5-payment"><div class="helo-v5-payment-head"><div><strong>سفارش '+esc(r.order_code)+'</strong><small>📱 '+esc(r.phone)+' · '+dateText(r.created_at)+'</small></div><span class="helo-v5-chip">'+(states[r.payment_status]||'نامشخص')+'</span></div><p>شماره پیگیری: <strong>'+esc(r.reference||'ثبت نشده')+'</strong></p>'+(r.receipt_image?'<a class="helo-v5-receipt-link" href="'+esc(r.receipt_image)+'" target="_blank" rel="noopener">مشاهده تصویر رسید ↗</a>':'<small>تصویر رسید ثبت نشده است.</small>')+'<div class="helo-v5-payment-actions"><select class="field" data-receipt-status="'+esc(r.order_code)+'">'+Object.entries(states).map(([v,l])=>'<option value="'+v+'" '+(r.payment_status===v?'selected':'')+'>'+l+'</option>').join('')+'</select><button type="button" class="btn" data-save-payment="'+esc(r.order_code)+'">ذخیره وضعیت</button></div></article>').join(''):'<div class="helo-v5-empty">هنوز رسید پرداختی ثبت نشده است.</div>';
-  box.querySelectorAll('[data-save-payment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.savePayment,select=Array.from(box.querySelectorAll('[data-receipt-status]')).find(x=>x.dataset.receiptStatus===id);b.disabled=true;b.textContent='در حال ذخیره…';try{const ok=await window.HeloServer.setPaymentStatus(id,select.value);if(!ok)throw new Error('ذخیره وضعیت انجام نشد.');b.textContent='ذخیره شد ✓'}catch(e){alert(e.message||'ذخیره وضعیت ناموفق بود.');b.disabled=false;b.textContent='ذخیره وضعیت'}});
+  box.querySelectorAll('[data-save-payment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.savePayment,select=Array.from(box.querySelectorAll('[data-receipt-status]')).find(x=>x.dataset.receiptStatus===id);b.disabled=true;b.textContent='در حال ذخیره…';try{const ok=await window.HeloServer.setPaymentStatus(id,select.value);if(ok!==true)throw new Error('ذخیره وضعیت انجام نشد.');await renderPayments()}catch(e){alert(e.message||'ذخیره وضعیت ناموفق بود.');b.disabled=false;b.textContent='ذخیره وضعیت'}});
  }catch(e){box.innerHTML='<div class="helo-v5-empty">دریافت رسیدها ناموفق بود: '+esc(e.message||'خطای نامشخص')+'</div>'}
 }
 function route(){
