@@ -3105,9 +3105,7 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
     });
   };
 
-  // پس از بارگذاری SDK، وضعیت اشتراک را خودکار بررسی کن تا انتخاب کاربر حفظ شود.
   window.PushEngage = window.PushEngage || [];
-  window.PushEngage.push(function () { checkHeloSubscription(); });
 })();
 </script>
 <script id="helo-pushengage-sdk">
@@ -3117,6 +3115,16 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
   w.PushEngage.push(['init', {
     appId: '31899dce-4f52-42a6-945e-546f529c295f'
   }]);
+  w.PushEngage.push(function () {
+    if (typeof w.PushEngage.getSubscriberId === 'function') {
+      w.PushEngage.getSubscriberId().then(function (subscriberId) {
+        if (subscriberId) {
+          var button = d.getElementById('enablePushNotifications');
+          if (button) { button.disabled = false; button.textContent = '✅ اعلان‌ها فعال است'; button.title = 'این دستگاه عضو دریافت اعلان‌های بافتنی هلو است'; }
+        }
+      }).catch(function () {});
+    }
+  });
   var e = d.createElement('script');
   e.src = 'https://clientcdn.pushengage.com/sdks/pushengage-web-sdk.js';
   e.async = true;
