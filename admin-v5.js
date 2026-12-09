@@ -11,7 +11,7 @@ function inject(){
  const modal=$('adminModal'),content=modal&&modal.querySelector('.modal-content'),nav=content&&content.querySelector('.tools-row');
  if(!content||!nav||$('heloAdminV5Dashboard'))return;
  const addNav=(text,tab,first)=>{const b=document.createElement('button');b.className='btn '+(first?'':'secondary')+' helo-v5-nav';b.type='button';b.textContent=text;b.onclick=()=>window.showAdminTab(tab);if(first)nav.insertBefore(b,nav.firstChild);else{const logout=Array.from(nav.querySelectorAll('button')).find(x=>/خروج/.test(x.textContent));nav.insertBefore(b,logout||null)}};
- addNav('📊 مرکز مدیریت','dashboard',true);addNav('💳 رسیدهای پرداخت','payments',false);addNav('📈 گزارش‌ها','reports',false);addNav('📦 انبار','inventory',false);addNav('⭐ نظرات','reviews',false);addNav('⚙️ تنظیمات','settings',false);addNav('📣 پیام‌رسانی','campaigns',false);addNav('👥 پرونده مشتریان','customers-crm',false);
+ // The original HTML already provides the dashboard entry; avoid a duplicate.addNav('💳 رسیدهای پرداخت','payments',false);addNav('📈 گزارش‌ها','reports',false);addNav('📦 انبار','inventory',false);addNav('⭐ نظرات','reviews',false);addNav('⚙️ تنظیمات','settings',false);addNav('📣 پیام‌رسانی','campaigns',false);addNav('👥 پرونده مشتریان','customers-crm',false);
  const dash=document.createElement('section');dash.id='heloAdminV5Dashboard';dash.className='helo-v5-panel hide';
  dash.innerHTML='<div class="helo-v5-welcome"><div><span class="helo-v5-kicker">BAFTANI HOLO · ADMIN 5.0</span><h2>مرکز فرماندهی هلو 🍑</h2><p>نمای کلی فروشگاه، سفارش‌ها و موجودی در یک نگاه</p></div><button class="helo-v5-refresh" id="heloV5Refresh">↻ بروزرسانی آمار</button></div><div class="helo-v5-stats" id="heloV5Stats"><div class="helo-v5-loading">در حال دریافت آمار فروشگاه…</div></div><div class="helo-v5-grid"><div class="helo-v5-card"><div class="helo-v5-card-head"><div><span class="helo-v5-kicker">SALES OVERVIEW</span><h3>روند فروش ۷ روز اخیر</h3></div><span class="helo-v5-chip">سفارش‌های ثبت‌شده</span></div><div id="heloV5Chart" class="helo-v5-chart"></div></div><div class="helo-v5-card"><div class="helo-v5-card-head"><div><span class="helo-v5-kicker">QUICK ACTIONS</span><h3>دسترسی سریع</h3></div></div><div class="helo-v5-actions"><button data-go="products">➕ افزودن محصول</button><button data-go="orders">📦 مدیریت سفارش‌ها</button><button data-go="payments">💳 بررسی رسیدها</button><button data-go="users">👥 مشتریان</button><button id="heloV5ExportOrders">📥 خروجی سفارش‌ها</button><button id="heloV5ExportCustomers">📥 خروجی مشتریان</button></div></div></div><div class="helo-v5-grid helo-v5-bottom"><div class="helo-v5-card"><div class="helo-v5-card-head"><h3>آخرین سفارش‌ها</h3><button class="helo-v5-link" data-go="orders">مشاهده همه ←</button></div><div id="heloV5RecentOrders" class="helo-v5-list"></div></div><div class="helo-v5-card"><div class="helo-v5-card-head"><h3>هشدار موجودی</h3><button class="helo-v5-link" data-go="products">مدیریت محصولات ←</button></div><div id="heloV5LowStock" class="helo-v5-list"></div></div></div><div class="helo-v5-footer-note">🔒 آمار از پایگاه داده فروشگاه خوانده می‌شود و فقط برای مدیر واردشده نمایش داده می‌شود.</div>';
  nav.parentNode.insertBefore(dash,content.querySelector('#adminProductsTab'));
@@ -156,34 +156,37 @@ async function saveSettings(){
 async function copyText(value){try{await navigator.clipboard.writeText(value);alert('متن کپی شد.')}catch(_){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();alert(ok?'متن کپی شد.':'کپی خودکار انجام نشد؛ متن را دستی کپی کن.')}}
 
 function route(){
- const original=window.showAdminTab;if(typeof original!=='function'||original.__heloV5Wrapped)return;
+ const original=window.showAdminTab;
+ if(typeof original!=='function'||original.__heloV5Wrapped)return;
  const panels={dashboard:'heloAdminV5Dashboard',payments:'heloAdminV5Payments',reports:'heloAdminV5Reports',inventory:'heloAdminV5Inventory',reviews:'heloAdminV5Reviews',settings:'heloAdminV5Settings',campaigns:'heloAdminV5Campaigns','customers-crm':'heloAdminV5CustomerCRM',products:'adminProductsTab',photos:'adminPhotosTab',orders:'adminOrdersTab',custom:'adminCustomTab',users:'adminCustomersTab'};
  const content=()=>$('adminModal')?.querySelector('.modal-content');
  function setView(tab){
-  const target=panels[tab],box=content(),menu=box?.querySelector(':scope > .tools-row');
-  Object.values(panels).forEach(id=>$(id)?.classList.add('hide'));
-  if(target)$(target)?.classList.remove('hide');
-  if(menu)menu.classList.toggle('hide',tab!=='dashboard');
-  box?.querySelectorAll(':scope > h2,:scope > p').forEach(el=>el.classList.toggle('hide',tab!=='dashboard'));
-  box?.querySelectorAll(':scope > section').forEach(el=>el.classList.toggle('hide',el.id!==target));
-  const active=target&&$(target);
-  if(active&&tab!=='dashboard'){
+  const box=content();if(!box)return;
+  const menu=box.querySelector(':scope > .tools-row'),isMenu=tab==='menu',target=panels[tab];
+  Object.values(panels).forEach(id=>{const panel=$(id);if(panel){panel.hidden=true;panel.classList.add('hide');panel.setAttribute('aria-hidden','true')}});
+  box.querySelectorAll(':scope > section').forEach(panel=>{
+   const active=!!target&&panel.id===target;
+   panel.hidden=!active;panel.classList.toggle('hide',!active);panel.setAttribute('aria-hidden',active?'false':'true');
+  });
+  if(menu){menu.hidden=!isMenu;menu.classList.toggle('hide',!isMenu);menu.setAttribute('aria-hidden',isMenu?'false':'true')}
+  box.querySelectorAll(':scope > h2,:scope > p').forEach(el=>{el.hidden=!isMenu;el.classList.toggle('hide',!isMenu);el.setAttribute('aria-hidden',isMenu?'false':'true')});
+  if(target){
+   const active=$(target);active.hidden=false;active.classList.remove('hide');active.setAttribute('aria-hidden','false');
    let back=active.querySelector(':scope > .helo-admin-back');
-   if(!back){back=document.createElement('button');back.type='button';back.className='btn secondary helo-admin-back';back.textContent='← بازگشت به مرکز مدیریت';back.onclick=()=>window.showAdminTab('dashboard');active.insertBefore(back,active.firstChild)}
+   if(!back){back=document.createElement('button');back.type='button';back.className='btn secondary helo-admin-back';back.textContent='← بازگشت به منوی مدیریت';back.addEventListener('click',()=>window.showAdminTab('menu'));active.insertBefore(back,active.firstChild)}
   }
+  box.dataset.adminView=tab;
  }
  const wrapped=async function(tab){
+  if(tab==='menu'){setView('menu');return}
   if(!Object.prototype.hasOwnProperty.call(panels,tab))return original.apply(this,[tab]);
-  if(tab==='dashboard'||tab==='payments'||tab==='reports'||tab==='inventory'||tab==='reviews'||tab==='settings'||tab==='campaigns'||tab==='customers-crm'){
-   setView(tab);
-   if(tab==='dashboard')await renderDashboard();else if(tab==='payments')await renderPayments();else if(tab==='reports')await renderReports();else if(tab==='inventory')await renderInventory();else if(tab==='reviews')await renderReviews();else if(tab==='settings')await renderSettings();else if(tab==='customers-crm')await renderCustomerDirectory();
-   return;
-  }
   const result=original.apply(this,[tab]);
   setView(tab);
   return await result;
- };wrapped.__heloV5Wrapped=true;window.showAdminTab=wrapped;
+ };
+ wrapped.__heloV5Wrapped=true;window.showAdminTab=wrapped;
 }
+
 function ensure(){inject();route();return !!$('heloAdminV5Dashboard')}
  window.ensureHeloAdminV5=ensure;
  function boot(){ensure();const m=$('adminModal');if(m&&!m.__heloV5Observer){const ob=new MutationObserver(()=>{if(m.style.display==='block')ensure()});ob.observe(m,{attributes:true,attributeFilter:['style']});m.__heloV5Observer=ob}const nav=m&&m.querySelector('.tools-row');if(nav&&!nav.__heloV5Delegated){nav.addEventListener('click',()=>{if(m.style.display==='block')ensure()});nav.__heloV5Delegated=true}}
