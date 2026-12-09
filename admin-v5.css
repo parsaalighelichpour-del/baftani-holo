@@ -166,3 +166,14 @@
  #adminModal .modal-content{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
  #adminModal .modal-content>section{margin:0;overflow-wrap:anywhere}
 }
+
+
+/* Admin navigation and page content are mutually exclusive states. */
+#adminModal .modal-content [hidden],
+#adminModal .modal-content>.tools-row[hidden],
+#adminModal .modal-content>section[hidden],
+#adminModal .modal-content>h2[hidden],
+#adminModal .modal-content>p[hidden]{display:none!important}
+#adminModal .modal-content>.tools-row{position:static!important;inset:auto!important;transform:none!important;z-index:auto!important}
+#adminModal .modal-content>section:not([hidden]){display:block!important;position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;width:100%;max-width:100%;box-sizing:border-box}
+#adminModal .helo-admin-back{display:inline-flex;align-items:center;justify-content:center;margin:0 0 14px}
