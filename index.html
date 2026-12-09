@@ -4496,41 +4496,46 @@ window.enableHeloNotifications = function () {
     if (button) { button.disabled = !!disabled; button.textContent = label; }
   }
   setButton('در حال فعال‌سازی…', true);
-  try {
-    // Call directly during the user's click so the browser keeps the user gesture.
-    if (!window.PushEngage || typeof window.PushEngage.showNativePermissionPrompt !== 'function') {
-      setButton('🔔 فعال‌سازی اعلان‌ها', false);
-      alert('سامانه اعلان هنوز آماده نشده است. صفحه را یک‌بار تازه‌سازی کن و دوباره بزن.');
-      return;
-    }
-    var request = window.PushEngage.showNativePermissionPrompt();
-    if (!request || typeof request.then !== 'function') {
-      setButton('🔔 فعال‌سازی اعلان‌ها', false);
-      alert('سامانه اعلان پاسخ معتبری نداد. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
-      return;
-    }
-    request.then(function (result) {
-      if (result && result.permission === 'granted') {
-        setButton('🔔 اعلان‌ها فعال است', false);
-        alert('عالیه! اعلان‌های بافتنی هلو برای این دستگاه فعال شد. 🧶');
-      } else if (result && result.permission === 'denied') {
-        setButton('🔔 تنظیم اجازه اعلان', false);
-        alert('اجازه اعلان برای این سایت در مرورگر بسته است. از تنظیمات سایت در Chrome، اعلان‌ها را روی «اجازه دادن» بگذار.');
-      } else {
-        setButton('🔔 فعال‌سازی اعلان‌ها', false);
-        alert('درخواست اعلان کامل نشد. اگر پنجره اجازه نمایش داده شد، «اجازه دادن» را انتخاب کن.');
-      }
-    }).catch(function (error) {
-      setButton('🔔 فعال‌سازی اعلان‌ها', false);
-      console.error('PushEngage permission error:', error);
-      var detail = error && error.message ? '\n\nجزئیات: ' + error.message : '';
-      alert('فعال‌سازی اعلان انجام نشد. مطمئن شو سایت را با Chrome و اینترنت باز کرده‌ای و دوباره امتحان کن.' + detail);
-    });
-  } catch (error) {
+  if (!window.PushEngage || typeof window.PushEngage.push !== 'function') {
     setButton('🔔 فعال‌سازی اعلان‌ها', false);
-    console.error('PushEngage permission error:', error);
-    alert('خطا در شروع درخواست اعلان: ' + (error && error.message ? error.message : 'خطای ناشناخته'));
+    alert('سامانه اعلان بارگذاری نشده است. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+    return;
   }
+  // Queue until the SDK is initialized, as recommended by PushEngage.
+  window.PushEngage.push(function () {
+    try {
+      var request = window.PushEngage.showNativePermissionPrompt();
+      if (!request || typeof request.then !== 'function') {
+        setButton('🔔 فعال‌سازی اعلان‌ها', false);
+        alert('سامانه اعلان آماده ثبت اشتراک نیست. صفحه را تازه‌سازی کن و دوباره امتحان کن.');
+        return;
+      }
+      request.then(function (result) {
+        if (result && result.permission === 'granted' && result.subscriber_id) {
+          setButton('🔔 اعلان‌ها فعال است', false);
+          alert('اشتراک اعلان این دستگاه با موفقیت در بافتنی هلو ثبت شد. 🧶');
+        } else if (result && result.permission === 'granted') {
+          setButton('🔔 فعال‌سازی اعلان‌ها', false);
+          alert('اجازه اعلان داده شد، اما ثبت اشتراک هنوز تأیید نشده است. چند لحظه بعد دوباره بررسی کن.');
+        } else if (result && result.permission === 'denied') {
+          setButton('🔔 اعلان‌ها مسدود است', false);
+          alert('اجازه اعلان برای این سایت مسدود شده است. از تنظیمات مرورگر، اعلان‌های سایت را مجاز کن.');
+        } else {
+          setButton('🔔 فعال‌سازی اعلان‌ها', false);
+          alert('درخواست اعلان کامل نشد. اگر پنجره اجازه نمایش داده شد، «اجازه دادن» را انتخاب کن.');
+        }
+      }).catch(function (error) {
+        setButton('🔔 فعال‌سازی اعلان‌ها', false);
+        console.error('PushEngage subscription error:', error);
+        alert('ثبت اشتراک اعلان انجام نشد. صفحه را تازه‌سازی کن و دوباره امتحان کن.' +
+          (error && error.message ? '\n\nجزئیات: ' + error.message : ''));
+      });
+    } catch (error) {
+      setButton('🔔 فعال‌سازی اعلان‌ها', false);
+      console.error('PushEngage subscription error:', error);
+      alert('خطا در ثبت اشتراک اعلان: ' + (error && error.message ? error.message : 'خطای ناشناخته'));
+    }
+  });
 };
 </script>
 <script id="helo-pushengage-sdk">
