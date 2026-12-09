@@ -11,7 +11,8 @@ function inject(){
  const modal=$('adminModal'),content=modal&&modal.querySelector('.modal-content'),nav=content&&content.querySelector('.tools-row');
  if(!content||!nav||$('heloAdminV5Dashboard'))return;
  const addNav=(text,tab,first)=>{const b=document.createElement('button');b.className='btn '+(first?'':'secondary')+' helo-v5-nav';b.type='button';b.textContent=text;b.onclick=()=>window.showAdminTab(tab);if(first)nav.insertBefore(b,nav.firstChild);else{const logout=Array.from(nav.querySelectorAll('button')).find(x=>/خروج/.test(x.textContent));nav.insertBefore(b,logout||null)}};
- // The original HTML already provides the dashboard entry; avoid a duplicate.addNav('💳 رسیدهای پرداخت','payments',false);addNav('📈 گزارش‌ها','reports',false);addNav('📦 انبار','inventory',false);addNav('⭐ نظرات','reviews',false);addNav('⚙️ تنظیمات','settings',false);addNav('📣 پیام‌رسانی','campaigns',false);addNav('👥 پرونده مشتریان','customers-crm',false);
+ // The original HTML already provides the dashboard entry; avoid a duplicate.
+ addNav('💳 رسیدهای پرداخت','payments',false);addNav('📈 گزارش‌ها','reports',false);addNav('📦 انبار','inventory',false);addNav('⭐ نظرات','reviews',false);addNav('⚙️ تنظیمات','settings',false);addNav('📣 پیام‌رسانی','campaigns',false);addNav('👥 پرونده مشتریان','customers-crm',false);
  const dash=document.createElement('section');dash.id='heloAdminV5Dashboard';dash.className='helo-v5-panel hide';
  dash.innerHTML='<div class="helo-v5-welcome"><div><span class="helo-v5-kicker">BAFTANI HOLO · ADMIN 5.0</span><h2>مرکز فرماندهی هلو 🍑</h2><p>نمای کلی فروشگاه، سفارش‌ها و موجودی در یک نگاه</p></div><button class="helo-v5-refresh" id="heloV5Refresh">↻ بروزرسانی آمار</button></div><div class="helo-v5-stats" id="heloV5Stats"><div class="helo-v5-loading">در حال دریافت آمار فروشگاه…</div></div><div class="helo-v5-grid"><div class="helo-v5-card"><div class="helo-v5-card-head"><div><span class="helo-v5-kicker">SALES OVERVIEW</span><h3>روند فروش ۷ روز اخیر</h3></div><span class="helo-v5-chip">سفارش‌های ثبت‌شده</span></div><div id="heloV5Chart" class="helo-v5-chart"></div></div><div class="helo-v5-card"><div class="helo-v5-card-head"><div><span class="helo-v5-kicker">QUICK ACTIONS</span><h3>دسترسی سریع</h3></div></div><div class="helo-v5-actions"><button data-go="products">➕ افزودن محصول</button><button data-go="orders">📦 مدیریت سفارش‌ها</button><button data-go="payments">💳 بررسی رسیدها</button><button data-go="users">👥 مشتریان</button><button id="heloV5ExportOrders">📥 خروجی سفارش‌ها</button><button id="heloV5ExportCustomers">📥 خروجی مشتریان</button></div></div></div><div class="helo-v5-grid helo-v5-bottom"><div class="helo-v5-card"><div class="helo-v5-card-head"><h3>آخرین سفارش‌ها</h3><button class="helo-v5-link" data-go="orders">مشاهده همه ←</button></div><div id="heloV5RecentOrders" class="helo-v5-list"></div></div><div class="helo-v5-card"><div class="helo-v5-card-head"><h3>هشدار موجودی</h3><button class="helo-v5-link" data-go="products">مدیریت محصولات ←</button></div><div id="heloV5LowStock" class="helo-v5-list"></div></div></div><div class="helo-v5-footer-note">🔒 آمار از پایگاه داده فروشگاه خوانده می‌شود و فقط برای مدیر واردشده نمایش داده می‌شود.</div>';
  nav.parentNode.insertBefore(dash,content.querySelector('#adminProductsTab'));
@@ -163,15 +164,25 @@ function route(){
  function setView(tab){
   const box=content();if(!box)return;
   const menu=box.querySelector(':scope > .tools-row'),isMenu=tab==='menu',target=panels[tab];
-  Object.values(panels).forEach(id=>{const panel=$(id);if(panel){panel.hidden=true;panel.classList.add('hide');panel.setAttribute('aria-hidden','true')}});
+  // Every page is opt-in: no class or layout rule can reveal an inactive page.
   box.querySelectorAll(':scope > section').forEach(panel=>{
    const active=!!target&&panel.id===target;
-   panel.hidden=!active;panel.classList.toggle('hide',!active);panel.setAttribute('aria-hidden',active?'false':'true');
+   panel.hidden=!active;
+   panel.dataset.adminActive=active?'true':'false';
+   panel.setAttribute('aria-hidden',active?'false':'true');
   });
-  if(menu){menu.hidden=!isMenu;menu.classList.toggle('hide',!isMenu);menu.setAttribute('aria-hidden',isMenu?'false':'true')}
-  box.querySelectorAll(':scope > h2,:scope > p').forEach(el=>{el.hidden=!isMenu;el.classList.toggle('hide',!isMenu);el.setAttribute('aria-hidden',isMenu?'false':'true')});
+  if(menu){
+   menu.hidden=!isMenu;
+   menu.dataset.adminActive=isMenu?'true':'false';
+   menu.setAttribute('aria-hidden',isMenu?'false':'true');
+  }
+  box.querySelectorAll(':scope > h2,:scope > p').forEach(el=>{
+   el.hidden=!isMenu;
+   el.setAttribute('aria-hidden',isMenu?'false':'true');
+  });
   if(target){
-   const active=$(target);active.hidden=false;active.classList.remove('hide');active.setAttribute('aria-hidden','false');
+   const active=$(target);
+   active.hidden=false;active.dataset.adminActive='true';active.setAttribute('aria-hidden','false');
    let back=active.querySelector(':scope > .helo-admin-back');
    if(!back){back=document.createElement('button');back.type='button';back.className='btn secondary helo-admin-back';back.textContent='← بازگشت به منوی مدیریت';back.addEventListener('click',()=>window.showAdminTab('menu'));active.insertBefore(back,active.firstChild)}
   }
