@@ -155,3 +155,14 @@
   #adminModal .helo-v5-row{gap:7px!important;flex-wrap:wrap!important}
   #adminModal .helo-v5-row>div:nth-child(2){text-align:right!important}
 }
+
+
+/* Single-view guard: only the selected admin section may occupy the content area. */
+#adminModal .modal-content{display:block!important;min-width:0;box-sizing:border-box}
+#adminModal .modal-content>section{display:none!important;position:relative;width:100%;max-width:100%;min-width:0;clear:both;box-sizing:border-box}
+#adminModal .modal-content>section:not(.hide){display:block!important}
+#adminModal .modal-content>section>*{max-width:100%;box-sizing:border-box}
+@media(max-width:680px){
+ #adminModal .modal-content{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ #adminModal .modal-content>section{margin:0;overflow-wrap:anywhere}
+}
