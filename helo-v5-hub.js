@@ -11,7 +11,7 @@
   const monthKey = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
   let modal, activeSection='home';
 
-  const tutorials = [
+  const tutorialItems = [
     ['🧶 شروع بافت زنجیره‌ای','برای شروع، نخ را آزاد نگه دار و حلقه‌ها را با کشش یکسان بباف.','۱) یک حلقه ابتدایی بساز. ۲) نخ را از حلقه عبور بده. ۳) اندازه حلقه‌ها را یکسان نگه دار. ۴) چند ردیف تمرینی بباف.'],
     ['🌸 نگهداری از بافتنی','برای تمیز ماندن محصولات دست‌بافت، از شست‌وشوی ملایم و خشک‌کردن روی سطح صاف استفاده کن.','۱) برچسب نگهداری محصول را بررسی کن. ۲) از آب سرد یا ولرم استفاده کن. ۳) محصول را نچلان. ۴) روی حوله و سطح صاف خشک کن.'],
     ['🎁 بسته‌بندی هدیه','یک بسته‌بندی ساده و مرتب، هدیه دست‌بافت را خاص‌تر می‌کند.','۱) اندازه جعبه را با محصول هماهنگ کن. ۲) از کاغذ نرم استفاده کن. ۳) محصول را بدون فشار قرار بده. ۴) کارت تبریک اضافه کن.']
@@ -65,7 +65,7 @@
     if(actions[a]) return actions[a]();
   }
   function tutorials(){
-    show('📚 آموزش بافتنی', tutorials.map((x,i)=>'<article class="helo-v5-hub-article"><h4>'+x[0]+'</h4><p>'+x[1]+'</p><details><summary>دیدن مراحل</summary><p>'+x[2]+'</p></details></article>').join(''));
+    show('📚 آموزش بافتنی', tutorialItems.map((x,i)=>'<article class="helo-v5-hub-article"><h4>'+x[0]+'</h4><p>'+x[1]+'</p><details><summary>دیدن مراحل</summary><p>'+x[2]+'</p></details></article>').join(''));
   }
   function gallery(){
     if(typeof window.helo30Gallery==='function'){ close(); window.helo30Gallery(); return; }
