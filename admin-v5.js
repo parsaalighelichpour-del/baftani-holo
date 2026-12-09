@@ -157,10 +157,31 @@ async function copyText(value){try{await navigator.clipboard.writeText(value);al
 
 function route(){
  const original=window.showAdminTab;if(typeof original!=='function'||original.__heloV5Wrapped)return;
+ const panels={dashboard:'heloAdminV5Dashboard',payments:'heloAdminV5Payments',reports:'heloAdminV5Reports',inventory:'heloAdminV5Inventory',reviews:'heloAdminV5Reviews',settings:'heloAdminV5Settings',campaigns:'heloAdminV5Campaigns','customers-crm':'heloAdminV5CustomerCRM',products:'adminProductsTab',photos:'adminPhotosTab',orders:'adminOrdersTab',custom:'adminCustomTab',users:'adminCustomersTab'};
+ const nav=()=>$('adminModal')?.querySelector('.modal-content>.tools-row');
+ const allIds=Object.values(panels);
+ function setView(tab){
+  allIds.forEach(id=>$(id)?.classList.toggle('hide',id!==panels[tab]));
+  const n=nav(),home=tab==='dashboard';
+  if(n)n.classList.toggle('hide',!home);
+  const content=$('adminModal')?.querySelector('.modal-content');
+  content?.querySelectorAll(':scope>h2,:scope>p').forEach(el=>el.classList.toggle('hide',!home));
+  let active=panels[tab]&&$(panels[tab]);
+  if(active&&!home){
+   let back=active.querySelector(':scope>.helo-admin-back');
+   if(!back){back=document.createElement('button');back.type='button';back.className='btn secondary helo-admin-back';back.textContent='← بازگشت به مرکز مدیریت';back.addEventListener('click',()=>window.showAdminTab('dashboard'));active.insertBefore(back,active.firstChild)}
+  }
+ }
  const wrapped=async function(tab){
-  const panels={dashboard:'heloAdminV5Dashboard',payments:'heloAdminV5Payments',reports:'heloAdminV5Reports',inventory:'heloAdminV5Inventory',reviews:'heloAdminV5Reviews',settings:'heloAdminV5Settings',campaigns:'heloAdminV5Campaigns','customers-crm':'heloAdminV5CustomerCRM'};Object.entries(panels).forEach(([key,id])=>$(id)?.classList.toggle('hide',tab!==key));
-  if(Object.prototype.hasOwnProperty.call(panels,tab)){['adminProductsTab','adminPhotosTab','adminOrdersTab','adminCustomTab','adminCustomersTab'].forEach(id=>$(id)?.classList.add('hide'));if(tab==='dashboard')await renderDashboard();else if(tab==='payments')await renderPayments();else if(tab==='reports')await renderReports();else if(tab==='inventory')await renderInventory();else if(tab==='reviews')await renderReviews();else if(tab==='settings')await renderSettings();else if(tab==='customers-crm')await renderCustomerDirectory();return}
-  return original.apply(this,[tab]);
+  if(!Object.prototype.hasOwnProperty.call(panels,tab))return original.apply(this,[tab]);
+  if(tab==='dashboard'||tab==='payments'||tab==='reports'||tab==='inventory'||tab==='reviews'||tab==='settings'||tab==='customers-crm'){
+   setView(tab);
+   if(tab==='dashboard')await renderDashboard();else if(tab==='payments')await renderPayments();else if(tab==='reports')await renderReports();else if(tab==='inventory')await renderInventory();else if(tab==='reviews')await renderReviews();else if(tab==='settings')await renderSettings();else if(tab==='customers-crm')await renderCustomerDirectory();
+   return;
+  }
+  const result=await original.apply(this,[tab]);
+  setView(tab);
+  return result;
  };wrapped.__heloV5Wrapped=true;window.showAdminTab=wrapped;
 }
 function ensure(){inject();route();return !!$('heloAdminV5Dashboard')}
