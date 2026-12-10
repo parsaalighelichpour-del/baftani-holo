@@ -240,7 +240,7 @@ Deno.serve(async (req: Request) => {
   const webhookSecret = env("BALE_WEBHOOK_SECRET");
   const setupSecret = env("BALE_SETUP_SECRET");
 
-  if (req.method === "GET" && url.pathname.endsWith("/setup")) {
+  if (req.method === "GET" && (url.pathname.endsWith("/setup") || (url.pathname.endsWith("/bale-manager") && url.searchParams.get("setup") === "1"))) {
     if (!setupSecret || url.searchParams.get("key") !== setupSecret) return json({ error: "Unauthorized" }, 401);
     if (!token || !webhookSecret) return json({ error: "Set BALE_BOT_TOKEN and BALE_WEBHOOK_SECRET first." }, 503);
     const projectUrl = env("SUPABASE_URL");
