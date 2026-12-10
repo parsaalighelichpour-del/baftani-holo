@@ -150,3 +150,167 @@ body.dark-mode .footer{background:#102f2c!important}
  body:not(.dark-mode) .modal-content{margin:12px auto!important;padding:18px 14px!important;border-radius:20px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* HOLO 10.0 — premium boutique polish */
+:root{
+ --h10-line:#e4e6d9;--h10-shadow:0 18px 48px rgba(28,66,54,.09);
+}
+body:not(.dark-mode){
+ background-color:#f8f6ef!important;
+ background-image:
+  radial-gradient(ellipse at 0% 28%,rgba(207,231,216,.55),transparent 34%),
+  radial-gradient(ellipse at 100% 58%,rgba(245,221,204,.42),transparent 31%),
+  linear-gradient(180deg,#f8f6ef,#f5f3eb)!important;
+}
+body:not(.dark-mode) header{
+ padding-top:42px!important;padding-bottom:32px!important;
+ background:linear-gradient(125deg,#103c36 0%,#1d5b50 52%,#347b68 100%)!important;
+ border-radius:0 0 38px 38px!important;
+ box-shadow:0 18px 45px rgba(18,65,54,.2)!important;
+}
+body:not(.dark-mode) header h1{
+ font-weight:900!important;letter-spacing:-1.1px!important;
+ text-shadow:0 2px 18px rgba(0,0,0,.13)
+}
+body:not(.dark-mode) header p{font-size:14px!important;opacity:.92}
+body:not(.dark-mode) .nav{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ padding:8px!important;border:1px solid rgba(255,255,255,.15);
+ border-radius:20px!important;background:rgba(255,255,255,.075);
+ backdrop-filter:blur(14px)
+}
+body:not(.dark-mode) .nav-btn{
+ border-color:transparent!important;background:transparent!important;
+ transition:background .2s,transform .2s!important
+}
+body:not(.dark-mode) .nav-btn:hover,
+body:not(.dark-mode) .nav-btn.active{
+ background:rgba(255,255,255,.19)!important
+}
+body:not(.dark-mode) .container{max-width:1240px!important;margin:38px auto!important}
+body:not(.dark-mode) .hero{
+ min-height:285px!important;align-items:center!important;
+ border:1px solid rgba(198,218,201,.9)!important;
+ border-radius:34px!important;
+ background:
+  radial-gradient(circle at 88% 18%,rgba(255,255,255,.9),transparent 28%),
+  linear-gradient(115deg,#e4f0e5 0%,#fbf5e9 58%,#f4e3d8 100%)!important;
+ box-shadow:0 22px 55px rgba(36,75,56,.10)!important
+}
+body:not(.dark-mode) .hero:after{
+ content:"";position:absolute;inset:auto -35px -95px auto;width:260px;height:260px;
+ border:1px solid rgba(36,105,82,.12);border-radius:50%;
+ box-shadow:0 0 0 22px rgba(36,105,82,.035),0 0 0 46px rgba(36,105,82,.025);
+ pointer-events:none
+}
+body:not(.dark-mode) .hero h2{font-weight:900!important;letter-spacing:-.7px!important}
+body:not(.dark-mode) .hero-art{
+ min-height:185px!important;border-radius:30px!important;
+ background:linear-gradient(145deg,#d3e8da,#f7e5d7)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 34px rgba(47,93,69,.12)!important
+}
+body:not(.dark-mode) .tools{
+ position:relative;border-radius:24px!important;padding:19px!important;
+ border:1px solid rgba(222,226,211,.95)!important;
+ box-shadow:0 12px 34px rgba(40,70,53,.065)!important
+}
+body:not(.dark-mode) .search{min-height:50px!important;background:#fffefa!important}
+body:not(.dark-mode) .cat{font-weight:700!important;transition:all .18s ease!important}
+body:not(.dark-mode) .section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ border:0!important;padding:0 2px 0 0!important;margin:38px 2px 18px!important
+}
+body:not(.dark-mode) .section-head:before{
+ content:"";display:block;width:5px;height:27px;border-radius:8px;
+ background:linear-gradient(180deg,#d68d70,#28766a);margin-left:11px
+}
+body:not(.dark-mode) .section-head h2{font-weight:900!important}
+body:not(.dark-mode) .products{gap:22px!important}
+body:not(.dark-mode) .card{
+ position:relative;overflow:hidden;padding:12px!important;
+ border:1px solid #e8e7dc!important;border-radius:25px!important;
+ box-shadow:0 7px 25px rgba(37,66,50,.055)!important;
+}
+body:not(.dark-mode) .card:before{
+ content:"";position:absolute;z-index:1;top:0;right:18px;left:18px;height:2px;
+ background:linear-gradient(90deg,transparent,#d8b48a,transparent);opacity:.7
+}
+body:not(.dark-mode) .card:hover{
+ transform:translateY(-7px)!important;
+ box-shadow:0 20px 42px rgba(37,66,50,.13)!important;
+ border-color:#d5e2d5!important
+}
+body:not(.dark-mode) .product-image{
+ overflow:hidden!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#edf3e9,#f7eee3)!important
+}
+body:not(.dark-mode) .product-image img{
+ transition:transform .45s cubic-bezier(.2,.7,.2,1)!important
+}
+body:not(.dark-mode) .card:hover .product-image img{transform:scale(1.055)}
+body:not(.dark-mode) .card h3{font-weight:800!important;margin-top:12px!important}
+body:not(.dark-mode) .price{font-weight:900!important;letter-spacing:-.3px}
+body:not(.dark-mode) .badge{
+ background:#f3e4d8!important;color:#985d48!important;
+ border:1px solid #ead3c2!important;font-weight:800!important
+}
+body:not(.dark-mode) .btn{
+ min-height:42px;border-radius:14px!important;font-weight:800!important;
+ transition:transform .18s,box-shadow .18s,filter .18s!important
+}
+body:not(.dark-mode) .btn:hover{
+ transform:translateY(-2px)!important;
+ box-shadow:0 9px 18px rgba(23,79,73,.18)!important
+}
+body:not(.dark-mode) .modal-content{
+ border-radius:28px!important;border:1px solid #e7e8dc!important;
+ box-shadow:0 28px 80px rgba(20,48,39,.24)!important
+}
+body:not(.dark-mode) .field{min-height:45px!important}
+body:not(.dark-mode) .footer{
+ margin-top:55px!important;padding-top:38px!important;padding-bottom:30px!important;
+ border-radius:36px 36px 0 0!important;
+ background:linear-gradient(125deg,#103c36,#1d5b50 65%,#347b68)!important
+}
+body.dark-mode{
+ background:
+ radial-gradient(ellipse at 8% 0%,rgba(43,91,72,.38),transparent 36%),
+ #101b18!important
+}
+body.dark-mode .hero{
+ background:linear-gradient(120deg,#1d382e,#29372e 60%,#3a3028)!important;
+ border-color:#3b5b4b!important
+}
+body.dark-mode .hero-art{background:linear-gradient(145deg,#294b3c,#493a31)!important;border-color:#456454!important}
+body.dark-mode .tools,body.dark-mode .card{
+ background:#1b2b25!important;border-color:#354b3f!important;
+ box-shadow:0 9px 28px rgba(0,0,0,.17)!important
+}
+body.dark-mode .card:hover{border-color:#638d76!important}
+body.dark-mode .card:before{background:linear-gradient(90deg,transparent,#b99770,transparent)}
+body.dark-mode .product-image{background:#263b31!important}
+body.dark-mode .badge{background:#49392f!important;color:#f0c7a8!important;border-color:#70523e!important}
+body.dark-mode .section-head:before{background:linear-gradient(180deg,#d69b7a,#6eb79e)}
+@media(max-width:850px){
+ body:not(.dark-mode) .container{margin:26px auto!important}
+ body:not(.dark-mode) .products{gap:15px!important}
+}
+@media(max-width:560px){
+ body:not(.dark-mode) header{padding:27px 14px 22px!important;border-radius:0 0 27px 27px!important}
+ body:not(.dark-mode) .nav{justify-content:center!important;padding:6px!important;border-radius:17px!important}
+ body:not(.dark-mode) .nav-btn{padding:9px 11px!important;font-size:12px!important}
+ body:not(.dark-mode) .container{margin:20px auto!important;padding:0 12px!important}
+ body:not(.dark-mode) .hero{min-height:0!important;padding:23px 17px!important;border-radius:25px!important;gap:14px!important}
+ body:not(.dark-mode) .hero-art{min-height:105px!important;border-radius:20px!important}
+ body:not(.dark-mode) .tools{padding:12px!important;border-radius:19px!important}
+ body:not(.dark-mode) .products{gap:11px!important}
+ body:not(.dark-mode) .card{padding:8px!important;border-radius:18px!important}
+ body:not(.dark-mode) .product-image{height:clamp(128px,40vw,178px)!important;border-radius:13px!important}
+ body:not(.dark-mode) .card h3{font-size:13px!important;line-height:1.75!important}
+ body:not(.dark-mode) .price{font-size:15px!important}
+ body:not(.dark-mode) .section-head{margin:27px 2px 13px!important}
+ body:not(.dark-mode) .section-head:before{height:22px;width:4px;margin-left:8px}
+ body:not(.dark-mode) .card-actions .btn{min-height:36px!important;border-radius:11px!important}
+ body:not(.dark-mode) .footer{margin-top:35px!important;border-radius:26px 26px 0 0!important}
+}
