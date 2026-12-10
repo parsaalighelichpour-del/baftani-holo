@@ -341,3 +341,28 @@ header .nav > .nav-btn{
   header .nav{gap:8px!important;padding:0!important}
   header .nav > .nav-btn{flex-basis:calc(50% - 4px)!important;width:calc(50% - 4px)!important;padding:10px 7px!important;font-size:12px!important;line-height:1.6!important}
 }
+
+
+/* FIX: force exactly two navigation buttons side by side per row */
+header nav.nav{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+}
+header nav.nav > a.nav-btn,
+header nav.nav > button.nav-btn{
+  display:flex!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+  white-space:normal!important;
+  float:none!important;
+}
