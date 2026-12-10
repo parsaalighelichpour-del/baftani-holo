@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./admin-v5.css?v=5.0.10">
 <link rel="stylesheet" href="./helo-v5-hub.css?v=5.0.1">
 <link rel="stylesheet" href="./store-redesign-v5.css?v=1.0">
-<link rel="stylesheet" href="./holo-10-redesign.css?v=10.0.1">
+<link rel="stylesheet" href="./holo-10-redesign.css?v=10.0.2">
 <title>فروشگاه بافتنی هلو ۱۰.۰ | تجربه تازه خرید محصولات دست‌ساز</title>
 <meta name="description" content="فروشگاه بافتنی هلو؛ محصولات بافتنی دست‌ساز، عروسک‌های بافتنی، جاکلیدی، گل و هدیه‌های خاص. محصولات را ببین، سفارش ثبت کن و وضعیت سفارشت را آنلاین پیگیری کن.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -1998,6 +1998,43 @@ main.container>.helo-feature-banner{position:relative!important;isolation:isolat
 
 
 
+
+<style id="holo-nav-two-column-final">
+/* Final header navigation layout: two equal buttons per row */
+body header nav.nav{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  gap:9px!important;
+  width:100%!important;
+  max-width:760px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body header nav.nav > a.nav-btn,
+body header nav.nav > button.nav-btn{
+  display:flex!important;
+  flex:initial!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:normal!important;
+  float:none!important;
+  line-height:1.6!important;
+}
+@media(max-width:560px){
+  body header nav.nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0!important}
+  body header nav.nav > a.nav-btn,
+  body header nav.nav > button.nav-btn{font-size:12px!important;padding:10px 6px!important}
+}
+</style>
 </head>
 <body>
 <header>
