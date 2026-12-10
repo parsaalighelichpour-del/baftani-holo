@@ -314,3 +314,30 @@ body.dark-mode .section-head:before{background:linear-gradient(180deg,#d69b7a,#6
  body:not(.dark-mode) .card-actions .btn{min-height:36px!important;border-radius:11px!important}
  body:not(.dark-mode) .footer{margin-top:35px!important;border-radius:26px 26px 0 0!important}
 }
+
+
+/* HOLO 10.0 — navigation buttons in a consistent two-column grid */
+header .nav{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:9px!important;
+}
+header .nav > .nav-btn{
+  box-sizing:border-box!important;
+  flex:0 0 calc(50% - 5px)!important;
+  width:calc(50% - 5px)!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
+@media(max-width:560px){
+  header .nav{gap:8px!important;padding:0!important}
+  header .nav > .nav-btn{flex-basis:calc(50% - 4px)!important;width:calc(50% - 4px)!important;padding:10px 7px!important;font-size:12px!important;line-height:1.6!important}
+}
