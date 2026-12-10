@@ -1994,6 +1994,74 @@ main.container>.helo-feature-banner{position:relative!important;isolation:isolat
 @media(max-width:350px){.helo-world-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.helo-world-card{padding:8px!important}}
 </style>
 \n
+
+<style id="helo-square-banners-v1">
+/* بنرهای فروشگاه با نسبت مربعی، هماهنگ در موبایل و دسکتاپ */
+html body main.container > .hero,
+html body main.container > .helo-feature-banner{
+  width:min(100%,360px)!important;
+  max-width:360px!important;
+  aspect-ratio:1 / 1!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:12px auto!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  gap:12px!important;
+  padding:clamp(16px,4vw,26px)!important;
+  overflow:hidden!important;
+}
+html body main.container > .hero > div,
+html body main.container > .helo-feature-banner .helo-banner-copy{
+  width:100%!important;
+  min-width:0!important;
+  flex:0 1 auto!important;
+  text-align:center!important;
+}
+html body main.container > .hero .hero-art,
+html body main.container > .helo-feature-banner .helo-banner-visual{
+  display:block!important;
+  width:min(46%,150px)!important;
+  max-width:150px!important;
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  margin:0 auto!important;
+}
+html body main.container > .hero h2,
+html body main.container > .helo-feature-banner .helo-banner-copy h2{
+  font-size:clamp(17px,2.4vw,24px)!important;
+  line-height:1.6!important;
+}
+html body main.container > .hero p,
+html body main.container > .helo-feature-banner .helo-banner-copy p{
+  font-size:clamp(11px,1.4vw,13px)!important;
+  line-height:1.8!important;
+}
+@media(max-width:699px){
+  html body main.container > .hero,
+  html body main.container > .helo-feature-banner{
+    width:min(100%,340px)!important;
+    max-width:340px!important;
+    aspect-ratio:1 / 1!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:8px auto!important;
+    padding:18px!important;
+    gap:10px!important;
+  }
+  html body main.container > .hero .hero-art,
+  html body main.container > .helo-feature-banner .helo-banner-visual{
+    width:min(42%,125px)!important;
+    max-width:125px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header>
