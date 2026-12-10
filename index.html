@@ -2094,6 +2094,7 @@ html body main.container > .helo-feature-banner .helo-banner-copy p{
 
 
 <div class="helo-bf-mini"><span>🖤</span><strong>تا ۹۲٪ تخفیف</strong><small>روی محصولات منتخب</small></div><div class="helo-bf-mini"><span>⏰</span><strong>تمدید تا ۲ دسامبر</strong><small>فرصت بیشتر برای خرید</small></div></div>
+<div id="helo-top-banners-pair">
 <section class="hero">
 <div>
 <span class="pill">دست‌ساز با عشق 💙</span>
@@ -2102,7 +2103,8 @@ html body main.container > .helo-feature-banner .helo-banner-copy p{
 <div style="margin-top:15px"><button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">دیدن محصولات 🧶</button></div>
 </div>
 
-</section>\n<section class="helo-feature-banner" aria-label="بنر ویژه فروشگاه هلو">
+</section>
+<section class="helo-feature-banner" aria-label="بنر ویژه فروشگاه هلو">
 <svg class="helo-banner-visual" viewBox="0 0 220 170" role="img" aria-label="تصویر تزئینی کاموای صورتی و هلو بافته‌شده" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="heloYarn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd4f2"/><stop offset="1" stop-color="#e879c5"/></linearGradient><linearGradient id="heloPeach" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29b"/><stop offset="1" stop-color="#ff8bba"/></linearGradient></defs>
 <ellipse cx="108" cy="145" rx="86" ry="12" fill="#230b36" opacity=".25"/>
@@ -2116,6 +2118,7 @@ html body main.container > .helo-feature-banner .helo-banner-copy p{
 <path d="M24 35l3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="#fff"/>
 </svg>
 <div class="helo-banner-copy"><span>دنیای رنگارنگ بافتنی هلو</span><h2>یه هدیه خاص، بافته‌شده با عشق! 🎁</h2><p>پک هدیه بساز، سفارش اختصاصی ثبت کن و دنیای هلو رو کشف کن.</p><button type="button" onclick="document.getElementById('helo-world').scrollIntoView({behavior:'smooth',block:'start'})">دیدن قابلیت‌های ویژه <span aria-hidden="true">↓</span></button></div><div class="helo-banner-sparkle" aria-hidden="true">💜</div></section>
+</div>
 
 
 
@@ -3182,24 +3185,7 @@ html body main.container > #helo-top-banners-pair > .helo-feature-banner .helo-b
   html body main.container > #helo-top-banners-pair > .helo-feature-banner .helo-banner-copy button{font-size:clamp(7px,2.2vw,9px)!important;padding:4px 5px!important}
 }
 </style>
-<script id="helo-side-by-side-banners-script">
-(function(){
-  function arrangeHeloBanners(){
-    var main=document.querySelector('main.container');
-    if(!main||document.getElementById('helo-top-banners-pair'))return;
-    var first=main.querySelector(':scope > .hero');
-    var second=main.querySelector(':scope > .helo-feature-banner');
-    if(!first||!second)return;
-    var wrap=document.createElement('div');
-    wrap.id='helo-top-banners-pair';
-    first.parentNode.insertBefore(wrap,first);
-    wrap.appendChild(first);
-    wrap.appendChild(second);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrangeHeloBanners,{once:true});
-  else arrangeHeloBanners();
-})();
-</script>
+
 
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
