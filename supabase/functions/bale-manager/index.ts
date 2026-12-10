@@ -240,13 +240,19 @@ Deno.serve(async (req: Request) => {
   const webhookSecret = env("BALE_WEBHOOK_SECRET");
   const setupSecret = env("BALE_SETUP_SECRET");
 
+  // Public setup only registers the bot to this fixed webhook URL.
+  // It cannot accept or expose arbitrary callback URLs or bot credentials.
   if (req.method === "GET" && (url.pathname.endsWith("/setup") || (url.pathname.endsWith("/bale-manager") && url.searchParams.get("setup") === "1"))) {
-    if (!setupSecret || url.searchParams.get("key") !== setupSecret) return json({ error: "Unauthorized" }, 401);
-    if (!token || !webhookSecret) return json({ error: "Set BALE_BOT_TOKEN and BALE_WEBHOOK_SECRET first." }, 503);
+    if (!token || !webhookSecret) return json({ error: "تنظیمات ربات کامل نیست؛ BALE_BOT_TOKEN و BALE_WEBHOOK_SECRET باید در Supabase ثبت شوند." }, 503);
     const projectUrl = env("SUPABASE_URL");
+    if (!projectUrl) return json({ error: "SUPABASE_URL is missing." }, 503);
     const webhookUrl = projectUrl + "/functions/v1/bale-manager/" + webhookSecret;
     const result = await bale("setWebhook", { url: webhookUrl, allowed_updates: ["message"] });
-    return json({ ok: true, webhook: result?.ok === true, description: result?.description || "Webhook registration requested." });
+    return json({ ok: result?.ok === true, webhook: result?.ok === true, message: result?.description || "اتصال اولیه ربات ثبت شد." });
+  }
+
+  if (req.method === "GET" && url.pathname.endsWith("/bale-manager")) {
+    return json({ ok: true, service: "bale-manager", message: "تابع مدیریت بله فعال است. برای اتصال اولیه مسیر /setup را باز کنید." });
   }
 
   if (req.method !== "POST" || !webhookSecret || !url.pathname.endsWith("/" + webhookSecret)) {
