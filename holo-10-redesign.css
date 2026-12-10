@@ -366,3 +366,9 @@ header nav.nav > button.nav-btn{
   white-space:normal!important;
   float:none!important;
 }
+
+
+/* FINAL NAV LAYOUT: exactly two buttons per row */
+header nav.nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:9px!important;align-items:stretch!important;justify-content:stretch!important;width:100%!important}
+header nav.nav>a.nav-btn,header nav.nav>button.nav-btn{display:flex!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;float:none!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:normal!important}
+@media(max-width:560px){header nav.nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}header nav.nav>a.nav-btn,header nav.nav>button.nav-btn{padding:10px 6px!important;font-size:12px!important;line-height:1.55!important}}
