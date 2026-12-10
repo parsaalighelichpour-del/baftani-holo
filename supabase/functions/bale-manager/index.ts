@@ -154,7 +154,11 @@ async function handleText(chatId: string, text: string) {
 
   if (lower === "/today" || input === "📊 آمار امروز") {
     const now = new Date();
-    const tehranMidnightUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - (3.5 * 60 * 60 * 1000));
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(now);
+    const part = (type: string) => parts.find(x => x.type === type)?.value || "0";
+    const tehranMidnightUtc = new Date(Date.UTC(Number(part("year")), Number(part("month")) - 1, Number(part("day"))) - (3.5 * 60 * 60 * 1000));
     const rows = await listOrders(1000, tehranMidnightUtc.toISOString());
     const total = rows.reduce((sum, o) => sum + Number(o.total || 0), 0);
     const open = rows.filter(o => ["new", "preparing", "shipped"].includes(String(o.status))).length;
