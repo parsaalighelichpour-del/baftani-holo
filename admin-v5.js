@@ -190,10 +190,14 @@ function route(){
  }
  const wrapped=async function(tab){
   if(tab==='menu'){setView('menu');return}
-  if(!Object.prototype.hasOwnProperty.call(panels,tab))return original.apply(this,[tab]);
-  const result=original.apply(this,[tab]);
-  setView(tab);
-  return await result;
+  if(!Object.prototype.hasOwnProperty.call(panels,tab))return await original.apply(this,[tab]);
+  // Wait for the legacy tab loader to finish before showing the selected panel.
+  // This prevents delayed async rendering from leaving the admin view in a stale state.
+  try{
+   return await original.apply(this,[tab]);
+  }finally{
+   setView(tab);
+  }
  };
  wrapped.__heloV5Wrapped=true;window.showAdminTab=wrapped;
 }
