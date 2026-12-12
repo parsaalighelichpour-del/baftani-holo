@@ -2352,16 +2352,21 @@ function selectImage(src,el){$('modalImage').src=src;document.querySelectorAll('
 function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p||p.active===false)return;if(p.stock_enabled&&Number(p.stock)<=0){alert('این محصول فعلاً ناموجود است.');return}const item=cart.find(x=>String(x.id)===String(id));if(item&&p.stock_enabled&&item.qty>=Number(p.stock)){alert('تعداد موجودی همین‌قدر است.');return}if(item)item.qty++;else cart.push({id:p.id,qty:1});saveCart();alert('به سبد خرید اضافه شد 💙');if($('productModal').style.display==='block')closeModal('productModal')}
 function openCart(){$('cartModal').style.display='block';renderCart()}
 function renderCart(){
-const items=cart.map(i=>({...i,product:products.find(p=>p.id===i.id)})).filter(i=>i.product);
-$('cartItems').innerHTML=items.length?items.map(i=>`<div class="cart-item"><div><strong>${esc(i.product.name)}</strong><div>${displaySalePrice(i.product.price,i.product)}</div><div class="tools-row"><button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button><span>${formatPrice(i.qty)}</span><button class="qty-btn" onclick="changeQty(${i.id},1)">+</button></div></div><button class="remove-btn" onclick="removeFromCart(${i.id})">حذف</button></div>`).join(''):'<div class="empty">سبد خریدت خالیه 🛒</div>';
-const subtotal=items.reduce((s,i)=>s+i.product.price*i.qty,0);
+const items=cart.map(i=>({...i,product:products.find(p=>String(p.id)===String(i.id))})).filter(i=>i.product);
+$('cartItems').innerHTML=items.length?items.map(i=>{const id=esc(String(i.id));return `<div class="cart-item"><div><strong>${esc(i.product.name)}</strong><div>${displaySalePrice(i.product.price,i.product)}</div><div class="tools-row"><button class="qty-btn" type="button" data-cart-action="decrease" data-cart-id="${id}" aria-label="کم کردن تعداد">−</button><span>${formatPrice(i.qty)}</span><button class="qty-btn" type="button" data-cart-action="increase" data-cart-id="${id}" aria-label="زیاد کردن تعداد">+</button></div></div><button class="remove-btn" type="button" data-cart-action="remove" data-cart-id="${id}">🗑️ حذف</button></div>`}).join(''):'<div class="empty">سبد خریدت خالیه 🛒</div>';
+$('cartItems').querySelectorAll('[data-cart-action]').forEach(button=>button.addEventListener('click',()=>{
+ const id=button.getAttribute('data-cart-id'),action=button.getAttribute('data-cart-action');
+ if(action==='remove')removeFromCart(id);
+ else changeQty(id,action==='increase'?1:-1);
+}));
+const subtotal=items.reduce((sum,item)=>sum+Number(item.product.price||0)*Number(item.qty||0),0);
 $('cartSummary').innerHTML=`<div class="summary-line"><span>جمع محصولات</span><strong>${formatPrice(subtotal)} تومان</strong></div>${discountAmount()?`<div class="summary-line"><span>${'تخفیف '+effectiveDiscount()+'٪'}</span><strong>− ${formatPrice(discountAmount())} تومان</strong></div>`:''}`;
 $('cartTotal').textContent=formatPrice(finalTotal())+' تومان';
 }
 function discountAmount(){return Math.round(cart.reduce((sum,i)=>{const p=products.find(x=>String(x.id)===String(i.id));if(!p)return sum;const pct=isBlackFridayActive()?blackFridayDiscount(p):effectiveDiscount();return sum+Number(p.price||0)*i.qty*pct/100},0))}
 function finalTotal(){return Math.max(0,cart.reduce((s,i)=>{const p=products.find(x=>String(x.id)===String(i.id));return s+(p?Number(p.price||0)*i.qty:0)},0)-discountAmount())}
 function changeQty(id,d){const item=cart.find(x=>String(x.id)===String(id));if(!item)return;const p=products.find(x=>String(x.id)===String(id));if(d>0&&p&&p.stock_enabled&&item.qty>=Number(p.stock)){alert('تعداد بیشتر از موجودی قابل انتخاب نیست.');return}item.qty+=d;if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));saveCart();renderCart()}
-function removeFromCart(id){cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
+function removeFromCart(id){cart=cart.filter(x=>String(x.id)!==String(id));saveCart();renderCart()}
 function applyDiscount(){const code=$('discountCode').value.trim().toUpperCase();if(code==='HELO10'||code==='HELO20'){appliedDiscount=Number(code.slice(4));appliedCode=code;alert('🎁 تخفیف '+appliedDiscount+'٪ اعمال شد')}else{appliedDiscount=0;appliedCode='';alert('❌ کد تخفیف معتبر نیست')}renderCart()}
 function openAccount(){updateUserUI();$('accountModal').style.display='block'}
 async function renderMyOrders(){
