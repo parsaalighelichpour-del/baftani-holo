@@ -2327,10 +2327,10 @@ const defaults=[
 ,{id:30,name:'گیلاس بافتنی',price:90000,category:'طرح میوه',badge:'🍒 خاص',description:'گیلاس بافتنی خوش‌رنگ و دوست‌داشتنی.',emoji:'🍒'}
 ,{id:31,name:'آناناس بافتنی',price:90000,category:'طرح میوه',badge:'🍍 خاص',description:'آناناس بافتنی با ظاهر تابستونی و شاد.',emoji:'🍍'},{id:33,name:'ماهی بافتنی',price:95000,category:'طرح میوه',badge:'🐟 دریایی',description:'ماهی کوچولوی بافتنی با رنگ‌های شاد؛ مناسب آویز کیف یا هدیه.',emoji:'🐟'}].map(p=>({...p,active:true,images:[svgEmoji(p.emoji),svgEmoji(p.emoji+' 💙','#f3f9ff')]}));
 defaults.push({id:'rust-keychain-001',name:'جاکلیدی لوگوی Rust بافتنی',price:50000,category:'جاکلیدی',badge:'🔥 محصول جدید',description:'جاکلیدی دست‌بافت با طرح نماد Rust؛ ساخته دست پارسا. عکس واقعی محصول در پنل مدیریت قابل افزودن است.',emoji:'🧶',active:true,stock:1,stock_enabled:false,images:[svgEmoji('🧶','#eaf5ff')]});
-function mergeHeloFeatured(rows){const merged=Array.isArray(rows)?[...rows]:[];for(const p of defaults.filter(x=>String(x.id)==='rust-keychain-001'))if(!merged.some(x=>String(x.id)===String(p.id)))merged.push({...p});return merged;}
+function mergeHeloFeatured(rows){return Array.isArray(rows)?[...rows]:[];}
 let products=readJSON('heloProductsV2',null);
 if(!Array.isArray(products)||!products.length){products=defaults;saveJSON('heloProductsV2',products)}
-let cart=readJSON('heloCart',[]),favorites=readJSON('heloFavorites',[]),category='همه',currentProduct=null,appliedDiscount=0,appliedCode='',adminUnlocked=false,ordersAfterLogin=false;
+let cart=readJSON('heloCart',[]),favorites=readJSON('heloFavorites',[]),category='همه',currentProduct=null,appliedDiscount=0,appliedCode='',adminUnlocked=false,ordersAfterLogin=false,heloOrderSubmitBusy=false;
 function saveCart(){saveJSON('heloCart',cart);updateCartCount();if(window.HeloServer?.saveCustomerData)window.HeloServer.saveCustomerData()}
 function updateCartCount(){$('cartCount').textContent=formatPrice(cart.reduce((s,i)=>s+i.qty,0))}
 function isFavorite(id){return favorites.includes(id)}
@@ -2505,9 +2505,15 @@ async function createInvoice(){
  if(!String(profile.full_name||'').trim()||String(profile.phone||'').replace(/[^0-9۰-۹٠-٩]/g,'').length<7){alert('برای ثبت سفارش، نام و شماره موبایل معتبر را در حساب تکمیل کن.');openAccount();return}
  const user={name:profile.full_name,phone:profile.phone};
  if(!cart.length){alert('سبد خرید خالی است.');return}
- const order={id:'HELO-'+Date.now().toString().slice(-8),date:new Date().toLocaleString('fa-IR'),name:user.name,phone:user.phone,items:cart.map(i=>({id:i.id,qty:i.qty})),total:finalTotal(),discount:effectiveDiscount(),discountCode:isHalloweenSaleActive()?'HALLOWEEN50':appliedCode};
+ if(heloOrderSubmitBusy)return;
+ const submitButton=document.querySelector('#cartModal button[onclick="createInvoice()"]');
+ const submitLabel=submitButton?.textContent||'ساخت فاکتور و ثبت سفارش';
+ heloOrderSubmitBusy=true;
+ if(submitButton){submitButton.disabled=true;submitButton.textContent='در حال ثبت سفارش…'}
+ try{
+ const order={id:'HELO-'+Date.now().toString().slice(-8),date:new Date().toLocaleString('fa-IR'),name:user.name,phone:user.phone,items:cart.map(i=>({id:String(i.id),qty:Number(i.qty)})),total:finalTotal(),discount:effectiveDiscount(),discountCode:isHalloweenSaleActive()?'HALLOWEEN50':appliedCode};
  const cloudOrder=await window.HeloServer.saveOrder(order);
- if(!cloudOrder){alert('❌ سفارش ثبت نشد. موجودی محصول یا اتصال اینترنت را بررسی کن؛ هیچ سفارش تأییدنشده‌ای ساخته نشد.');return}
+ if(!cloudOrder)throw new Error('سفارش از پایگاه داده تأیید نشد؛ فاکتور ساخته نشد.');
  order.id=cloudOrder.order_code||order.id;order.total=Number(cloudOrder.total??order.total);order.items=cloudOrder.items||order.items;
  let orders=readJSON('heloOrdersLocal',[]);orders.unshift(order);saveJSON('heloOrdersLocal',orders.slice(0,50));
  $('invoiceCustomer').innerHTML='<div class="invoice-line"><span>شماره سفارش</span><strong>'+esc(order.id)+'</strong></div><div class="invoice-line"><span>مشتری</span><strong>'+esc(user.name)+'</strong></div><div class="invoice-line"><span>شماره</span><strong>'+esc(user.phone)+'</strong></div><div class="invoice-line"><span>تاریخ</span><strong>'+esc(order.date)+'</strong></div>';
@@ -2520,6 +2526,13 @@ async function createInvoice(){
  window.dispatchEvent(new CustomEvent('helo-order-confirmed',{detail:{total:order.total}}));$('emailTotal').value=formatPrice(order.total)+' تومان';
  try{$('orderForm').submit()}catch(e){console.warn(e)}
  cart=[];appliedDiscount=0;appliedCode='';$('discountCode').value='';if($('heloGiftWrap'))$('heloGiftWrap').checked=false;saveCart();renderCart();closeModal('cartModal');$('invoiceModal').style.display='block';
+ }catch(error){
+  console.error('ثبت سفارش ناموفق بود:',error);
+  alert('ثبت سفارش انجام نشد: '+(error.message||'خطای نامشخص')+'\nسبد خرید و اطلاعات آن حفظ شد.');
+ }finally{
+  heloOrderSubmitBusy=false;
+  if(submitButton){submitButton.disabled=false;submitButton.textContent=submitLabel}
+ }
 }
 function downloadInvoice(){
 const area=$('invoiceArea');
@@ -3219,7 +3232,34 @@ async function showAdminTab(tab){if(!adminUnlocked){alert('اول وارد پن�
 function renderPhotoManager(){const select=$('photoProductSelect'),old=select.value;select.innerHTML='<option value="">انتخاب محصول</option>'+products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');if(products.some(p=>String(p.id)===String(old)))select.value=old;}
 $('photoProductFile')?.addEventListener('change',function(){const f=this.files&&this.files[0];if(!f)return;if(f.size>5242880){$('photoManagerStatus').textContent='حجم عکس بیشتر از ۵ مگابایت است.';this.value='';return}$('photoManagerPreview').src=URL.createObjectURL(f);});
 async function saveManagerPhoto(){const id=$('photoProductSelect').value,input=$('photoProductFile'),file=input.files[0],button=$('photoManagerUploadButton');if(!adminUnlocked){alert('اول وارد پنل مدیریت شو.');return}if(!id||!file){alert('محصول و عکس را انتخاب کن.');return}button.disabled=true;button.textContent='در حال ذخیره…';input.id='imageFile-'+id;try{await window.uploadProductImage(id,button);$('photoManagerStatus').textContent='عکس ذخیره شد و در فروشگاه نمایش داده می‌شود 💙'}catch(e){$('photoManagerStatus').textContent='ذخیره نشد: '+(e.message||'خطای نامشخص')}finally{input.id='photoProductFile';button.disabled=false;button.textContent='ذخیره عکس'}}
-function renderAdminProducts(){if(!adminUnlocked)return;$('adminProductList').innerHTML=products.map(p=>`<div class="admin-product"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.category)} · ${formatPrice(p.price)} تومان · ${p.active===false?'غیرفعال':'فعال'} · ${p.stock_enabled?'موجودی: '+formatPrice(p.stock):'کنترل موجودی خاموش'}</div><div class="muted">📸 عکس‌های ثبت‌شده: ${(Array.isArray(p.images)?p.images.filter(url=>Boolean(url)&&!String(url).startsWith('data:image/svg+xml')):[]).length}</div><div class="tools-row"><button class="btn small" onclick="editAdminProduct('${esc(p.id)}')">✏️ ویرایش</button><button class="btn small secondary" onclick="setProductStock('${esc(p.id)}')">📦 تنظیم موجودی</button><button class="btn small secondary" onclick="toggleAdminProduct('${esc(p.id)}')">${p.active===false?'فعال‌کردن':'غیرفعال‌کردن'}</button></div><small class="muted">عکس‌های محصول از تصاویر پیش‌فرض فروشگاه استفاده می‌کنند.</small></div>`).join('')}
+function renderAdminProducts(){
+ if(!adminUnlocked)return;
+ const list=$('adminProductList');if(!list)return;
+ list.innerHTML=products.map(p=>`<div class="admin-product"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.category)} · ${formatPrice(p.price)} تومان · ${p.active===false?'غیرفعال':'فعال'} · ${p.stock_enabled?'موجودی: '+formatPrice(p.stock):'کنترل موجودی خاموش'}</div><div class="muted">📸 عکس‌های ثبت‌شده: ${(Array.isArray(p.images)?p.images.filter(url=>Boolean(url)&&!String(url).startsWith('data:image/svg+xml')):[]).length}</div><div class="tools-row"><button class="btn small" onclick="editAdminProduct('${esc(p.id)}')">✏️ ویرایش</button><button class="btn small secondary" onclick="setProductStock('${esc(p.id)}')">📦 تنظیم موجودی</button><button class="btn small secondary" onclick="toggleAdminProduct('${esc(p.id)}')">${p.active===false?'فعال‌کردن':'غیرفعال‌کردن'}</button><button class="btn small danger" type="button" data-delete-product="${esc(p.id)}">🗑️ حذف محصول</button></div><small class="muted">عکس‌های محصول از تصاویر پیش‌فرض فروشگاه استفاده می‌کنند.</small></div>`).join('');
+ list.querySelectorAll('[data-delete-product]').forEach(button=>button.addEventListener('click',()=>deleteAdminProduct(button.dataset.deleteProduct)));
+}
+async function deleteAdminProduct(id){
+ if(!adminUnlocked){alert('ابتدا وارد پنل مدیریت شو.');return}
+ const product=products.find(p=>String(p.id)===String(id));
+ if(!product){alert('محصول پیدا نشد؛ فهرست را تازه‌سازی کن.');return}
+ if(!confirm('محصول «'+product.name+'» برای همیشه از فروشگاه حذف شود؟'))return;
+ const button=$('adminProductList')?.querySelector('[data-delete-product="'+CSS.escape(String(id))+'"]');
+ if(button){button.disabled=true;button.textContent='در حال حذف…'}
+ try{
+  await window.HeloServer.deleteProduct(id);
+  products=products.filter(p=>String(p.id)!==String(id));
+  favorites=favorites.filter(value=>String(value)!==String(id));
+  cart=cart.filter(item=>String(item.id)!==String(id));
+  saveJSON('heloProductsV2',products);saveJSON('heloFavorites',favorites);saveCart();
+  if(window.refreshHeloProducts)await window.refreshHeloProducts();
+  renderAdminProducts();renderProducts();renderCart();
+  alert('محصول از پایگاه داده و فروشگاه حذف شد.');
+ }catch(error){
+  console.error('حذف محصول ناموفق بود:',error);
+  alert('محصول حذف نشد: '+(error.message||'خطای نامشخص')+'\nاطلاعات محصول حفظ شده است.');
+  if(button){button.disabled=false;button.textContent='🗑️ حذف محصول'}
+ }
+}
 async function addAdminProduct(){if(!adminUnlocked)return;const name=$('newName').value.trim(),price=Number($('newPrice').value),category=$('newCategory').value,badge=$('newBadge').value.trim()||'🧶 دست‌ساز',description=$('newDescription').value.trim(),stock=Math.max(0,Math.floor(Number($('newStock').value)||0)),stock_enabled=$('newStockEnabled').checked;if(!name||!Number.isFinite(price)||price<0){alert('نام و قیمت معتبر وارد کن.');return}const id=Math.max(0,...products.map(p=>Number(p.id)||0))+1;const emoji='🧶';const images=[svgEmoji(emoji),svgEmoji(emoji+' 💙','#f3f9ff')];const product={id,name,price,category,badge,description,emoji,active:true,images,stock,stock_enabled};const ok=await window.HeloServer.saveProduct(product);if(!ok){alert('ذخیره محصول در سرور ناموفق بود؛ دوباره تلاش کن.');return}products.push(product);saveJSON('heloProductsV2',products);if(window.refreshHeloProducts)await window.refreshHeloProducts();['newName','newPrice','newBadge','newDescription'].forEach(k=>$(k).value='');$('newStock').value='1';$('newStockEnabled').checked=true;renderAdminProducts();renderProducts();alert('محصول با تصاویر پیش‌فرض فروشگاه روی سرور ذخیره شد 💙')}
 async function uploadImageFile(file,id){
   if(!adminUnlocked) throw new Error('ابتدا دوباره وارد پنل مدیریت شو.');
@@ -3404,27 +3444,45 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
   async function saveServerProduct(product) {
     const { data, error } = await db.from("products").upsert(serverProduct(product), {onConflict:"id"}).select().single();
     if (error) {
-      console.error("ذخیره محصول ناموفق بود:", error.message, error);
+      console.error("ذخیره محصول ناموفق بود:", error);
       throw new Error(error.message || "ذخیره محصول در پایگاه داده انجام نشد.");
     }
     if (!data) throw new Error("سرور پاسخ ذخیره محصول را برنگرداند.");
     return data;
   }
+  async function deleteServerProduct(productId) {
+    const id=String(productId??"").trim();
+    if(!id) throw new Error("شناسه محصول معتبر نیست.");
+    const {data,error}=await db.from("products").delete().eq("id",id).select("id").maybeSingle();
+    if(error){
+      console.error("حذف محصول ناموفق بود:",error);
+      throw new Error(error.message||"حذف محصول از پایگاه داده انجام نشد.");
+    }
+    if(!data) throw new Error("سرور حذف محصول را تأیید نکرد؛ احتمالاً دسترسی مدیر منقضی شده است.");
+    return data;
+  }
   async function saveServerOrder(order) {
-    try {
-      // Customer accounts are local (phone + password), not Supabase Auth accounts.
-      // The order RPC is intentionally callable by anon; do not require customerSession.
-      if (!customerProfile) throw new Error("برای ثبت سفارش ابتدا با شماره موبایل و رمز خود وارد حساب شو.");
-      const orderClient = db;
-      const { data, error } = await orderClient.rpc("place_store_order", {
-        p_customer_name: String(order.name || customerProfile.full_name || '').slice(0,100),
-        p_phone: String(order.phone || customerProfile.phone || '').slice(0,30),
-        p_items: order.items || [],
-        p_discount_code: String(order.discountCode || '').trim().toUpperCase()
-      });
-      if (error) throw error;
-      return data;
-    } catch (e) { console.error("ثبت سفارش ناموفق بود:", e.message); alert("ثبت سفارش انجام نشد: " + (e.message || "خطای سرور")); return null; }
+    if (!customerProfile) throw new Error("برای ثبت سفارش ابتدا با شماره موبایل و رمز خود وارد حساب شو.");
+    const items=(Array.isArray(order?.items)?order.items:[]).map(item=>({
+      id:String(item?.id??"").trim(),
+      qty:Number(item?.qty)
+    }));
+    if(!items.length||items.some(item=>!item.id||!Number.isSafeInteger(item.qty)||item.qty<1||item.qty>100)){
+      throw new Error("اقلام سبد خرید معتبر نیستند؛ سبد را تازه‌سازی کن و دوباره تلاش کن.");
+    }
+    const {data,error}=await db.rpc("place_store_order",{
+      p_customer_name:String(order.name||customerProfile.full_name||"").trim().slice(0,100),
+      p_phone:String(order.phone||customerProfile.phone||"").trim().slice(0,30),
+      p_items:items,
+      p_discount_code:String(order.discountCode||"").trim().toUpperCase()
+    });
+    if(error){
+      console.error("ثبت سفارش ناموفق بود:",error);
+      throw new Error(error.message||error.details||error.hint||"ثبت سفارش در پایگاه داده انجام نشد.");
+    }
+    const result=Array.isArray(data)?data[0]:data;
+    if(!result||!result.order_code) throw new Error("پایگاه داده سفارش را تأیید نکرد؛ فاکتور ساخته نشد.");
+    return result;
   }
   async function trackOrdersByPhone(phone) {
     const { data, error } = await db.rpc("track_store_orders_by_phone", {
@@ -3731,7 +3789,7 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
     get customerEmail(){return customerEmail;},
     get customerAuthenticated(){return !!customerProfile;},
     signUpCustomer, signInCustomer, saveCustomerData, saveCustomerPreference, claimCustomerMission, getClubWallet, applyReferralCode, redeemClubReward, saveBirthday, getAdminSalesSummary, initCustomerAuth, signOutCustomer,
-    getProducts: getServerProducts, getAdminCustomers, saveProduct: saveServerProduct,
+    getProducts: getServerProducts, getAdminCustomers, saveProduct: saveServerProduct, deleteProduct: deleteServerProduct,
     saveOrder: saveServerOrder, trackOrdersByPhone, getOrders, getMyOrders, getPaymentSettings, savePaymentSettings, submitPaymentReceipt, getPaymentReceipts, setPaymentStatus, getProductReviews, addProductReview, saveCustomOrder, getCustomOrders, updateCustomOrderStatus, updateOrderStatus, updateOrderEta, uploadImage: uploadProductImage,
     signInAdminPassword, signOut: async function(){const {error}=await db.auth.signOut();if(error)console.error("خروج ناموفق بود:",error.message)}
   };
