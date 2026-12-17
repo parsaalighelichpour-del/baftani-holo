@@ -2339,7 +2339,7 @@ function updateCartCount(){$('cartCount').textContent=formatPrice(cart.reduce((s
 function isFavorite(id){return favorites.includes(id)}
 function toggleFavorite(id){favorites=isFavorite(id)?favorites.filter(x=>x!==id):[...favorites,id];saveJSON('heloFavorites',favorites);renderProducts();if(window.HeloServer?.saveCustomerData)window.HeloServer.saveCustomerData()}
 function setCategory(c,el){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderProducts()}
-const HELO_HOLIDAY_START=new Date('2026-12-17T18:00:00+03:30'),HELO_HOLIDAY_END=new Date('2026-12-24T18:00:00+03:30');
+const HELO_HOLIDAY_START=new Date('2026-12-17T18:56:07+03:30'),HELO_HOLIDAY_END=new Date('2026-12-24T18:56:07+03:30');
 function isBlackFridayActive(){const n=Date.now();return n>=HELO_HOLIDAY_START.getTime()&&n<HELO_HOLIDAY_END.getTime()}
 function holidayDiscount(product){const id=String(product?.id??'');if(/^\d+$/.test(id))return 10+((Number(id)*37)%90);let h=0;for(let i=0;i<id.length;i++)h=(h+id.charCodeAt(i)*(i+1))%90;return 10+h}
 function blackFridayDiscount(product){return isBlackFridayActive()?holidayDiscount(product):0}
@@ -3112,7 +3112,7 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
 <link rel="stylesheet" href="./store-redesign-v5-1.css?v=1.0.0">
 
 
-<script>(function(){const end=new Date('2026-12-24T18:00:00+03:30').getTime();function tick(){const el=document.getElementById('heloHolidayTimer');if(!el)return;const left=end-Date.now();if(left<=0){el.textContent='جشنواره به پایان رسید';return;}const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),sec=Math.floor(left%60000/1000);el.textContent='⏳ فرصت باقی‌مانده: '+d+' روز و '+[h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');}tick();setInterval(tick,1000);})();</script>
+<script>(function(){const end=new Date('2026-12-24T18:56:07+03:30').getTime();function tick(){const el=document.getElementById('heloHolidayTimer');if(!el)return;const left=end-Date.now();if(left<=0){el.textContent='جشنواره به پایان رسید';return;}const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),sec=Math.floor(left%60000/1000);el.textContent='⏳ فرصت باقی‌مانده: '+d+' روز و '+[h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');}tick();setInterval(tick,1000);})();</script>
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
