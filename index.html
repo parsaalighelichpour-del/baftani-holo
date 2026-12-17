@@ -2037,6 +2037,7 @@ body header nav.nav > button.nav-btn{
 </style>
 <link rel="stylesheet" href="./home-v1-redesign.css?v=1.0.0">
   <link rel="stylesheet" href="./holo-mission-event.css?v=1.0.4">
+<style>.helo-holiday-banner{direction:rtl;max-width:1180px;margin:18px auto 22px;padding:18px 20px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#fff;background:linear-gradient(115deg,#9f1239,#c02645 42%,#14532d 100%);border:2px solid #f8d477;box-shadow:0 12px 28px #3b082b35;overflow:hidden}.helo-holiday-copy{flex:1;min-width:210px;text-align:center}.helo-holiday-ornaments{font-size:clamp(22px,4vw,34px);white-space:nowrap}.helo-holiday-kicker{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}.helo-holiday-copy h2{font-size:clamp(19px,3.4vw,28px);margin:9px 0;color:#fff}.helo-holiday-copy p{margin:5px 0 9px;color:#fff;font-weight:700}.helo-holiday-timer{display:inline-block;background:#fff;color:#991b1b;border-radius:10px;padding:7px 12px;font-variant-numeric:tabular-nums}.helo-holiday-cta{background:#fef3c7;color:#7f1d1d!important;text-decoration:none;font-weight:900;padding:12px 16px;border-radius:13px;white-space:nowrap}.helo-old-price{display:block;color:#8b8792;text-decoration:line-through;font-size:.78em}.helo-sale-price{display:block;color:#be123c;font-size:1.08em}.helo-sale-percent{display:inline-block;margin-top:3px;padding:3px 7px;border-radius:7px;background:#fee2e2;color:#9f1239;font-size:11px;font-weight:900}@media(max-width:560px){.helo-holiday-banner{margin:12px 10px 18px;padding:14px 10px;justify-content:center;text-align:center}.helo-holiday-ornaments{width:100%}.helo-holiday-cta{width:100%;text-align:center;box-sizing:border-box}}</style>
 </head>
 <body>
 <header>
@@ -2055,6 +2056,7 @@ body header nav.nav > button.nav-btn{
 <a href="https://ble.ir/Parsa_Gh93" target="_blank" rel="noopener" class="nav-btn" style="display:flex!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;float:none!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:normal!important;line-height:1.55!important;padding:10px 6px!important;font-size:13px!important">📢 کانال بله</a>
 </nav>
 </header>
+<section class="helo-holiday-banner" id="heloHolidayBanner" aria-label="جشنواره یلدا و کریسمس"><div class="helo-holiday-ornaments">🍉 🎄 ✨ ❄️ 🍊</div><div class="helo-holiday-copy"><span class="helo-holiday-kicker">جشنواره ویژه ۷ روزه بافتنی هلو</span><h2>یلدا و کریسمس؛ جشن تخفیف‌های هلو!</h2><p>روی تمام محصولات، از ۱۰٪ تا ۹۹٪ تخفیف ویژه 🎁</p><strong class="helo-holiday-timer" id="heloHolidayTimer">فرصت محدود جشنواره</strong></div><a href="#shop" class="helo-holiday-cta">دیدن همه تخفیف‌ها 🛍️</a></section>
 <section class="helo-support-contact" aria-label="تماس با پشتیبانی" style="margin:16px auto 20px;max-width:720px;padding:14px;border:1px solid rgba(255,255,255,.28);border-radius:16px;background:rgba(255,255,255,.08)">
     <h3 style="margin:0 0 8px;font-size:1.05rem">🎧 تماس با پشتیبانی</h3>
     <p style="margin:0 0 12px">برای پیگیری سفارش یا پرسیدن سؤال، از راه‌های زیر با ما در ارتباط باش.</p>
@@ -2337,11 +2339,13 @@ function updateCartCount(){$('cartCount').textContent=formatPrice(cart.reduce((s
 function isFavorite(id){return favorites.includes(id)}
 function toggleFavorite(id){favorites=isFavorite(id)?favorites.filter(x=>x!==id):[...favorites,id];saveJSON('heloFavorites',favorites);renderProducts();if(window.HeloServer?.saveCustomerData)window.HeloServer.saveCustomerData()}
 function setCategory(c,el){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderProducts()}
-function isBlackFridayActive(){return false}
-function blackFridayDiscount(product){return 0}
+const HELO_HOLIDAY_START=new Date('2026-12-17T18:00:00+03:30'),HELO_HOLIDAY_END=new Date('2026-12-24T18:00:00+03:30');
+function isBlackFridayActive(){const n=Date.now();return n>=HELO_HOLIDAY_START.getTime()&&n<HELO_HOLIDAY_END.getTime()}
+function holidayDiscount(product){const id=String(product?.id??'');if(/^\d+$/.test(id))return 10+((Number(id)*37)%90);let h=0;for(let i=0;i<id.length;i++)h=(h+id.charCodeAt(i)*(i+1))%90;return 10+h}
+function blackFridayDiscount(product){return isBlackFridayActive()?holidayDiscount(product):0}
 function effectiveDiscount(){return appliedDiscount}
-function salePrice(price,product){return Number(price||0)}
-function displaySalePrice(price,product){return formatPrice(price)+' تومان'}
+function salePrice(price,product){return Math.round(Number(price||0)*(100-blackFridayDiscount(product))/100)}
+function displaySalePrice(price,product){const o=Number(price||0),pct=blackFridayDiscount(product),v=salePrice(o,product);return pct?'<span class="helo-old-price">'+formatPrice(o)+' تومان</span><strong class="helo-sale-price">'+formatPrice(v)+' تومان</strong><span class="helo-sale-percent">🔥 '+pct+'٪ تخفیف</span>':formatPrice(o)+' تومان'}
 function renderProducts(){
 const q=$('searchInput').value.trim().toLowerCase();
 const list=products.filter(p=>p.active!==false&&(category==='همه'||(category==='علاقه‌مندی‌ها'?isFavorite(p.id):p.category===category))&&(`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(q)));
@@ -2360,12 +2364,14 @@ $('cartItems').querySelectorAll('[data-cart-action]').forEach(button=>button.add
  if(action==='remove')removeFromCart(id);
  else changeQty(id,action==='increase'?1:-1);
 }));
-const subtotal=items.reduce((sum,item)=>sum+Number(item.product.price||0)*Number(item.qty||0),0);
-$('cartSummary').innerHTML=`<div class="summary-line"><span>جمع محصولات</span><strong>${formatPrice(subtotal)} تومان</strong></div>${discountAmount()?`<div class="summary-line"><span>${'تخفیف '+effectiveDiscount()+'٪'}</span><strong>− ${formatPrice(discountAmount())} تومان</strong></div>`:''}`;
+const subtotal=items.reduce((sum,item)=>sum+Number(item.product.price||0)*Number(item.qty||0),0),promoOff=promoDiscountAmount(),couponOff=couponDiscountAmount();
+$('cartSummary').innerHTML=`<div class="summary-line"><span>جمع محصولات</span><strong>${formatPrice(subtotal)} تومان</strong></div>${promoOff?`<div class="summary-line"><span>🎄 تخفیف یلدا و کریسمس</span><strong>− ${formatPrice(promoOff)} تومان</strong></div>`:''}${couponOff?`<div class="summary-line"><span>🎁 تخفیف کد هدیه</span><strong>− ${formatPrice(couponOff)} تومان</strong></div>`:''}`;
 $('cartTotal').textContent=formatPrice(finalTotal())+' تومان';
 }
-function discountAmount(){return Math.round(cart.reduce((sum,i)=>{const p=products.find(x=>String(x.id)===String(i.id));if(!p)return sum;const pct=isBlackFridayActive()?blackFridayDiscount(p):effectiveDiscount();return sum+Number(p.price||0)*i.qty*pct/100},0))}
-function finalTotal(){return Math.max(0,cart.reduce((s,i)=>{const p=products.find(x=>String(x.id)===String(i.id));return s+(p?Number(p.price||0)*i.qty:0)},0)-discountAmount())}
+function promoDiscountAmount(){return Math.max(0,cart.reduce((sum,i)=>{const p=products.find(x=>String(x.id)===String(i.id));return sum+(p?(Number(p.price||0)-salePrice(p.price,p))*Number(i.qty||0):0)},0))}
+function couponDiscountAmount(){const v=cart.reduce((sum,i)=>{const p=products.find(x=>String(x.id)===String(i.id));return sum+(p?salePrice(p.price,p)*Number(i.qty||0):0)},0);return Math.floor(v*effectiveDiscount()/100)}
+function discountAmount(){return promoDiscountAmount()+couponDiscountAmount()}
+function finalTotal(){return Math.max(0,cart.reduce((sum,i)=>{const p=products.find(x=>String(x.id)===String(i.id));return sum+(p?salePrice(p.price,p)*Number(i.qty||0):0)},0)-couponDiscountAmount())}
 function changeQty(id,d){const item=cart.find(x=>String(x.id)===String(id));if(!item)return;const p=products.find(x=>String(x.id)===String(id));if(d>0&&p&&p.stock_enabled&&item.qty>=Number(p.stock)){alert('تعداد بیشتر از موجودی قابل انتخاب نیست.');return}item.qty+=d;if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));saveCart();renderCart()}
 function removeFromCart(id){cart=cart.filter(x=>String(x.id)!==String(id));saveCart();renderCart()}
 function applyDiscount(){const code=$('discountCode').value.trim().toUpperCase();if(code==='HELO10'||code==='HELO20'){appliedDiscount=Number(code.slice(4));appliedCode=code;alert('🎁 تخفیف '+appliedDiscount+'٪ اعمال شد')}else{appliedDiscount=0;appliedCode='';alert('❌ کد تخفیف معتبر نیست')}renderCart()}
@@ -2523,7 +2529,7 @@ async function createInvoice(){
  order.id=cloudOrder.order_code||order.id;order.total=Number(cloudOrder.total??order.total);order.items=cloudOrder.items||order.items;
  let orders=readJSON('heloOrdersLocal',[]);orders.unshift(order);saveJSON('heloOrdersLocal',orders.slice(0,50));
  $('invoiceCustomer').innerHTML='<div class="invoice-line"><span>شماره سفارش</span><strong>'+esc(order.id)+'</strong></div><div class="invoice-line"><span>مشتری</span><strong>'+esc(user.name)+'</strong></div><div class="invoice-line"><span>شماره</span><strong>'+esc(user.phone)+'</strong></div><div class="invoice-line"><span>تاریخ</span><strong>'+esc(order.date)+'</strong></div>';
- $('invoiceProducts').innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return p?'<div class="invoice-line"><span>'+esc(p.name)+' × '+formatPrice(i.qty)+'</span><strong>'+formatPrice(p.price*i.qty)+' تومان</strong></div>':''}).join('')+(discountAmount()?'<div class="invoice-line"><span>تخفیف '+effectiveDiscount()+'٪</span><strong>− '+formatPrice(discountAmount())+' تومان</strong></div>':'');
+ $('invoiceProducts').innerHTML=(Array.isArray(cloudOrder.items)?cloudOrder.items:[]).map(item=>'<div class="invoice-line"><span>'+esc(item.name)+' × '+formatPrice(item.qty)+' <small>('+Number(item.discount_percent||0)+'٪ تخفیف جشنواره)</small></span><strong>'+(Number(item.original_price||item.price)!==Number(item.price)?'<del>'+formatPrice(Number(item.original_price)*Number(item.qty))+'</del> ':'')+formatPrice(Number(item.price)*Number(item.qty))+' تومان</strong></div>').join('')+(Number(cloudOrder.coupon_discount||0)>0?'<div class="invoice-line"><span>تخفیف کد هدیه</span><strong>− '+formatPrice(cloudOrder.coupon_discount)+' تومان</strong></div>':'');
  if($('heloGiftWrap')&&$('heloGiftWrap').checked)$('invoiceProducts').innerHTML+='<div class="invoice-line"><span>بسته‌بندی هدیه</span><strong>رایگان 🎀</strong></div>';
  $('invoiceTotal').textContent=formatPrice(order.total)+' تومان';startOrderEta(order.id,user.phone);
  $('emailName').value=user.name;$('emailPhone').value=user.phone;
@@ -3106,6 +3112,7 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
 <link rel="stylesheet" href="./store-redesign-v5-1.css?v=1.0.0">
 
 
+<script>(function(){const end=new Date('2026-12-24T18:00:00+03:30').getTime();function tick(){const el=document.getElementById('heloHolidayTimer');if(!el)return;const left=end-Date.now();if(left<=0){el.textContent='جشنواره به پایان رسید';return;}const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),sec=Math.floor(left%60000/1000);el.textContent='⏳ فرصت باقی‌مانده: '+d+' روز و '+[h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');}tick();setInterval(tick,1000);})();</script>
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
