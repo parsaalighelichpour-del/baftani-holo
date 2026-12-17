@@ -174,7 +174,7 @@ public class MainActivity extends Activity {
     }
 
     private void showOffline() {
-        String html = "<meta name='viewport' content='width=device-width, initial-scale=1'><div style='font-family:sans-serif;text-align:center;padding:35px;color:#5b2b66'><h2>اتصال برقرار نشد</h2><p>اینترنت را بررسی کن و دوباره تلاش کن.</p><button onclick='location.href="" + STORE_URL + ""' style='padding:13px 22px;border:0;border-radius:12px;background:#8b4b96;color:white;font-size:16px'>تلاش دوباره</button></div>";
+        String html = "<meta name='viewport' content='width=device-width, initial-scale=1'><div style='font-family:sans-serif;text-align:center;padding:35px;color:#5b2b66'><h2>اتصال برقرار نشد</h2><p>اینترنت را بررسی کن و دوباره تلاش کن.</p><button onclick='location.href=&quot;"+ STORE_URL + "&quot;' style='padding:13px 22px;border:0;border-radius:12px;background:#8b4b96;color:white;font-size:16px'>تلاش دوباره</button></div>";
         webView.loadDataWithBaseURL(STORE_URL, html, "text/html", "UTF-8", null);
         status.setText("عدم اتصال به اینترنت");
     }
