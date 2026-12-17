@@ -4430,6 +4430,140 @@ window.enableHeloNotifications = function () {
 <script src="./helo-v5-hub.js?v=5.0.2" defer></script>
 <script src="./admin-v5.js?v=5.0.11"></script>
 <script src="./holo-mission-event.js?v=1.0.3" defer></script>
+
+<style id="helo-two-column-mini-banners">
+  .helo-promo-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+    width:100%!important;
+    max-width:380px!important;
+    margin:8px auto 12px!important;
+    padding:0 4px!important;
+    box-sizing:border-box!important;
+  }
+  .helo-promo-grid>.helo-v1-hero,
+  .helo-promo-grid>.helo-black-friday,
+  .helo-promo-grid>.helo-bf-mini-grid,
+  .helo-promo-grid>.hero,
+  .helo-promo-grid>.halloween-sale,
+  .helo-promo-grid>.helo-feature-banner{
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:1/1!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:8px!important;
+    border-radius:12px!important;
+    overflow:hidden!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    text-align:center!important;
+  }
+  .helo-promo-grid>.helo-v1-hero .helo-v1-hero-copy,
+  .helo-promo-grid>.helo-feature-banner .helo-banner-copy,
+  .helo-promo-grid>.hero .hero-copy,
+  .helo-promo-grid>.halloween-sale .halloween-sale-copy,
+  .helo-promo-grid>.helo-black-friday .helo-bf-copy{
+    min-width:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    flex:none!important;
+    text-align:center!important;
+  }
+  .helo-promo-grid>.helo-v1-hero h2,
+  .helo-promo-grid>.helo-feature-banner h2,
+  .helo-promo-grid>.hero h2,
+  .helo-promo-grid>.halloween-sale h2,
+  .helo-promo-grid>.helo-black-friday h2{
+    font-size:11px!important;
+    line-height:1.35!important;
+    margin:3px 0!important;
+    overflow-wrap:anywhere!important;
+  }
+  .helo-promo-grid>.helo-v1-hero p,
+  .helo-promo-grid>.helo-feature-banner p,
+  .helo-promo-grid>.hero p,
+  .helo-promo-grid>.halloween-sale p,
+  .helo-promo-grid>.helo-black-friday p,
+  .helo-promo-grid>.helo-v1-kicker,
+  .helo-promo-grid>.helo-feature-banner .helo-banner-copy>span,
+  .helo-promo-grid>.halloween-sale .halloween-dates{
+    display:none!important;
+  }
+  .helo-promo-grid>.helo-v1-hero .helo-v1-art,
+  .helo-promo-grid>.helo-feature-banner .helo-banner-visual,
+  .helo-promo-grid>.halloween-sale .halloween-sale-art{
+    display:block!important;
+    flex:none!important;
+    width:auto!important;
+    max-width:100%!important;
+    height:auto!important;
+    font-size:25px!important;
+    margin:0 auto!important;
+  }
+  .helo-promo-grid>.helo-v1-hero .helo-v1-yarn{font-size:30px!important}
+  .helo-promo-grid>.helo-v1-hero .helo-v1-art-note,
+  .helo-promo-grid>.helo-feature-banner .helo-banner-sparkle,
+  .helo-promo-grid>.helo-feature-banner button,
+  .helo-promo-grid>.hero .btn,
+  .helo-promo-grid>.halloween-sale .halloween-cta,
+  .helo-promo-grid>.helo-black-friday .helo-bf-cta,
+  .helo-promo-grid>.helo-black-friday .helo-bf-yarn{
+    display:none!important;
+  }
+  .helo-promo-grid>.helo-black-friday .helo-bf-burst{
+    position:static!important;
+    width:38px!important;height:38px!important;min-width:38px!important;
+    font-size:8px!important;flex:none!important;
+  }
+  .helo-promo-grid>.helo-black-friday .helo-bf-burst strong{font-size:14px!important}
+  .helo-promo-grid>.helo-bf-mini-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-content:center!important;
+  }
+  .helo-promo-grid>.helo-bf-mini-grid .helo-bf-mini{
+    min-width:0!important;min-height:0!important;height:auto!important;
+    aspect-ratio:1/1!important;padding:3px!important;gap:2px!important;
+    overflow:hidden!important;
+  }
+  .helo-promo-grid>.helo-bf-mini-grid .helo-bf-mini span{font-size:15px!important}
+  .helo-promo-grid>.helo-bf-mini-grid .helo-bf-mini strong{font-size:8px!important;line-height:1.2!important}
+  .helo-promo-grid>.helo-bf-mini-grid .helo-bf-mini small{display:none!important}
+</style>
+<script id="helo-arrange-mini-banners">
+(function(){
+  function arrange(){
+    var main=document.querySelector('main.container');
+    if(!main)return;
+    var grid=main.querySelector(':scope > .helo-promo-grid');
+    if(!grid){
+      grid=document.createElement('div');
+      grid.className='helo-promo-grid';
+      grid.setAttribute('aria-label','بنرهای فروشگاه');
+      main.insertBefore(grid,main.firstChild);
+    }
+    var selector='.helo-v1-hero,.helo-black-friday,.helo-bf-mini-grid,.hero,.halloween-sale,.helo-feature-banner';
+    Array.prototype.slice.call(main.children).forEach(function(el){
+      if(el!==grid && el.matches(selector))grid.appendChild(el);
+    });
+  }
+  arrange();
+  var main=document.querySelector('main.container');
+  if(main && window.MutationObserver){
+    var observer=new MutationObserver(arrange);
+    observer.observe(main,{childList:true});
+  }
+})();
+</script>
 </body>
 </html>
 
