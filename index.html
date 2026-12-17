@@ -2339,7 +2339,7 @@ function updateCartCount(){$('cartCount').textContent=formatPrice(cart.reduce((s
 function isFavorite(id){return favorites.includes(id)}
 function toggleFavorite(id){favorites=isFavorite(id)?favorites.filter(x=>x!==id):[...favorites,id];saveJSON('heloFavorites',favorites);renderProducts();if(window.HeloServer?.saveCustomerData)window.HeloServer.saveCustomerData()}
 function setCategory(c,el){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderProducts()}
-const HELO_HOLIDAY_START=new Date('2026-12-17T18:56:07+03:30'),HELO_HOLIDAY_END=new Date('2026-12-24T18:56:07+03:30');
+const HELO_HOLIDAY_START=new Date('2026-12-17T00:00:00+03:30'),HELO_HOLIDAY_END=new Date('2026-12-24T23:59:59+03:30');
 function isBlackFridayActive(){const n=Date.now();return n>=HELO_HOLIDAY_START.getTime()&&n<HELO_HOLIDAY_END.getTime()}
 function holidayDiscount(product){const id=String(product?.id??'');if(id==='22')return 10;if(/^\d+$/.test(id))return 10+((Number(id)*37)%90);let h=0;for(let i=0;i<id.length;i++)h=(h+id.charCodeAt(i)*(i+1))%90;return 10+h}
 function blackFridayDiscount(product){return isBlackFridayActive()?holidayDiscount(product):0}
