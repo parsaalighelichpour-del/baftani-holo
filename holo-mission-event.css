@@ -31,3 +31,13 @@
 .holo-event-bale{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:10px;background:#2c9bdf;color:#fff!important;text-decoration:none;font-size:12px;font-weight:800}
 @media(max-width:720px){.holo-event-hero{grid-template-columns:1fr}.holo-event-art{min-height:85px;font-size:65px}.holo-event-banners{grid-template-columns:1fr}.holo-event-mission-grid{grid-template-columns:1fr}.holo-event-mission{display:grid;grid-template-columns:32px 1fr;column-gap:8px}.holo-event-mission .num{grid-row:1/3}.holo-event-mission h4{margin:2px 0 3px}.holo-event-reward{grid-column:2}.holo-event-wrap{margin:16px 0 20px}}
 body.dark-mode .holo-event-missions{background:linear-gradient(135deg,#111526,#211b3c)}
+
+/* نمایش سه بنر کنار هم در موبایل، با ارتفاع کوتاه‌تر */
+@media(max-width:720px){
+  .holo-event-banners{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+  .holo-event-banner{padding:9px 7px;border-radius:12px;min-height:0}
+  .holo-event-banner .emoji{font-size:21px;line-height:1.2}
+  .holo-event-banner h3{font-size:11px;line-height:1.6;margin:5px 0}
+  .holo-event-banner p{font-size:10px;line-height:1.65;overflow-wrap:anywhere}
+  .holo-event-banner strong{font-size:10px;line-height:1.6;margin-top:6px}
+}
