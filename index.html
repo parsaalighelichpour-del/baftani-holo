@@ -2548,7 +2548,7 @@ $('emailProducts').value=(Array.isArray(cloudOrder.items)?cloudOrder.items:[]).m
 }
 function downloadInvoice(){
 const area=$('invoiceArea');
-const html=`<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="UTF-8"><title>فاکتور فروشگاه بافتنی هلو</title><style>body{font-family:Tahoma;padding:20px;background:#eef7ff}.invoice{max-width:650px;margin:auto;background:white;padding:20px;border:3px dashed #2196f3;border-radius:18px}h2{color:#1565c0;text-align:center}.invoice-line{display:flex;justify-content:space-between;padding:12px;margin:7px 0;background:#eaf5ff;border-radius:10px}</style><body><div class="invoice">${area.innerHTML}</div><script>window.print()<\/script>
+const html=`<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="UTF-8"><title>فاکتور فروشگاه بافتنی هلو</title><style>body{font-family:Tahoma;padding:20px;background:#eef7ff}.invoice{max-width:650px;margin:auto;background:white;padding:20px;border:3px dashed #2196f3;border-radius:18px}h2{color:#1565c0;text-align:center}.invoice-line{display:flex;justify-content:space-between;padding:12px;margin:7px 0;background:#eaf5ff;border-radius:10px}</style><body><div class="invoice">${area.innerHTML}</div>${'<scr'+'ipt>'}window.print()<\/script>
 <style id="helo-admin-scroll-fix">
 /* Fix: allow the admin panel to scroll on mobile, without changing its design. */
 #adminModal.modal{
