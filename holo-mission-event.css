@@ -41,3 +41,43 @@ body.dark-mode .holo-event-missions{background:linear-gradient(135deg,#111526,#2
   .holo-event-banner p{font-size:10px;line-height:1.65;overflow-wrap:anywhere}
   .holo-event-banner strong{font-size:10px;line-height:1.6;margin-top:6px}
 }
+
+
+/* موبایل: کارت‌های مأموریت کوتاه و دوتایی */
+@media(max-width:720px){
+  .holo-event-mission-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  .holo-event-mission{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    text-align:center!important;
+    min-width:0!important;
+    min-height:0!important;
+    aspect-ratio:1/1!important;
+    padding:9px 7px!important;
+    gap:4px!important;
+    overflow:hidden!important;
+  }
+  .holo-event-mission .num{
+    width:25px!important;height:25px!important;flex:none!important;
+  }
+  .holo-event-mission h4{
+    margin:3px 0!important;font-size:12px!important;line-height:1.5!important;
+  }
+  .holo-event-mission p{
+    font-size:10px!important;line-height:1.55!important;
+    display:-webkit-box!important;-webkit-line-clamp:3!important;
+    -webkit-box-orient:vertical!important;overflow:hidden!important;
+  }
+  .holo-event-reward{
+    margin-top:auto!important;padding:5px 6px!important;
+    font-size:9px!important;line-height:1.4!important;
+  }
+}
+@media(max-width:360px){
+  .holo-event-mission{aspect-ratio:auto!important;min-height:145px!important}
+}
