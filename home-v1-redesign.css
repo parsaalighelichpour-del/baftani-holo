@@ -276,3 +276,39 @@ main.container{
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+
+
+/* FINAL FIX: keep Helo World as a full-width content section, never a compact tile. */
+html body main.container > section.helo-world-section#helo-world{
+ display:block!important;position:relative!important;float:none!important;clear:both!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ margin:28px 0!important;padding:clamp(16px,3vw,26px)!important;
+ box-sizing:border-box!important;overflow:visible!important;grid-column:1/-1!important;
+ transform:none!important;
+}
+html body main.container > section.helo-world-section#helo-world > .helo-world-heading{
+ display:block!important;width:100%!important;max-width:760px!important;
+ margin:0 auto 20px!important;text-align:center!important;
+}
+html body main.container > section.helo-world-section#helo-world > .helo-world-grid{
+ display:grid!important;width:100%!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;
+ align-items:stretch!important;
+}
+html body main.container > section.helo-world-section#helo-world .helo-world-card{
+ display:flex!important;position:relative!important;float:none!important;width:100%!important;
+ min-width:0!important;max-width:none!important;height:auto!important;min-height:185px!important;
+ max-height:none!important;aspect-ratio:auto!important;box-sizing:border-box!important;
+ flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ text-align:center!important;overflow:visible!important;
+}
+@media(max-width:760px){
+ html body main.container > section.helo-world-section#helo-world > .helo-world-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+ }
+}
+@media(max-width:470px){
+ html body main.container > section.helo-world-section#helo-world > .helo-world-grid{grid-template-columns:1fr!important}
+ html body main.container > section.helo-world-section#helo-world .helo-world-card{min-height:0!important}
+}
