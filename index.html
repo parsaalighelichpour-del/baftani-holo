@@ -4446,8 +4446,7 @@ window.enableHeloNotifications = function () {
   .helo-promo-grid>.helo-black-friday,
   .helo-promo-grid>.helo-bf-mini-grid,
   .helo-promo-grid>.hero,
-  .helo-promo-grid>.halloween-sale,
-  .helo-promo-grid>.helo-feature-banner{
+  .helo-promo-grid>.halloween-sale{
     width:100%!important;
     min-width:0!important;
     max-width:none!important;
@@ -4468,7 +4467,6 @@ window.enableHeloNotifications = function () {
     text-align:center!important;
   }
   .helo-promo-grid>.helo-v1-hero .helo-v1-hero-copy,
-  .helo-promo-grid>.helo-feature-banner .helo-banner-copy,
   .helo-promo-grid>.hero .hero-copy,
   .helo-promo-grid>.halloween-sale .halloween-sale-copy,
   .helo-promo-grid>.helo-black-friday .helo-bf-copy{
@@ -4479,7 +4477,6 @@ window.enableHeloNotifications = function () {
     text-align:center!important;
   }
   .helo-promo-grid>.helo-v1-hero h2,
-  .helo-promo-grid>.helo-feature-banner h2,
   .helo-promo-grid>.hero h2,
   .helo-promo-grid>.halloween-sale h2,
   .helo-promo-grid>.helo-black-friday h2{
@@ -4489,7 +4486,6 @@ window.enableHeloNotifications = function () {
     overflow-wrap:anywhere!important;
   }
   .helo-promo-grid>.helo-v1-hero p,
-  .helo-promo-grid>.helo-feature-banner p,
   .helo-promo-grid>.hero p,
   .helo-promo-grid>.halloween-sale p,
   .helo-promo-grid>.helo-black-friday p,
@@ -4499,7 +4495,6 @@ window.enableHeloNotifications = function () {
     display:none!important;
   }
   .helo-promo-grid>.helo-v1-hero .helo-v1-art,
-  .helo-promo-grid>.helo-feature-banner .helo-banner-visual,
   .helo-promo-grid>.halloween-sale .halloween-sale-art{
     display:block!important;
     flex:none!important;
@@ -4511,7 +4506,6 @@ window.enableHeloNotifications = function () {
   }
   .helo-promo-grid>.helo-v1-hero .helo-v1-yarn{font-size:30px!important}
   .helo-promo-grid>.helo-v1-hero .helo-v1-art-note,
-  .helo-promo-grid>.helo-feature-banner .helo-banner-sparkle,
   .helo-promo-grid>.helo-feature-banner button,
   .helo-promo-grid>.hero .btn,
   .helo-promo-grid>.halloween-sale .halloween-cta,
@@ -4551,7 +4545,7 @@ window.enableHeloNotifications = function () {
       grid.setAttribute('aria-label','بنرهای فروشگاه');
       main.insertBefore(grid,main.firstChild);
     }
-    var selector='.helo-v1-hero,.helo-black-friday,.helo-bf-mini-grid,.hero,.halloween-sale,.helo-feature-banner';
+    var selector='.helo-v1-hero,.helo-black-friday,.helo-bf-mini-grid,.hero,.halloween-sale';
     Array.prototype.slice.call(main.children).forEach(function(el){
       if(el!==grid && el.matches(selector))grid.appendChild(el);
     });
