@@ -3138,6 +3138,35 @@ html body main.container>.helo-feature-banner .helo-banner-copy button{
 }
 </style>
 
+
+<style id="helo-v1-products-button-final-fix">
+/* فقط دکمه زرد «دیدن محصولات» در کارت بالایی */
+html body main.container section.helo-v1-hero .helo-v1-hero-copy .helo-v1-hero-actions > a[href="#shop"]{
+  display:inline-flex!important;
+  width:auto!important;
+  min-width:220px!important;
+  max-width:100%!important;
+  min-height:64px!important;
+  padding:18px 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  font-size:20px!important;
+  line-height:1.4!important;
+  font-weight:900!important;
+  flex:0 0 auto!important;
+  transform:none!important;
+}
+@media(max-width:1000px){
+  html body main.container section.helo-v1-hero .helo-v1-hero-copy .helo-v1-hero-actions > a[href="#shop"]{
+    min-width:190px!important;
+    min-height:58px!important;
+    padding:15px 26px!important;
+    font-size:18px!important;
+  }
+}
+</style>
+
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
