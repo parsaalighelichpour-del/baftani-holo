@@ -21,7 +21,7 @@
         <div class="holo-event-art" aria-hidden="true"><div>🍑<div><small>HOLO EVENT</small></div></div></div>
       </div>
       <div class="holo-event-banners" aria-label="بنرهای مأموریت">
-        <article class="holo-event-banner"><div class="emoji">📡</div><h3>لایو و گیم‌پلی کالاف</h3><p>لایو آپارات در یکشنبه هفته آینده؛ ۳۰ دقیقه تماشا به‌همراه دیدن یک ویدیوی گیم‌پلی کالاف از کانال هلو.</p><strong>🎁 جایزه: انتخاب ۱ محصول رایگان</strong></article>
+        <article class="holo-event-banner"><div class="emoji">📡</div><h3>لایو و گیم‌پلی کالاف</h3><p>لایو آپارات در یکشنبه ۶ دی ۱۴۰۵؛ ۳۰ دقیقه تماشا به‌همراه دیدن یک ویدیوی گیم‌پلی کالاف از کانال هلو.</p><strong>🎁 جایزه: انتخاب ۱ محصول رایگان</strong></article>
         <article class="holo-event-banner"><div class="emoji">🌐</div><h3>حامی هلو باش</h3><p>دنبال‌کردن کانال بافتنی هلو در آپارات، اینستاگرام، بله و تلگرام.</p><strong>🎁 جایزه: انتخاب ۱ محصول رایگان</strong></article>
         <article class="holo-event-banner"><div class="emoji">📅</div><h3>۷ روز همراه هلو</h3><p>در ۷ روز مختلف به سایت بافتنی هلو و کانال بله سر بزن.</p><strong>🎁 جایزه: انتخاب ۱ محصول رایگان</strong></article>
       </div>
