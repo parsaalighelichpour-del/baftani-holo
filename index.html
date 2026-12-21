@@ -3113,6 +3113,30 @@ body.dark-mode .helo30-feature small,body.dark-mode .helo30-item small{color:#d6
 
 
 <script>(function(){const end=new Date('2026-12-24T18:56:07+03:30').getTime();function tick(){const el=document.getElementById('heloHolidayTimer');if(!el)return;const left=end-Date.now();if(left<=0){el.textContent='جشنواره به پایان رسید';return;}const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),sec=Math.floor(left%60000/1000);el.textContent='⏳ فرصت باقی‌مانده: '+d+' روز و '+[h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');}tick();setInterval(tick,1000);})();<\/script>
+
+<style id="helo-products-button-size-fix">
+/* فقط دکمه «دیدن محصولات»؛ دکمه دنیای هلو و بنر مأموریت دست‌نخورده می‌مانند */
+.helo-v1-hero-actions > a[href="#shop"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:190px!important;
+  min-height:54px!important;
+  padding:15px 28px!important;
+  box-sizing:border-box!important;
+  font-size:17px!important;
+  line-height:1.5!important;
+}
+@media(max-width:600px){
+  .helo-v1-hero-actions > a[href="#shop"]{
+    min-width:min(100%,210px)!important;
+    min-height:54px!important;
+    padding:15px 24px!important;
+    font-size:16px!important;
+  }
+}
+</style>
+
 </body></html>`;
 const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 const a=document.createElement('a');a.href=url;a.download='فاکتور-بافتنی-هلو.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
