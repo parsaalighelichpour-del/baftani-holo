@@ -3773,9 +3773,20 @@ renderProducts();updateCartCount();updateUserUI();initTheme();
   }
   async function getAdminCustomers(){
     if(!adminUnlocked)throw new Error("دسترسی مدیر لازم است.");
-    const {data,error}=await db.from("customer_profiles").select("id,full_name,phone,created_at,updated_at").order("created_at",{ascending:false});
-    if(error)throw error;
-    return Array.isArray(data)?data:[];
+    const pageSize=500;
+    const all=[];
+    for(let from=0; ; from+=pageSize){
+      const {data,error}=await db.from("customer_profiles")
+        .select("id,full_name,phone,created_at,updated_at")
+        .order("created_at",{ascending:false})
+        .order("id",{ascending:false})
+        .range(from,from+pageSize-1);
+      if(error)throw error;
+      const page=Array.isArray(data)?data:[];
+      all.push(...page);
+      if(page.length<pageSize)break;
+    }
+    return all;
   }
   async function getAdminSalesSummary(){
     if(!adminUnlocked)throw new Error("دسترسی مدیر لازم است.");
