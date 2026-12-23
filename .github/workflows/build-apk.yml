@@ -18,35 +18,62 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Verify Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          test -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" || test -x "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager"
-
       - name: Install Android platform
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager"; fi
           "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
-
-      - name: Upload APK
+      - name: Create a new release signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          STORE_PASS="$(openssl rand -hex 24)"
+          KEY_PASS="$(openssl rand -hex 24)"
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/baftani-holo-release.jks" \
+            -storepass "$STORE_PASS" \
+            -keypass "$KEY_PASS" \
+            -alias baftani-holo \
+            -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=Baftani Holo, OU=Android, O=Baftani Holo, L=Unknown, ST=Unknown, C=IR"
+          {
+            echo "RELEASE_STORE_FILE=$RUNNER_TEMP/baftani-holo-release.jks"
+            echo "RELEASE_STORE_PASSWORD=$STORE_PASS"
+            echo "RELEASE_KEY_ALIAS=baftani-holo"
+            echo "RELEASE_KEY_PASSWORD=$KEY_PASS"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/signing-backup"
+          cp "$RUNNER_TEMP/baftani-holo-release.jks" "$RUNNER_TEMP/signing-backup/"
+          cat > "$RUNNER_TEMP/signing-backup/KEEP-PRIVATE.txt" <<EOF
+          Baftani Holo release signing key backup.
+          Keep this file and the JKS together in a secure private location.
+          Never share them. Required for future updates signed with this identity.
+          Store password: $STORE_PASS
+          Key alias: baftani-holo
+          Key password: $KEY_PASS
+          EOF
+      - name: Build signed release APK
+        run: gradle --no-daemon assembleRelease
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: baftani-holo-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: baftani-holo-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+          retention-days: 90
+      - name: Upload signing key backup (keep private)
+        uses: actions/upload-artifact@v4
+        with:
+          name: baftani-holo-signing-backup-PRIVATE
+          path: ${{ runner.temp }}/signing-backup/*
+          if-no-files-found: error
+          retention-days: 90
