@@ -1,1 +1,16 @@
-plugins {\n    id 'com.android.application'\n}\n\nandroid {\n    namespace 'ir.baftaniholo.app'\n    compileSdk 35\n\n    defaultConfig {\n        applicationId 'ir.baftaniholo.app'\n        minSdk 23\n        targetSdk 35\n        versionCode 4\n        versionName '1.3.0'\n    }\n}\n
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ir.baftaniholo.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ir.baftaniholo.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 4
+        versionName '1.3.0'
+    }
+}
